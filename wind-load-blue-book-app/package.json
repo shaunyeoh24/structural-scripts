@@ -1,0 +1,50 @@
+{
+  "name": "wind-load-blue-book-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "extract:ub": "tsx scripts/extract-ub-from-html.ts",
+    "extract:uc": "tsx scripts/extract-uc-from-html.ts",
+    "extract:ubp": "tsx scripts/extract-ubp-from-html.ts",
+    "extract:pfc": "tsx scripts/extract-pfc-from-html.ts",
+    "extract:t-ub": "tsx scripts/extract-t-ub-from-html.ts",
+    "extract:t-uc": "tsx scripts/extract-t-uc-from-html.ts",
+    "extract:chs-hot": "tsx scripts/extract-chs-hot-from-html.ts",
+    "extract:rhs-hot": "tsx scripts/extract-rhs-hot-from-html.ts",
+    "extract:ehs-hot": "tsx scripts/extract-ehs-hot-from-html.ts",
+    "extract:chs-cold": "tsx scripts/extract-chs-cold-from-html.ts",
+    "extract:rhs-cold": "tsx scripts/extract-rhs-cold-from-html.ts",
+    "extract:shs-cold": "tsx scripts/extract-shs-cold-from-html.ts",
+    "extract:equal-l": "tsx scripts/extract-equal-l-from-html.ts",
+    "extract:unequal-l": "tsx scripts/extract-unequal-l-from-html.ts",
+    "extract:b2b-equal-l": "tsx scripts/extract-b2b-equal-l-from-html.ts",
+    "extract:b2b-unequal-l": "tsx scripts/extract-b2b-unequal-l-from-html.ts",
+    "extract:all": "npm run extract:ub && npm run extract:uc && npm run extract:ubp && npm run extract:pfc && npm run extract:t-ub && npm run extract:t-uc && npm run extract:chs-hot && npm run extract:rhs-hot && npm run extract:ehs-hot && npm run extract:chs-cold && npm run extract:rhs-cold && npm run extract:shs-cold && npm run extract:equal-l && npm run extract:unequal-l && npm run extract:b2b-equal-l && npm run extract:b2b-unequal-l",
+    "extract:validate": "tsx scripts/validate-extractors.ts"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.3.1"
+  }
+}
