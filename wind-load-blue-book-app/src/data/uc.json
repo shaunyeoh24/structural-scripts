@@ -1,7 +1,7 @@
 [
   {
     "id": "UC_356x406x1299",
-    "designation": "356 x 406 x 1299 UC",
+    "designation": "UC 356 x 406 x 1299",
     "category": "UC",
     "massPerM_kg": 1299,
     "h_mm": 600,
@@ -35,7 +35,7 @@
   },
   {
     "id": "UC_356x406x1202",
-    "designation": "356 x 406 x 1202 UC",
+    "designation": "UC 356 x 406 x 1202",
     "category": "UC",
     "massPerM_kg": 1202,
     "h_mm": 580,
@@ -69,7 +69,7 @@
   },
   {
     "id": "UC_356x406x1086",
-    "designation": "356 x 406 x 1086 UC",
+    "designation": "UC 356 x 406 x 1086",
     "category": "UC",
     "massPerM_kg": 1086,
     "h_mm": 569,
@@ -103,7 +103,7 @@
   },
   {
     "id": "UC_356x406x990",
-    "designation": "356 x 406 x 990 UC",
+    "designation": "UC 356 x 406 x 990",
     "category": "UC",
     "massPerM_kg": 990,
     "h_mm": 550,
@@ -137,7 +137,7 @@
   },
   {
     "id": "UC_356x406x900",
-    "designation": "356 x 406 x 900 UC",
+    "designation": "UC 356 x 406 x 900",
     "category": "UC",
     "massPerM_kg": 900,
     "h_mm": 531,
@@ -171,7 +171,7 @@
   },
   {
     "id": "UC_356x406x818",
-    "designation": "356 x 406 x 818 UC",
+    "designation": "UC 356 x 406 x 818",
     "category": "UC",
     "massPerM_kg": 818,
     "h_mm": 514,
@@ -205,7 +205,7 @@
   },
   {
     "id": "UC_356x406x744",
-    "designation": "356 x 406 x 744 UC",
+    "designation": "UC 356 x 406 x 744",
     "category": "UC",
     "massPerM_kg": 744,
     "h_mm": 498,
@@ -239,7 +239,7 @@
   },
   {
     "id": "UC_356x406x677",
-    "designation": "356 x 406 x 677 UC",
+    "designation": "UC 356 x 406 x 677",
     "category": "UC",
     "massPerM_kg": 677,
     "h_mm": 483,
@@ -273,7 +273,7 @@
   },
   {
     "id": "UC_356x406x634",
-    "designation": "356 x 406 x 634 UC",
+    "designation": "UC 356 x 406 x 634",
     "category": "UC",
     "massPerM_kg": 633.9,
     "h_mm": 474.6,
@@ -307,7 +307,7 @@
   },
   {
     "id": "UC_356x406x592",
-    "designation": "356 x 406 x 592 UC",
+    "designation": "UC 356 x 406 x 592",
     "category": "UC",
     "massPerM_kg": 592,
     "h_mm": 465,
@@ -341,7 +341,7 @@
   },
   {
     "id": "UC_356x406x551",
-    "designation": "356 x 406 x 551 UC",
+    "designation": "UC 356 x 406 x 551",
     "category": "UC",
     "massPerM_kg": 551,
     "h_mm": 455.6,
@@ -375,7 +375,7 @@
   },
   {
     "id": "UC_356x406x509",
-    "designation": "356 x 406 x 509 UC",
+    "designation": "UC 356 x 406 x 509",
     "category": "UC",
     "massPerM_kg": 509,
     "h_mm": 446,
@@ -409,7 +409,7 @@
   },
   {
     "id": "UC_356x406x467",
-    "designation": "356 x 406 x 467 UC",
+    "designation": "UC 356 x 406 x 467",
     "category": "UC",
     "massPerM_kg": 467,
     "h_mm": 436.6,
@@ -443,7 +443,7 @@
   },
   {
     "id": "UC_356x406x393",
-    "designation": "356 x 406 x 393 UC",
+    "designation": "UC 356 x 406 x 393",
     "category": "UC",
     "massPerM_kg": 393,
     "h_mm": 419,
@@ -477,7 +477,7 @@
   },
   {
     "id": "UC_356x406x340",
-    "designation": "356 x 406 x 340 UC",
+    "designation": "UC 356 x 406 x 340",
     "category": "UC",
     "massPerM_kg": 339.9,
     "h_mm": 406.4,
@@ -511,7 +511,7 @@
   },
   {
     "id": "UC_356x406x287",
-    "designation": "356 x 406 x 287 UC",
+    "designation": "UC 356 x 406 x 287",
     "category": "UC",
     "massPerM_kg": 287.1,
     "h_mm": 393.6,
@@ -545,7 +545,7 @@
   },
   {
     "id": "UC_356x406x235",
-    "designation": "356 x 406 x 235 UC",
+    "designation": "UC 356 x 406 x 235",
     "category": "UC",
     "massPerM_kg": 235.1,
     "h_mm": 381,
@@ -579,7 +579,7 @@
   },
   {
     "id": "UC_356x368x202",
-    "designation": "356 x 368 x 202 UC",
+    "designation": "UC 356 x 368 x 202",
     "category": "UC",
     "massPerM_kg": 201.9,
     "h_mm": 374.6,
@@ -613,7 +613,7 @@
   },
   {
     "id": "UC_356x368x177",
-    "designation": "356 x 368 x 177 UC",
+    "designation": "UC 356 x 368 x 177",
     "category": "UC",
     "massPerM_kg": 177,
     "h_mm": 368.2,
@@ -647,7 +647,7 @@
   },
   {
     "id": "UC_356x368x153",
-    "designation": "356 x 368 x 153 UC",
+    "designation": "UC 356 x 368 x 153",
     "category": "UC",
     "massPerM_kg": 152.9,
     "h_mm": 362,
@@ -681,7 +681,7 @@
   },
   {
     "id": "UC_356x368x129",
-    "designation": "356 x 368 x 129 UC",
+    "designation": "UC 356 x 368 x 129",
     "category": "UC",
     "massPerM_kg": 129,
     "h_mm": 355.6,
@@ -715,7 +715,7 @@
   },
   {
     "id": "UC_305x305x283",
-    "designation": "305 x 305 x 283 UC",
+    "designation": "UC 305 x 305 x 283",
     "category": "UC",
     "massPerM_kg": 282.9,
     "h_mm": 365.3,
@@ -749,7 +749,7 @@
   },
   {
     "id": "UC_305x305x240",
-    "designation": "305 x 305 x 240 UC",
+    "designation": "UC 305 x 305 x 240",
     "category": "UC",
     "massPerM_kg": 240,
     "h_mm": 352.5,
@@ -783,7 +783,7 @@
   },
   {
     "id": "UC_305x305x198",
-    "designation": "305 x 305 x 198 UC",
+    "designation": "UC 305 x 305 x 198",
     "category": "UC",
     "massPerM_kg": 198.1,
     "h_mm": 339.9,
@@ -817,7 +817,7 @@
   },
   {
     "id": "UC_305x305x158",
-    "designation": "305 x 305 x 158 UC",
+    "designation": "UC 305 x 305 x 158",
     "category": "UC",
     "massPerM_kg": 158.1,
     "h_mm": 327.1,
@@ -851,7 +851,7 @@
   },
   {
     "id": "UC_305x305x137",
-    "designation": "305 x 305 x 137 UC",
+    "designation": "UC 305 x 305 x 137",
     "category": "UC",
     "massPerM_kg": 136.9,
     "h_mm": 320.5,
@@ -885,7 +885,7 @@
   },
   {
     "id": "UC_305x305x118",
-    "designation": "305 x 305 x 118 UC",
+    "designation": "UC 305 x 305 x 118",
     "category": "UC",
     "massPerM_kg": 117.9,
     "h_mm": 314.5,
@@ -919,7 +919,7 @@
   },
   {
     "id": "UC_305x305x97",
-    "designation": "305 x 305 x 97 UC",
+    "designation": "UC 305 x 305 x 97",
     "category": "UC",
     "massPerM_kg": 96.9,
     "h_mm": 307.9,
@@ -953,7 +953,7 @@
   },
   {
     "id": "UC_254x254x167",
-    "designation": "254 x 254 x 167 UC",
+    "designation": "UC 254 x 254 x 167",
     "category": "UC",
     "massPerM_kg": 167.1,
     "h_mm": 289.1,
@@ -987,7 +987,7 @@
   },
   {
     "id": "UC_254x254x132",
-    "designation": "254 x 254 x 132 UC",
+    "designation": "UC 254 x 254 x 132",
     "category": "UC",
     "massPerM_kg": 132,
     "h_mm": 276.3,
@@ -1021,7 +1021,7 @@
   },
   {
     "id": "UC_254x254x107",
-    "designation": "254 x 254 x 107 UC",
+    "designation": "UC 254 x 254 x 107",
     "category": "UC",
     "massPerM_kg": 107.1,
     "h_mm": 266.7,
@@ -1055,7 +1055,7 @@
   },
   {
     "id": "UC_254x254x89",
-    "designation": "254 x 254 x 89 UC",
+    "designation": "UC 254 x 254 x 89",
     "category": "UC",
     "massPerM_kg": 88.9,
     "h_mm": 260.3,
@@ -1089,7 +1089,7 @@
   },
   {
     "id": "UC_254x254x73",
-    "designation": "254 x 254 x 73 UC",
+    "designation": "UC 254 x 254 x 73",
     "category": "UC",
     "massPerM_kg": 73.1,
     "h_mm": 254.1,
@@ -1123,7 +1123,7 @@
   },
   {
     "id": "UC_203x203x127",
-    "designation": "203 x 203 x 127 UC",
+    "designation": "UC 203 x 203 x 127",
     "category": "UC",
     "massPerM_kg": 127.5,
     "h_mm": 241.4,
@@ -1157,7 +1157,7 @@
   },
   {
     "id": "UC_203x203x113",
-    "designation": "203 x 203 x 113 UC",
+    "designation": "UC 203 x 203 x 113",
     "category": "UC",
     "massPerM_kg": 113.5,
     "h_mm": 235,
@@ -1191,7 +1191,7 @@
   },
   {
     "id": "UC_203x203x100",
-    "designation": "203 x 203 x 100 UC",
+    "designation": "UC 203 x 203 x 100",
     "category": "UC",
     "massPerM_kg": 99.6,
     "h_mm": 228.6,
@@ -1225,7 +1225,7 @@
   },
   {
     "id": "UC_203x203x86",
-    "designation": "203 x 203 x 86 UC",
+    "designation": "UC 203 x 203 x 86",
     "category": "UC",
     "massPerM_kg": 86.1,
     "h_mm": 222.2,
@@ -1259,7 +1259,7 @@
   },
   {
     "id": "UC_203x203x71",
-    "designation": "203 x 203 x 71 UC",
+    "designation": "UC 203 x 203 x 71",
     "category": "UC",
     "massPerM_kg": 71,
     "h_mm": 215.8,
@@ -1293,7 +1293,7 @@
   },
   {
     "id": "UC_203x203x60",
-    "designation": "203 x 203 x 60 UC",
+    "designation": "UC 203 x 203 x 60",
     "category": "UC",
     "massPerM_kg": 60,
     "h_mm": 209.6,
@@ -1327,7 +1327,7 @@
   },
   {
     "id": "UC_203x203x52",
-    "designation": "203 x 203 x 52 UC",
+    "designation": "UC 203 x 203 x 52",
     "category": "UC",
     "massPerM_kg": 52,
     "h_mm": 206.2,
@@ -1361,7 +1361,7 @@
   },
   {
     "id": "UC_203x203x46",
-    "designation": "203 x 203 x 46 UC",
+    "designation": "UC 203 x 203 x 46",
     "category": "UC",
     "massPerM_kg": 46.1,
     "h_mm": 203.2,
@@ -1395,7 +1395,7 @@
   },
   {
     "id": "UC_152x152x51",
-    "designation": "152 x 152 x 51 UC",
+    "designation": "UC 152 x 152 x 51",
     "category": "UC",
     "massPerM_kg": 51.2,
     "h_mm": 170.2,
@@ -1429,7 +1429,7 @@
   },
   {
     "id": "UC_152x152x44",
-    "designation": "152 x 152 x 44 UC",
+    "designation": "UC 152 x 152 x 44",
     "category": "UC",
     "massPerM_kg": 44,
     "h_mm": 166,
@@ -1463,7 +1463,7 @@
   },
   {
     "id": "UC_152x152x37",
-    "designation": "152 x 152 x 37 UC",
+    "designation": "UC 152 x 152 x 37",
     "category": "UC",
     "massPerM_kg": 37,
     "h_mm": 161.8,
@@ -1497,7 +1497,7 @@
   },
   {
     "id": "UC_152x152x30",
-    "designation": "152 x 152 x 30 UC",
+    "designation": "UC 152 x 152 x 30",
     "category": "UC",
     "massPerM_kg": 30,
     "h_mm": 157.6,
@@ -1531,7 +1531,7 @@
   },
   {
     "id": "UC_152x152x23",
-    "designation": "152 x 152 x 23 UC",
+    "designation": "UC 152 x 152 x 23",
     "category": "UC",
     "massPerM_kg": 23,
     "h_mm": 152.4,

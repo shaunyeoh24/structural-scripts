@@ -1,5 +1,5 @@
 import './App.css'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   SECTION_CATEGORIES,
   STEEL_SECTIONS,
@@ -31,6 +31,28 @@ function App() {
     if (!selectedSectionId) return null
     return STEEL_SECTIONS.find((section) => section.id === selectedSectionId) ?? null
   }, [selectedSectionId])
+
+  const categorySections = useMemo(() => {
+    if (selectedCategoryId === 'CUSTOM') {
+      return []
+    }
+    return STEEL_SECTIONS.filter((section) => section.category === selectedCategoryId)
+  }, [selectedCategoryId])
+
+  useEffect(() => {
+    if (selectedCategoryId === 'CUSTOM') {
+      return
+    }
+
+    const selectionStillValid = categorySections.some(
+      (section) => section.id === selectedSectionId,
+    )
+    if (selectionStillValid) {
+      return
+    }
+
+    setSelectedSectionId(categorySections[0]?.id ?? null)
+  }, [selectedCategoryId, selectedSectionId, categorySections])
 
   const projectedWidths = useMemo(() => {
     if (!selectedSection) {

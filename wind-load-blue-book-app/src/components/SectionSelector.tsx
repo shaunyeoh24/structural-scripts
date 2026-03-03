@@ -65,7 +65,7 @@ export function SectionSelector({
             <option value="">Select a section…</option>
             {filteredSections.map((section) => (
               <option key={section.id} value={section.id}>
-                {section.designation}
+                {section.designationDisplay || section.designation}
               </option>
             ))}
           </select>

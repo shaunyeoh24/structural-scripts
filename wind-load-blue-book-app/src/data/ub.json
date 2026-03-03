@@ -1,7 +1,7 @@
 [
   {
     "id": "UB_1016x305x584",
-    "designation": "1016 x 305 x 584 UB",
+    "designation": "UB 1016 x 305 x 584",
     "category": "UB",
     "massPerM_kg": 584,
     "h_mm": 1056,
@@ -35,7 +35,7 @@
   },
   {
     "id": "UB_1016x305x494",
-    "designation": "1016 x 305 x 494 UB",
+    "designation": "UB 1016 x 305 x 494",
     "category": "UB",
     "massPerM_kg": 494,
     "h_mm": 1036,
@@ -69,7 +69,7 @@
   },
   {
     "id": "UB_1016x305x438",
-    "designation": "1016 x 305 x 438 UB",
+    "designation": "UB 1016 x 305 x 438",
     "category": "UB",
     "massPerM_kg": 438,
     "h_mm": 1026,
@@ -103,7 +103,7 @@
   },
   {
     "id": "UB_1016x305x415",
-    "designation": "1016 x 305 x 415 UB",
+    "designation": "UB 1016 x 305 x 415",
     "category": "UB",
     "massPerM_kg": 415,
     "h_mm": 1020,
@@ -137,7 +137,7 @@
   },
   {
     "id": "UB_1016x305x393",
-    "designation": "1016 x 305 x 393 UB",
+    "designation": "UB 1016 x 305 x 393",
     "category": "UB",
     "massPerM_kg": 392.7,
     "h_mm": 1015.9,
@@ -171,7 +171,7 @@
   },
   {
     "id": "UB_1016x305x350",
-    "designation": "1016 x 305 x 350 UB",
+    "designation": "UB 1016 x 305 x 350",
     "category": "UB",
     "massPerM_kg": 350,
     "h_mm": 1008,
@@ -205,7 +205,7 @@
   },
   {
     "id": "UB_1016x305x314",
-    "designation": "1016 x 305 x 314 UB",
+    "designation": "UB 1016 x 305 x 314",
     "category": "UB",
     "massPerM_kg": 314.3,
     "h_mm": 999.9,
@@ -239,7 +239,7 @@
   },
   {
     "id": "UB_1016x305x272",
-    "designation": "1016 x 305 x 272 UB",
+    "designation": "UB 1016 x 305 x 272",
     "category": "UB",
     "massPerM_kg": 272.3,
     "h_mm": 990.1,
@@ -273,7 +273,7 @@
   },
   {
     "id": "UB_1016x305x249",
-    "designation": "1016 x 305 x 249 UB",
+    "designation": "UB 1016 x 305 x 249",
     "category": "UB",
     "massPerM_kg": 248.7,
     "h_mm": 980.1,
@@ -307,7 +307,7 @@
   },
   {
     "id": "UB_1016x305x222",
-    "designation": "1016 x 305 x 222 UB",
+    "designation": "UB 1016 x 305 x 222",
     "category": "UB",
     "massPerM_kg": 222,
     "h_mm": 970.3,
@@ -341,7 +341,7 @@
   },
   {
     "id": "UB_914x419x388",
-    "designation": "914 x 419 x 388 UB",
+    "designation": "UB 914 x 419 x 388",
     "category": "UB",
     "massPerM_kg": 388,
     "h_mm": 921,
@@ -375,7 +375,7 @@
   },
   {
     "id": "UB_914x419x343",
-    "designation": "914 x 419 x 343 UB",
+    "designation": "UB 914 x 419 x 343",
     "category": "UB",
     "massPerM_kg": 343.3,
     "h_mm": 911.8,
@@ -409,7 +409,7 @@
   },
   {
     "id": "UB_914x305x576",
-    "designation": "914 x 305 x 576 UB",
+    "designation": "UB 914 x 305 x 576",
     "category": "UB",
     "massPerM_kg": 576,
     "h_mm": 993,
@@ -443,7 +443,7 @@
   },
   {
     "id": "UB_914x305x521",
-    "designation": "914 x 305 x 521 UB",
+    "designation": "UB 914 x 305 x 521",
     "category": "UB",
     "massPerM_kg": 521,
     "h_mm": 981,
@@ -477,7 +477,7 @@
   },
   {
     "id": "UB_914x305x474",
-    "designation": "914 x 305 x 474 UB",
+    "designation": "UB 914 x 305 x 474",
     "category": "UB",
     "massPerM_kg": 474,
     "h_mm": 971,
@@ -511,7 +511,7 @@
   },
   {
     "id": "UB_914x305x425",
-    "designation": "914 x 305 x 425 UB",
+    "designation": "UB 914 x 305 x 425",
     "category": "UB",
     "massPerM_kg": 425,
     "h_mm": 961,
@@ -545,7 +545,7 @@
   },
   {
     "id": "UB_914x305x381",
-    "designation": "914 x 305 x 381 UB",
+    "designation": "UB 914 x 305 x 381",
     "category": "UB",
     "massPerM_kg": 381,
     "h_mm": 951,
@@ -579,7 +579,7 @@
   },
   {
     "id": "UB_914x305x345",
-    "designation": "914 x 305 x 345 UB",
+    "designation": "UB 914 x 305 x 345",
     "category": "UB",
     "massPerM_kg": 345,
     "h_mm": 943,
@@ -613,7 +613,7 @@
   },
   {
     "id": "UB_914x305x313",
-    "designation": "914 x 305 x 313 UB",
+    "designation": "UB 914 x 305 x 313",
     "category": "UB",
     "massPerM_kg": 313,
     "h_mm": 932,
@@ -647,7 +647,7 @@
   },
   {
     "id": "UB_914x305x289",
-    "designation": "914 x 305 x 289 UB",
+    "designation": "UB 914 x 305 x 289",
     "category": "UB",
     "massPerM_kg": 289.1,
     "h_mm": 926.6,
@@ -681,7 +681,7 @@
   },
   {
     "id": "UB_914x305x271",
-    "designation": "914 x 305 x 271 UB",
+    "designation": "UB 914 x 305 x 271",
     "category": "UB",
     "massPerM_kg": 271,
     "h_mm": 923,
@@ -715,7 +715,7 @@
   },
   {
     "id": "UB_914x305x253",
-    "designation": "914 x 305 x 253 UB",
+    "designation": "UB 914 x 305 x 253",
     "category": "UB",
     "massPerM_kg": 253.4,
     "h_mm": 918.4,
@@ -749,7 +749,7 @@
   },
   {
     "id": "UB_914x305x238",
-    "designation": "914 x 305 x 238 UB",
+    "designation": "UB 914 x 305 x 238",
     "category": "UB",
     "massPerM_kg": 238,
     "h_mm": 915,
@@ -783,7 +783,7 @@
   },
   {
     "id": "UB_914x305x224",
-    "designation": "914 x 305 x 224 UB",
+    "designation": "UB 914 x 305 x 224",
     "category": "UB",
     "massPerM_kg": 224.2,
     "h_mm": 910.4,
@@ -817,7 +817,7 @@
   },
   {
     "id": "UB_914x305x201",
-    "designation": "914 x 305 x 201 UB",
+    "designation": "UB 914 x 305 x 201",
     "category": "UB",
     "massPerM_kg": 200.9,
     "h_mm": 903,
@@ -851,7 +851,7 @@
   },
   {
     "id": "UB_838x292x226",
-    "designation": "838 x 292 x 226 UB",
+    "designation": "UB 838 x 292 x 226",
     "category": "UB",
     "massPerM_kg": 226.5,
     "h_mm": 850.9,
@@ -885,7 +885,7 @@
   },
   {
     "id": "UB_838x292x194",
-    "designation": "838 x 292 x 194 UB",
+    "designation": "UB 838 x 292 x 194",
     "category": "UB",
     "massPerM_kg": 193.8,
     "h_mm": 840.7,
@@ -919,7 +919,7 @@
   },
   {
     "id": "UB_838x292x176",
-    "designation": "838 x 292 x 176 UB",
+    "designation": "UB 838 x 292 x 176",
     "category": "UB",
     "massPerM_kg": 175.9,
     "h_mm": 834.9,
@@ -953,7 +953,7 @@
   },
   {
     "id": "UB_762x267x197",
-    "designation": "762 x 267 x 197 UB",
+    "designation": "UB 762 x 267 x 197",
     "category": "UB",
     "massPerM_kg": 196.8,
     "h_mm": 769.8,
@@ -987,7 +987,7 @@
   },
   {
     "id": "UB_762x267x173",
-    "designation": "762 x 267 x 173 UB",
+    "designation": "UB 762 x 267 x 173",
     "category": "UB",
     "massPerM_kg": 173,
     "h_mm": 762.2,
@@ -1021,7 +1021,7 @@
   },
   {
     "id": "UB_762x267x147",
-    "designation": "762 x 267 x 147 UB",
+    "designation": "UB 762 x 267 x 147",
     "category": "UB",
     "massPerM_kg": 146.9,
     "h_mm": 754,
@@ -1055,7 +1055,7 @@
   },
   {
     "id": "UB_762x267x134",
-    "designation": "762 x 267 x 134 UB",
+    "designation": "UB 762 x 267 x 134",
     "category": "UB",
     "massPerM_kg": 133.9,
     "h_mm": 750,
@@ -1089,7 +1089,7 @@
   },
   {
     "id": "UB_686x254x170",
-    "designation": "686 x 254 x 170 UB",
+    "designation": "UB 686 x 254 x 170",
     "category": "UB",
     "massPerM_kg": 170.2,
     "h_mm": 692.9,
@@ -1123,7 +1123,7 @@
   },
   {
     "id": "UB_686x254x152",
-    "designation": "686 x 254 x 152 UB",
+    "designation": "UB 686 x 254 x 152",
     "category": "UB",
     "massPerM_kg": 152.4,
     "h_mm": 687.5,
@@ -1157,7 +1157,7 @@
   },
   {
     "id": "UB_686x254x140",
-    "designation": "686 x 254 x 140 UB",
+    "designation": "UB 686 x 254 x 140",
     "category": "UB",
     "massPerM_kg": 140.1,
     "h_mm": 683.5,
@@ -1191,7 +1191,7 @@
   },
   {
     "id": "UB_686x254x125",
-    "designation": "686 x 254 x 125 UB",
+    "designation": "UB 686 x 254 x 125",
     "category": "UB",
     "massPerM_kg": 125.2,
     "h_mm": 677.9,
@@ -1225,7 +1225,7 @@
   },
   {
     "id": "UB_610x305x238",
-    "designation": "610 x 305 x 238 UB",
+    "designation": "UB 610 x 305 x 238",
     "category": "UB",
     "massPerM_kg": 238.1,
     "h_mm": 635.8,
@@ -1259,7 +1259,7 @@
   },
   {
     "id": "UB_610x305x179",
-    "designation": "610 x 305 x 179 UB",
+    "designation": "UB 610 x 305 x 179",
     "category": "UB",
     "massPerM_kg": 179,
     "h_mm": 620.2,
@@ -1293,7 +1293,7 @@
   },
   {
     "id": "UB_610x305x149",
-    "designation": "610 x 305 x 149 UB",
+    "designation": "UB 610 x 305 x 149",
     "category": "UB",
     "massPerM_kg": 149.2,
     "h_mm": 612.4,
@@ -1327,7 +1327,7 @@
   },
   {
     "id": "UB_610x229x140",
-    "designation": "610 x 229 x 140 UB",
+    "designation": "UB 610 x 229 x 140",
     "category": "UB",
     "massPerM_kg": 139.9,
     "h_mm": 617.2,
@@ -1361,7 +1361,7 @@
   },
   {
     "id": "UB_610x229x125",
-    "designation": "610 x 229 x 125 UB",
+    "designation": "UB 610 x 229 x 125",
     "category": "UB",
     "massPerM_kg": 125.1,
     "h_mm": 612.2,
@@ -1395,7 +1395,7 @@
   },
   {
     "id": "UB_610x229x113",
-    "designation": "610 x 229 x 113 UB",
+    "designation": "UB 610 x 229 x 113",
     "category": "UB",
     "massPerM_kg": 113,
     "h_mm": 607.6,
@@ -1429,7 +1429,7 @@
   },
   {
     "id": "UB_610x229x101",
-    "designation": "610 x 229 x 101 UB",
+    "designation": "UB 610 x 229 x 101",
     "category": "UB",
     "massPerM_kg": 101.2,
     "h_mm": 602.6,
@@ -1463,7 +1463,7 @@
   },
   {
     "id": "UB_610x178x100",
-    "designation": "610 x 178 x 100 UB",
+    "designation": "UB 610 x 178 x 100",
     "category": "UB",
     "massPerM_kg": 100.3,
     "h_mm": 607.4,
@@ -1497,7 +1497,7 @@
   },
   {
     "id": "UB_610x178x92",
-    "designation": "610 x 178 x 92 UB",
+    "designation": "UB 610 x 178 x 92",
     "category": "UB",
     "massPerM_kg": 92.2,
     "h_mm": 603,
@@ -1531,7 +1531,7 @@
   },
   {
     "id": "UB_610x178x82",
-    "designation": "610 x 178 x 82 UB",
+    "designation": "UB 610 x 178 x 82",
     "category": "UB",
     "massPerM_kg": 81.8,
     "h_mm": 598.6,
@@ -1565,7 +1565,7 @@
   },
   {
     "id": "UB_533x312x273",
-    "designation": "533 x 312 x 273 UB",
+    "designation": "UB 533 x 312 x 273",
     "category": "UB",
     "massPerM_kg": 273.3,
     "h_mm": 577.1,
@@ -1599,7 +1599,7 @@
   },
   {
     "id": "UB_533x312x219",
-    "designation": "533 x 312 x 219 UB",
+    "designation": "UB 533 x 312 x 219",
     "category": "UB",
     "massPerM_kg": 218.8,
     "h_mm": 560.3,
@@ -1633,7 +1633,7 @@
   },
   {
     "id": "UB_533x312x182",
-    "designation": "533 x 312 x 182 UB",
+    "designation": "UB 533 x 312 x 182",
     "category": "UB",
     "massPerM_kg": 181.5,
     "h_mm": 550.7,
@@ -1667,7 +1667,7 @@
   },
   {
     "id": "UB_533x312x151",
-    "designation": "533 x 312 x 151 UB",
+    "designation": "UB 533 x 312 x 151",
     "category": "UB",
     "massPerM_kg": 150.6,
     "h_mm": 542.5,
@@ -1701,7 +1701,7 @@
   },
   {
     "id": "UB_533x210x138",
-    "designation": "533 x 210 x 138 UB",
+    "designation": "UB 533 x 210 x 138",
     "category": "UB",
     "massPerM_kg": 138.3,
     "h_mm": 549.1,
@@ -1735,7 +1735,7 @@
   },
   {
     "id": "UB_533x210x122",
-    "designation": "533 x 210 x 122 UB",
+    "designation": "UB 533 x 210 x 122",
     "category": "UB",
     "massPerM_kg": 122,
     "h_mm": 544.5,
@@ -1769,7 +1769,7 @@
   },
   {
     "id": "UB_533x210x109",
-    "designation": "533 x 210 x 109 UB",
+    "designation": "UB 533 x 210 x 109",
     "category": "UB",
     "massPerM_kg": 109,
     "h_mm": 539.5,
@@ -1803,7 +1803,7 @@
   },
   {
     "id": "UB_533x210x101",
-    "designation": "533 x 210 x 101 UB",
+    "designation": "UB 533 x 210 x 101",
     "category": "UB",
     "massPerM_kg": 101,
     "h_mm": 536.7,
@@ -1837,7 +1837,7 @@
   },
   {
     "id": "UB_533x210x92",
-    "designation": "533 x 210 x 92 UB",
+    "designation": "UB 533 x 210 x 92",
     "category": "UB",
     "massPerM_kg": 92.1,
     "h_mm": 533.1,
@@ -1871,7 +1871,7 @@
   },
   {
     "id": "UB_533x210x82",
-    "designation": "533 x 210 x 82 UB",
+    "designation": "UB 533 x 210 x 82",
     "category": "UB",
     "massPerM_kg": 82.2,
     "h_mm": 528.3,
@@ -1905,7 +1905,7 @@
   },
   {
     "id": "UB_533x165x85",
-    "designation": "533 x 165 x 85 UB",
+    "designation": "UB 533 x 165 x 85",
     "category": "UB",
     "massPerM_kg": 84.8,
     "h_mm": 534.9,
@@ -1939,7 +1939,7 @@
   },
   {
     "id": "UB_533x165x75",
-    "designation": "533 x 165 x 75 UB",
+    "designation": "UB 533 x 165 x 75",
     "category": "UB",
     "massPerM_kg": 74.7,
     "h_mm": 529.1,
@@ -1973,7 +1973,7 @@
   },
   {
     "id": "UB_533x165x66",
-    "designation": "533 x 165 x 66 UB",
+    "designation": "UB 533 x 165 x 66",
     "category": "UB",
     "massPerM_kg": 65.7,
     "h_mm": 524.7,
@@ -2007,7 +2007,7 @@
   },
   {
     "id": "UB_457x191x161",
-    "designation": "457 x 191 x 161 UB",
+    "designation": "UB 457 x 191 x 161",
     "category": "UB",
     "massPerM_kg": 161.4,
     "h_mm": 492,
@@ -2041,7 +2041,7 @@
   },
   {
     "id": "UB_457x191x133",
-    "designation": "457 x 191 x 133 UB",
+    "designation": "UB 457 x 191 x 133",
     "category": "UB",
     "massPerM_kg": 133.3,
     "h_mm": 480.6,
@@ -2075,7 +2075,7 @@
   },
   {
     "id": "UB_457x191x106",
-    "designation": "457 x 191 x 106 UB",
+    "designation": "UB 457 x 191 x 106",
     "category": "UB",
     "massPerM_kg": 105.8,
     "h_mm": 469.2,
@@ -2109,7 +2109,7 @@
   },
   {
     "id": "UB_457x191x98",
-    "designation": "457 x 191 x 98 UB",
+    "designation": "UB 457 x 191 x 98",
     "category": "UB",
     "massPerM_kg": 98.3,
     "h_mm": 467.2,
@@ -2143,7 +2143,7 @@
   },
   {
     "id": "UB_457x191x89",
-    "designation": "457 x 191 x 89 UB",
+    "designation": "UB 457 x 191 x 89",
     "category": "UB",
     "massPerM_kg": 89.3,
     "h_mm": 463.4,
@@ -2177,7 +2177,7 @@
   },
   {
     "id": "UB_457x191x82",
-    "designation": "457 x 191 x 82 UB",
+    "designation": "UB 457 x 191 x 82",
     "category": "UB",
     "massPerM_kg": 82,
     "h_mm": 460,
@@ -2211,7 +2211,7 @@
   },
   {
     "id": "UB_457x191x74",
-    "designation": "457 x 191 x 74 UB",
+    "designation": "UB 457 x 191 x 74",
     "category": "UB",
     "massPerM_kg": 74.3,
     "h_mm": 457,
@@ -2245,7 +2245,7 @@
   },
   {
     "id": "UB_457x191x67",
-    "designation": "457 x 191 x 67 UB",
+    "designation": "UB 457 x 191 x 67",
     "category": "UB",
     "massPerM_kg": 67.1,
     "h_mm": 453.4,
@@ -2279,7 +2279,7 @@
   },
   {
     "id": "UB_457x152x82",
-    "designation": "457 x 152 x 82 UB",
+    "designation": "UB 457 x 152 x 82",
     "category": "UB",
     "massPerM_kg": 82.1,
     "h_mm": 465.8,
@@ -2313,7 +2313,7 @@
   },
   {
     "id": "UB_457x152x74",
-    "designation": "457 x 152 x 74 UB",
+    "designation": "UB 457 x 152 x 74",
     "category": "UB",
     "massPerM_kg": 74.2,
     "h_mm": 462,
@@ -2347,7 +2347,7 @@
   },
   {
     "id": "UB_457x152x67",
-    "designation": "457 x 152 x 67 UB",
+    "designation": "UB 457 x 152 x 67",
     "category": "UB",
     "massPerM_kg": 67.2,
     "h_mm": 458,
@@ -2381,7 +2381,7 @@
   },
   {
     "id": "UB_457x152x60",
-    "designation": "457 x 152 x 60 UB",
+    "designation": "UB 457 x 152 x 60",
     "category": "UB",
     "massPerM_kg": 59.8,
     "h_mm": 454.6,
@@ -2415,7 +2415,7 @@
   },
   {
     "id": "UB_457x152x52",
-    "designation": "457 x 152 x 52 UB",
+    "designation": "UB 457 x 152 x 52",
     "category": "UB",
     "massPerM_kg": 52.3,
     "h_mm": 449.8,
@@ -2449,7 +2449,7 @@
   },
   {
     "id": "UB_406x178x85",
-    "designation": "406 x 178 x 85 UB",
+    "designation": "UB 406 x 178 x 85",
     "category": "UB",
     "massPerM_kg": 85.3,
     "h_mm": 417.2,
@@ -2483,7 +2483,7 @@
   },
   {
     "id": "UB_406x178x74",
-    "designation": "406 x 178 x 74 UB",
+    "designation": "UB 406 x 178 x 74",
     "category": "UB",
     "massPerM_kg": 74.2,
     "h_mm": 412.8,
@@ -2517,7 +2517,7 @@
   },
   {
     "id": "UB_406x178x67",
-    "designation": "406 x 178 x 67 UB",
+    "designation": "UB 406 x 178 x 67",
     "category": "UB",
     "massPerM_kg": 67.1,
     "h_mm": 409.4,
@@ -2551,7 +2551,7 @@
   },
   {
     "id": "UB_406x178x60",
-    "designation": "406 x 178 x 60 UB",
+    "designation": "UB 406 x 178 x 60",
     "category": "UB",
     "massPerM_kg": 60.1,
     "h_mm": 406.4,
@@ -2585,7 +2585,7 @@
   },
   {
     "id": "UB_406x178x54",
-    "designation": "406 x 178 x 54 UB",
+    "designation": "UB 406 x 178 x 54",
     "category": "UB",
     "massPerM_kg": 54.1,
     "h_mm": 402.6,
@@ -2619,7 +2619,7 @@
   },
   {
     "id": "UB_406x140x53",
-    "designation": "406 x 140 x 53 UB",
+    "designation": "UB 406 x 140 x 53",
     "category": "UB",
     "massPerM_kg": 53.3,
     "h_mm": 406.6,
@@ -2653,7 +2653,7 @@
   },
   {
     "id": "UB_406x140x46",
-    "designation": "406 x 140 x 46 UB",
+    "designation": "UB 406 x 140 x 46",
     "category": "UB",
     "massPerM_kg": 46,
     "h_mm": 403.2,
@@ -2687,7 +2687,7 @@
   },
   {
     "id": "UB_406x140x39",
-    "designation": "406 x 140 x 39 UB",
+    "designation": "UB 406 x 140 x 39",
     "category": "UB",
     "massPerM_kg": 39,
     "h_mm": 398,
@@ -2721,7 +2721,7 @@
   },
   {
     "id": "UB_356x171x67",
-    "designation": "356 x 171 x 67 UB",
+    "designation": "UB 356 x 171 x 67",
     "category": "UB",
     "massPerM_kg": 67.1,
     "h_mm": 363.4,
@@ -2755,7 +2755,7 @@
   },
   {
     "id": "UB_356x171x57",
-    "designation": "356 x 171 x 57 UB",
+    "designation": "UB 356 x 171 x 57",
     "category": "UB",
     "massPerM_kg": 57,
     "h_mm": 358,
@@ -2789,7 +2789,7 @@
   },
   {
     "id": "UB_356x171x51",
-    "designation": "356 x 171 x 51 UB",
+    "designation": "UB 356 x 171 x 51",
     "category": "UB",
     "massPerM_kg": 51,
     "h_mm": 355,
@@ -2823,7 +2823,7 @@
   },
   {
     "id": "UB_356x171x45",
-    "designation": "356 x 171 x 45 UB",
+    "designation": "UB 356 x 171 x 45",
     "category": "UB",
     "massPerM_kg": 45,
     "h_mm": 351.4,
@@ -2857,7 +2857,7 @@
   },
   {
     "id": "UB_356x127x39",
-    "designation": "356 x 127 x 39 UB",
+    "designation": "UB 356 x 127 x 39",
     "category": "UB",
     "massPerM_kg": 39.1,
     "h_mm": 353.4,
@@ -2891,7 +2891,7 @@
   },
   {
     "id": "UB_356x127x33",
-    "designation": "356 x 127 x 33 UB",
+    "designation": "UB 356 x 127 x 33",
     "category": "UB",
     "massPerM_kg": 33.1,
     "h_mm": 349,
@@ -2925,7 +2925,7 @@
   },
   {
     "id": "UB_305x165x54",
-    "designation": "305 x 165 x 54 UB",
+    "designation": "UB 305 x 165 x 54",
     "category": "UB",
     "massPerM_kg": 54,
     "h_mm": 310.4,
@@ -2959,7 +2959,7 @@
   },
   {
     "id": "UB_305x165x46",
-    "designation": "305 x 165 x 46 UB",
+    "designation": "UB 305 x 165 x 46",
     "category": "UB",
     "massPerM_kg": 46.1,
     "h_mm": 306.6,
@@ -2993,7 +2993,7 @@
   },
   {
     "id": "UB_305x165x40",
-    "designation": "305 x 165 x 40 UB",
+    "designation": "UB 305 x 165 x 40",
     "category": "UB",
     "massPerM_kg": 40.3,
     "h_mm": 303.4,
@@ -3027,7 +3027,7 @@
   },
   {
     "id": "UB_305x127x48",
-    "designation": "305 x 127 x 48 UB",
+    "designation": "UB 305 x 127 x 48",
     "category": "UB",
     "massPerM_kg": 48.1,
     "h_mm": 311,
@@ -3061,7 +3061,7 @@
   },
   {
     "id": "UB_305x127x42",
-    "designation": "305 x 127 x 42 UB",
+    "designation": "UB 305 x 127 x 42",
     "category": "UB",
     "massPerM_kg": 41.9,
     "h_mm": 307.2,
@@ -3095,7 +3095,7 @@
   },
   {
     "id": "UB_305x127x37",
-    "designation": "305 x 127 x 37 UB",
+    "designation": "UB 305 x 127 x 37",
     "category": "UB",
     "massPerM_kg": 37,
     "h_mm": 304.4,
@@ -3129,7 +3129,7 @@
   },
   {
     "id": "UB_305x102x33",
-    "designation": "305 x 102 x 33 UB",
+    "designation": "UB 305 x 102 x 33",
     "category": "UB",
     "massPerM_kg": 32.8,
     "h_mm": 312.7,
@@ -3163,7 +3163,7 @@
   },
   {
     "id": "UB_305x102x28",
-    "designation": "305 x 102 x 28 UB",
+    "designation": "UB 305 x 102 x 28",
     "category": "UB",
     "massPerM_kg": 28.2,
     "h_mm": 308.7,
@@ -3197,7 +3197,7 @@
   },
   {
     "id": "UB_305x102x25",
-    "designation": "305 x 102 x 25 UB",
+    "designation": "UB 305 x 102 x 25",
     "category": "UB",
     "massPerM_kg": 24.8,
     "h_mm": 305.1,
@@ -3231,7 +3231,7 @@
   },
   {
     "id": "UB_254x146x43",
-    "designation": "254 x 146 x 43 UB",
+    "designation": "UB 254 x 146 x 43",
     "category": "UB",
     "massPerM_kg": 43,
     "h_mm": 259.6,
@@ -3265,7 +3265,7 @@
   },
   {
     "id": "UB_254x146x37",
-    "designation": "254 x 146 x 37 UB",
+    "designation": "UB 254 x 146 x 37",
     "category": "UB",
     "massPerM_kg": 37,
     "h_mm": 256,
@@ -3299,7 +3299,7 @@
   },
   {
     "id": "UB_254x146x31",
-    "designation": "254 x 146 x 31 UB",
+    "designation": "UB 254 x 146 x 31",
     "category": "UB",
     "massPerM_kg": 31.1,
     "h_mm": 251.4,
@@ -3333,7 +3333,7 @@
   },
   {
     "id": "UB_254x102x28",
-    "designation": "254 x 102 x 28 UB",
+    "designation": "UB 254 x 102 x 28",
     "category": "UB",
     "massPerM_kg": 28.3,
     "h_mm": 260.4,
@@ -3367,7 +3367,7 @@
   },
   {
     "id": "UB_254x102x25",
-    "designation": "254 x 102 x 25 UB",
+    "designation": "UB 254 x 102 x 25",
     "category": "UB",
     "massPerM_kg": 25.2,
     "h_mm": 257.2,
@@ -3401,7 +3401,7 @@
   },
   {
     "id": "UB_254x102x22",
-    "designation": "254 x 102 x 22 UB",
+    "designation": "UB 254 x 102 x 22",
     "category": "UB",
     "massPerM_kg": 22,
     "h_mm": 254,
@@ -3435,7 +3435,7 @@
   },
   {
     "id": "UB_203x133x30",
-    "designation": "203 x 133 x 30 UB",
+    "designation": "UB 203 x 133 x 30",
     "category": "UB",
     "massPerM_kg": 30,
     "h_mm": 206.8,
@@ -3469,7 +3469,7 @@
   },
   {
     "id": "UB_203x133x25",
-    "designation": "203 x 133 x 25 UB",
+    "designation": "UB 203 x 133 x 25",
     "category": "UB",
     "massPerM_kg": 25.1,
     "h_mm": 203.2,
@@ -3503,7 +3503,7 @@
   },
   {
     "id": "UB_203x102x23",
-    "designation": "203 x 102 x 23 UB",
+    "designation": "UB 203 x 102 x 23",
     "category": "UB",
     "massPerM_kg": 23.1,
     "h_mm": 203.2,
@@ -3537,7 +3537,7 @@
   },
   {
     "id": "UB_178x102x19",
-    "designation": "178 x 102 x 19 UB",
+    "designation": "UB 178 x 102 x 19",
     "category": "UB",
     "massPerM_kg": 19,
     "h_mm": 177.8,
@@ -3571,7 +3571,7 @@
   },
   {
     "id": "UB_152x89x16",
-    "designation": "152 x 89 x 16 UB",
+    "designation": "UB 152 x 89 x 16",
     "category": "UB",
     "massPerM_kg": 16,
     "h_mm": 152.4,
@@ -3605,7 +3605,7 @@
   },
   {
     "id": "UB_127x76x13",
-    "designation": "127 x 76 x 13 UB",
+    "designation": "UB 127 x 76 x 13",
     "category": "UB",
     "massPerM_kg": 13,
     "h_mm": 127,
