@@ -1,7 +1,7 @@
 [
   {
     "id": "UBP_356x368x174",
-    "designation": "356 x 368 x 174 UBP",
+    "designation": "UBP 356 x 368 x 174",
     "category": "UBP",
     "massPerM_kg": 173.9,
     "h_mm": 361.4,
@@ -35,7 +35,7 @@
   },
   {
     "id": "UBP_356x368x152",
-    "designation": "356 x 368 x 152 UBP",
+    "designation": "UBP 356 x 368 x 152",
     "category": "UBP",
     "massPerM_kg": 152,
     "h_mm": 356.4,
@@ -69,7 +69,7 @@
   },
   {
     "id": "UBP_356x368x133",
-    "designation": "356 x 368 x 133 UBP",
+    "designation": "UBP 356 x 368 x 133",
     "category": "UBP",
     "massPerM_kg": 133,
     "h_mm": 352,
@@ -103,7 +103,7 @@
   },
   {
     "id": "UBP_356x368x109",
-    "designation": "356 x 368 x 109 UBP",
+    "designation": "UBP 356 x 368 x 109",
     "category": "UBP",
     "massPerM_kg": 108.9,
     "h_mm": 346.4,
@@ -137,7 +137,7 @@
   },
   {
     "id": "UBP_305x305x223",
-    "designation": "305 x 305 x 223 UBP",
+    "designation": "UBP 305 x 305 x 223",
     "category": "UBP",
     "massPerM_kg": 222.9,
     "h_mm": 337.9,
@@ -171,7 +171,7 @@
   },
   {
     "id": "UBP_305x305x186",
-    "designation": "305 x 305 x 186 UBP",
+    "designation": "UBP 305 x 305 x 186",
     "category": "UBP",
     "massPerM_kg": 186,
     "h_mm": 328.3,
@@ -205,7 +205,7 @@
   },
   {
     "id": "UBP_305x305x149",
-    "designation": "305 x 305 x 149 UBP",
+    "designation": "UBP 305 x 305 x 149",
     "category": "UBP",
     "massPerM_kg": 149.1,
     "h_mm": 318.5,
@@ -239,7 +239,7 @@
   },
   {
     "id": "UBP_305x305x126",
-    "designation": "305 x 305 x 126 UBP",
+    "designation": "UBP 305 x 305 x 126",
     "category": "UBP",
     "massPerM_kg": 126.1,
     "h_mm": 312.3,
@@ -273,7 +273,7 @@
   },
   {
     "id": "UBP_305x305x110",
-    "designation": "305 x 305 x 110 UBP",
+    "designation": "UBP 305 x 305 x 110",
     "category": "UBP",
     "massPerM_kg": 110,
     "h_mm": 307.9,
@@ -307,7 +307,7 @@
   },
   {
     "id": "UBP_305x305x95",
-    "designation": "305 x 305 x 95 UBP",
+    "designation": "UBP 305 x 305 x 95",
     "category": "UBP",
     "massPerM_kg": 94.9,
     "h_mm": 303.7,
@@ -341,7 +341,7 @@
   },
   {
     "id": "UBP_305x305x88",
-    "designation": "305 x 305 x 88 UBP",
+    "designation": "UBP 305 x 305 x 88",
     "category": "UBP",
     "massPerM_kg": 88,
     "h_mm": 301.7,
@@ -375,7 +375,7 @@
   },
   {
     "id": "UBP_305x305x79",
-    "designation": "305 x 305 x 79 UBP",
+    "designation": "UBP 305 x 305 x 79",
     "category": "UBP",
     "massPerM_kg": 78.9,
     "h_mm": 299.3,
@@ -409,7 +409,7 @@
   },
   {
     "id": "UBP_254x254x85",
-    "designation": "254 x 254 x 85 UBP",
+    "designation": "UBP 254 x 254 x 85",
     "category": "UBP",
     "massPerM_kg": 85.1,
     "h_mm": 254.3,
@@ -443,7 +443,7 @@
   },
   {
     "id": "UBP_254x254x71",
-    "designation": "254 x 254 x 71 UBP",
+    "designation": "UBP 254 x 254 x 71",
     "category": "UBP",
     "massPerM_kg": 71,
     "h_mm": 249.7,
@@ -477,7 +477,7 @@
   },
   {
     "id": "UBP_254x254x63",
-    "designation": "254 x 254 x 63 UBP",
+    "designation": "UBP 254 x 254 x 63",
     "category": "UBP",
     "massPerM_kg": 63,
     "h_mm": 247.1,
@@ -511,7 +511,7 @@
   },
   {
     "id": "UBP_203x203x54",
-    "designation": "203 x 203 x 54 UBP",
+    "designation": "UBP 203 x 203 x 54",
     "category": "UBP",
     "massPerM_kg": 53.9,
     "h_mm": 204,
@@ -545,7 +545,7 @@
   },
   {
     "id": "UBP_203x203x45",
-    "designation": "203 x 203 x 45 UBP",
+    "designation": "UBP 203 x 203 x 45",
     "category": "UBP",
     "massPerM_kg": 44.9,
     "h_mm": 200.2,

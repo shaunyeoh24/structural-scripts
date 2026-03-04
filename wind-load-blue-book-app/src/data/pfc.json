@@ -1,7 +1,7 @@
 [
   {
     "id": "PFC_430x100x64",
-    "designation": "430 x 100x64 PFC",
+    "designation": "PFC 430 x 100 x 64",
     "category": "PFC",
     "h_mm": 430,
     "b_mm": 100,
@@ -36,7 +36,7 @@
   },
   {
     "id": "PFC_380x100x54",
-    "designation": "380 x 100x54 PFC",
+    "designation": "PFC 380 x 100 x 54",
     "category": "PFC",
     "h_mm": 380,
     "b_mm": 100,
@@ -71,7 +71,7 @@
   },
   {
     "id": "PFC_300x100x46",
-    "designation": "300 x 100x46 PFC",
+    "designation": "PFC 300 x 100 x 46",
     "category": "PFC",
     "h_mm": 300,
     "b_mm": 100,
@@ -106,7 +106,7 @@
   },
   {
     "id": "PFC_300x90x41",
-    "designation": "300 x 90x41 PFC",
+    "designation": "PFC 300 x 90 x 41",
     "category": "PFC",
     "h_mm": 300,
     "b_mm": 90,
@@ -141,7 +141,7 @@
   },
   {
     "id": "PFC_260x90x35",
-    "designation": "260 x 90x35 PFC",
+    "designation": "PFC 260 x 90 x 35",
     "category": "PFC",
     "h_mm": 260,
     "b_mm": 90,
@@ -176,7 +176,7 @@
   },
   {
     "id": "PFC_260x75x28",
-    "designation": "260 x 75x28 PFC",
+    "designation": "PFC 260 x 75 x 28",
     "category": "PFC",
     "h_mm": 260,
     "b_mm": 75,
@@ -211,7 +211,7 @@
   },
   {
     "id": "PFC_230x90x32",
-    "designation": "230 x 90x32 PFC",
+    "designation": "PFC 230 x 90 x 32",
     "category": "PFC",
     "h_mm": 230,
     "b_mm": 90,
@@ -246,7 +246,7 @@
   },
   {
     "id": "PFC_230x75x26",
-    "designation": "230 x 75x26 PFC",
+    "designation": "PFC 230 x 75 x 26",
     "category": "PFC",
     "h_mm": 230,
     "b_mm": 75,
@@ -281,7 +281,7 @@
   },
   {
     "id": "PFC_200x90x30",
-    "designation": "200 x 90x30 PFC",
+    "designation": "PFC 200 x 90 x 30",
     "category": "PFC",
     "h_mm": 200,
     "b_mm": 90,
@@ -316,7 +316,7 @@
   },
   {
     "id": "PFC_200x75x23",
-    "designation": "200 x 75x23 PFC",
+    "designation": "PFC 200 x 75 x 23",
     "category": "PFC",
     "h_mm": 200,
     "b_mm": 75,
@@ -351,7 +351,7 @@
   },
   {
     "id": "PFC_180x90x26",
-    "designation": "180 x 90x26 PFC",
+    "designation": "PFC 180 x 90 x 26",
     "category": "PFC",
     "h_mm": 180,
     "b_mm": 90,
@@ -386,7 +386,7 @@
   },
   {
     "id": "PFC_180x75x20",
-    "designation": "180 x 75x20 PFC",
+    "designation": "PFC 180 x 75 x 20",
     "category": "PFC",
     "h_mm": 180,
     "b_mm": 75,
@@ -421,7 +421,7 @@
   },
   {
     "id": "PFC_150x90x24",
-    "designation": "150 x 90x24 PFC",
+    "designation": "PFC 150 x 90 x 24",
     "category": "PFC",
     "h_mm": 150,
     "b_mm": 90,
@@ -456,7 +456,7 @@
   },
   {
     "id": "PFC_150x75x18",
-    "designation": "150 x 75x18 PFC",
+    "designation": "PFC 150 x 75 x 18",
     "category": "PFC",
     "h_mm": 150,
     "b_mm": 75,
@@ -491,7 +491,7 @@
   },
   {
     "id": "PFC_125x65x15",
-    "designation": "125 x 65x15 PFC",
+    "designation": "PFC 125 x 65 x 15",
     "category": "PFC",
     "h_mm": 125,
     "b_mm": 65,
@@ -526,7 +526,7 @@
   },
   {
     "id": "PFC_100x50x10",
-    "designation": "100 x 50x10 PFC",
+    "designation": "PFC 100 x 50 x 10",
     "category": "PFC",
     "h_mm": 100,
     "b_mm": 50,

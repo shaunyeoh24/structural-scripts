@@ -80,9 +80,8 @@ export function ResultsPanel({
           <p>
             Section:{' '}
             <strong>
-              {section.designation} ({section.category})
+              {section.designation}
             </strong>
-            .
           </p>
         ) : (
           <p>

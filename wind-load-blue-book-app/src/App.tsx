@@ -17,7 +17,7 @@ function App() {
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null)
 
   const [windSettings, setWindSettings] = useState<WindSettings>({
-    V: 30,
+    V: 33.5,
     rho: 1.25,
     Cq: 1,
     projectedWidth: 0.3,

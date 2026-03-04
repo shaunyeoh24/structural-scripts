@@ -1,5 +1,6 @@
 import ubSections from './ub.json'
 import ucSections from './uc.json'
+import ubpSections from './ubp.json'
 import pfcSections from './pfc.json'
 import shsColdSections from './shs-cold.json'
 import rhsColdSections from './rhs-cold.json'
@@ -10,6 +11,7 @@ import chsHotSections from './chs-hot.json'
 export type SectionCategoryId =
   | 'UB'
   | 'UC'
+  | 'UBP'
   | 'PFC'
   | 'SHS'
   | 'RHS'
@@ -56,6 +58,7 @@ export interface SteelSection extends RawSection {
 export const SECTION_CATEGORIES: SectionCategory[] = [
   { id: 'UB', label: 'Universal Beams (UB)' },
   { id: 'UC', label: 'Universal Columns (UC)' },
+  { id: 'UBP', label: 'Universal Bearing Piles (UBP)'},
   { id: 'PFC', label: 'Parallel Flange Channels (PFC)' },
   { id: 'SHS', label: 'Square Hollow Sections (SHS)' },
   { id: 'RHS', label: 'Rectangular Hollow Sections (RHS)' },
@@ -65,6 +68,7 @@ export const SECTION_CATEGORIES: SectionCategory[] = [
 const RAW_SECTIONS: RawSection[] = [
   ...ubSections,
   ...ucSections,
+  ...ubpSections,
   ...pfcSections,
   ...shsColdSections,
   ...rhsColdSections,
@@ -90,6 +94,7 @@ function toSectionCategoryId(value: string): SectionCategoryId | null {
   switch (value) {
     case 'UB':
     case 'UC':
+    case 'UBP':
     case 'PFC':
     case 'SHS':
     case 'RHS':
@@ -158,6 +163,7 @@ function computeProjectedWidths(section: RawSection): ProjectedWidths {
   switch (section.category) {
     case 'UB':
     case 'UC':
+    case 'UBP':
     case 'PFC': {
       const h = section.h ?? toMeters(section.h_mm)
       const b = section.b ?? toMeters(section.b_mm)
