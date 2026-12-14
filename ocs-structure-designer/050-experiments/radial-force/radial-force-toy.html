@@ -124,7 +124,7 @@ main{display:flex;flex-direction:column;gap:18px;min-width:0}
 .tog[aria-pressed=true]::before{content:"";position:absolute;left:9px;right:9px;bottom:3px;height:2.5px;border-radius:2px;background:currentColor}
 .tog:focus-visible,.pop input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes tipIn{from{opacity:0}to{opacity:1}}
-[data-tip]:hover::after,.tog:focus-visible::after{content:attr(data-tip);position:absolute;top:100%;left:50%;transform:translateX(-50%);border-top:7px solid transparent;background-clip:padding-box;white-space:nowrap;z-index:30;background:var(--ink);color:var(--panel);font-size:11px;font-weight:600;padding:4px 8px;border-radius:7px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));animation:tipIn .12s .45s both}
+[data-tip]:hover::after,.tog:focus-visible::after{content:attr(data-tip);position:absolute;top:100%;left:50%;transform:translateX(-50%);border-top:7px solid transparent;white-space:nowrap;z-index:30;background:var(--ink);background-clip:padding-box;color:var(--panel);font-size:11px;font-weight:600;line-height:14px;padding:4px 9px;border-radius:7px/14px 14px 7px 7px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));animation:tipIn .12s .45s both}
 .tog:focus-visible::after{animation-delay:0s}
 .tog.tip-hide::after{display:none!important}
 .trackSplit{position:relative;display:inline-flex}
@@ -255,7 +255,7 @@ canvas#c3d:active{cursor:grabbing}
       <span class="tip">right-click Track for opacity · click a dimension box to edit it</span>
     </div>
     <div class="stage"><div class="frame"><svg id="plan"></svg><div class="hint tl">drag: pan · wheel: zoom · double-click: fit</div></div></div>
-    <div class="legend" data-view="p"><span><i style="background:var(--wire)"></i>contact wire</span><span><i style="background:var(--axis)"></i>track axis</span><span><i style="background:var(--stag)"></i>stagger term</span><span><i style="background:var(--curve)"></i>curvature term</span><span><i style="background:var(--res)"></i>resultant on support</span><span class="legRuler" style="display:none"><i style="background:var(--stag);opacity:.5"></i>stagger ruler: b in m, + right of the track axis</span></div>
+    <div class="legend" data-view="p"><span><i style="background:var(--wire)"></i>contact wire</span><span><i style="background:var(--axis)"></i>track axis</span><span><i style="background:var(--stag);opacity:.5"></i>steady arm: stagger share</span><span><i style="background:var(--curve);opacity:.5"></i>steady arm: curvature share</span><span><i style="background:var(--res)"></i>resultant on support i</span><span class="legRuler" style="display:none"><i style="background:var(--stag);opacity:.5"></i>stagger ruler: b in m, + right of the track axis</span></div>
   </section>
 
   <section class="card">
@@ -271,7 +271,7 @@ canvas#c3d:active{cursor:grabbing}
       <span class="tip">right-click Track for opacity · click a dimension box to edit it</span>
     </div>
     <div class="stage"><div class="frame"><canvas id="c3d"></canvas><div class="hint">drag: orbit · wheel: zoom · middle-drag or Shift+drag: pan · double middle-click: reset</div></div></div>
-    <div class="legend" data-view="d"><span><i style="background:var(--wire)"></i>contact wire</span><span><i style="background:var(--axis)"></i>track axis</span><span><i style="background:var(--stag)"></i>stagger term</span><span><i style="background:var(--curve)"></i>curvature term</span><span><i style="background:var(--res)"></i>resultant on support</span><span class="legRuler" style="display:none"><i style="background:var(--stag);opacity:.5"></i>stagger ruler: b in m, + right of the track axis</span></div>
+    <div class="legend" data-view="d"><span><i style="background:var(--wire)"></i>contact wire</span><span><i style="background:var(--axis)"></i>track axis</span><span><i style="background:var(--stag);opacity:.5"></i>steady arm: stagger share</span><span><i style="background:var(--curve);opacity:.5"></i>steady arm: curvature share</span><span><i style="background:var(--res)"></i>resultant on support i</span><span class="legRuler" style="display:none"><i style="background:var(--stag);opacity:.5"></i>stagger ruler: b in m, + right of the track axis</span></div>
   </section>
 
   <section class="card math" id="math"></section>
@@ -627,7 +627,8 @@ function drawPlan(r) {
     const sk = S.sd[k] * SIDE, cx = X(p.x), r0 = k === 1 ? 9 : 7, y0 = T(Y(p.a)), pk = supPxOf(k, sx), cy = y0 - sk * (pk + r0);   // circle centre; its track-side edge is at T_S
     s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${T(Y(p.u))}" stroke="var(--axis)" stroke-width="1" stroke-dasharray="1 4"/>`;
     s += `<g class="sup" data-sup="${k}"><title>Click to edit support ${SUPN[k]}</title>${k === S.sel ? `<circle cx="${cx}" cy="${cy}" r="${r0 + 5}" fill="none" stroke="var(--accent)" stroke-width="2"/>` : ""}<circle class="dot" cx="${cx}" cy="${cy}" r="${r0}" fill="${k === 1 ? "var(--ink)" : "var(--panel)"}" stroke="var(--ink)" stroke-width="1.4"/></g>`;
-    if (k === 1) s += `<text x="${cx + r0 + 8}" y="${cy + 4}" font-size="11" fill="var(--muted)">support ${p.name}</text>`;
+    if (k === 1) { const pt = Math.abs(r.total) < 0.5 ? "" : r.total > 0 ? " (push-off)" : " (pull-off)", st = Math.abs(r.total) < 0.5 ? "" : r.total > 0 ? "steady arm in compression" : "steady arm in tension";
+      s += `<text x="${cx + r0 + 8}" y="${cy - 2}" font-size="11" fill="var(--muted)"><tspan font-weight="600" fill="var(--ink)">support ${p.name}${pt}</tspan><tspan x="${cx + r0 + 8}" dy="14" font-size="10.5" fill="var(--muted)">${st}</tspan></text>`; }
     else s += `<text x="${cx}" y="${sk > 0 ? cy - 16 : cy + 21}" text-anchor="middle" font-size="11" fill="var(--muted)">${p.name}</text>`;
     if (opt.tsdim) {                                                                                   // track-axis to support-face dimension, every support
       const dir = k === 0 ? 1 : -1, dx = cx + dir * 46, yf = y0 - sk * pk;   // support i: dimension on the left, clear of the force labels
@@ -651,9 +652,23 @@ function drawPlan(r) {
       <text x="${x + dxl}" y="${y2 - (L > 0 ? 7 + up : -15 - up)}" text-anchor="${dxl < 0 ? "end" : dxl > 0 ? "start" : "middle"}" font-size="11" font-weight="600" fill="${col}">${label} ${sgn(v, 0)} N</text>`;
   };
   if (opt.forces) {
-    s += arrow(px - 22, r.stag, "var(--stag)", "stagger", -4);
-    s += arrow(px + 22, r.curve, "var(--curve)", "curve", 4);
-    s += arrow(px, r.total, "var(--res)", "F", -14, -12);   // label to the left of the tip, clear of the support circle
+    // steady arm (wire node -> support i): light shading split by |stagger| : |curvature| from the wire end,
+    // chevrons show the internal force (compression: pointing inwards, tension: outwards), coloured by the part they sit on
+    const cy1 = T(Y(g.P[1].a)) - S.sd[1] * SIDE * (supPx + 9), dd = Math.sign(cy1 - py) || -1;
+    const ya = py + dd * 6, yb = cy1 - dd * 11, Larm = Math.abs(yb - ya), comp = r.total >= 0;
+    const fs = Math.abs(r.stag) / (Math.abs(r.stag) + Math.abs(r.curve) || 1), ym = ya + dd * fs * Larm;
+    const colAt = y => ((y - ym) * dd <= 0 ? "var(--stag)" : "var(--curve)");
+    if (fs > 0) s += `<line x1="${px}" y1="${ya}" x2="${px}" y2="${ym}" stroke="var(--stag)" stroke-opacity=".45" stroke-width="6.4"/>`;
+    if (fs < 1) s += `<line x1="${px}" y1="${ym}" x2="${px}" y2="${yb}" stroke="var(--curve)" stroke-opacity=".45" stroke-width="6.4"/>`;
+    const chev = (y, d) => `<polyline points="${px - 5},${y - d * 6} ${px},${y} ${px + 5},${y - d * 6}" fill="none" stroke="${colAt(y)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (Larm > 30) s += comp ? chev(ya + dd * 12, dd) + chev(yb - dd * 12, -dd) : chev(ya + dd * 4, -dd) + chev(yb - dd * 4, dd);
+    const armLab = (y, t, v, c) => Math.abs(v) < 0.5 ? "" : `<text x="${px - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="${c}" stroke="var(--canvas)" stroke-width="3" paint-order="stroke">${t} ${sgn(v, 0)} N</text>`;
+    const dS = Math.max(36, Math.abs((ya + ym) / 2 - py)), dC = Math.max(dS + 15, Math.abs((ym + yb) / 2 - py));
+    s += armLab(py + dd * dS, "stagger", r.stag, "var(--stag)") + armLab(py + dd * dC, "curvature", r.curve, "var(--curve)");
+    // resultant: beside the steady arm when pushing towards the support, on the wire node when pulling away
+    const Lr = Math.max(40, Math.min(110, supPx - 24)), xr = comp ? px + 16 : px, dr = comp ? dd : -dd, y2 = py + dr * Lr;
+    s += `<line x1="${xr}" y1="${py}" x2="${xr}" y2="${y2 - dr * 8}" stroke="var(--res)" stroke-width="3" stroke-linecap="round"/><polygon points="${xr},${y2} ${xr - 5.5},${y2 - dr * 10.5} ${xr + 5.5},${y2 - dr * 10.5}" fill="var(--res)"/>`;
+    s += `<text x="${xr + 10}" y="${comp ? (py + y2) / 2 + 4 : y2 + 4}" font-size="11" font-weight="600" fill="var(--res)" stroke="var(--canvas)" stroke-width="3" paint-order="stroke">F${sub("R,i")} = ${sgn(r.total, 0)} N</tspan></text>`;
   }
   const sbx = 16, sby = Hh - 36;
   s += `<line x1="${sbx}" y1="${sby}" x2="${sbx + 10 * sx}" y2="${sby}" stroke="var(--ink)" stroke-width="2"/><text x="${sbx}" y="${sby - 6}" font-size="10.5" fill="var(--muted)">10 m along track</text>`;
@@ -683,6 +698,10 @@ function draw3D(r) {
     const depth = y1 * cp - z * sp, up = y1 * sp + z * cp, sc = k0 * D / Math.max(D + depth, 5);
     return [w / 2 + view.panX + x1 * sc, h * 0.58 + view.panY - up * sc];
   };
+  const D3 = (x, y, z) => { const X = x + cxo, yy = S.side * y; return (-sy * X + cy * yy) * cp - z * sp; };
+  const labels3 = [];                              // labels queued with their depth, drawn back to front at the end
+  const top3 = [];
+  let supBox = null;                               // support i label box (screen), so the arm labels can keep out of it                                 // force labels on the steady arm: always drawn last so no box can hide them
   const line = (a, b, c, wd = 1, dash) => { ctx.beginPath(); ctx.moveTo(...P3(...a)); ctx.lineTo(...P3(...b)); ctx.strokeStyle = c; ctx.lineWidth = wd; ctx.setLineDash(dash || []); ctx.stroke(); };
   const poly = (pts, c, wd = 1, dash) => { ctx.beginPath(); pts.forEach((p, i) => { const q = P3(...p); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.strokeStyle = c; ctx.lineWidth = wd; ctx.setLineDash(dash || []); ctx.stroke(); };
   const text = (p, t, c, size = 11) => { const q = P3(...p); ctx.fillStyle = c; ctx.font = `${size}px Inter,Segoe UI,sans-serif`; ctx.textAlign = "center"; ctx.fillText(t, q[0], q[1]); };
@@ -747,30 +766,73 @@ function draw3D(r) {
     if (sel || hov) { ctx.globalAlpha = sel ? 0.22 : 0.14; line([p.x, yb, 0], [p.x, yb, Zp], col("--accent"), 10); ctx.globalAlpha = 1; }   // soft halo round the mast
     line([p.x, yb, 0], [p.x, yb, Zp], mc, 3);
     line([p.x, yb, Zw], [p.x, p.u * ys, Zw], sel || hov ? mc : col("--axis"), 1.6);
-    const lbl = (i === 1 ? "support " : "") + p.name, q = P3(p.x, yb, Zp + 1.4);
-    ctx.font = `${sel ? 600 : 400} 11px Inter,Segoe UI,sans-serif`; const lw = ctx.measureText(lbl).width + 14;
-    if (sel || hov) { ctx.beginPath(); ctx.setLineDash(sel ? [] : [3, 3]); if (ctx.roundRect) ctx.roundRect(q[0] - lw / 2, q[1] - 14, lw, 19, 9); else ctx.rect(q[0] - lw / 2, q[1] - 14, lw, 19); ctx.strokeStyle = col("--accent"); ctx.lineWidth = sel ? 1.6 : 1.2; ctx.stroke(); ctx.setLineDash([]); }
-    ctx.textAlign = "center"; ctx.fillStyle = sel || hov ? col("--accent") : col("--muted"); ctx.fillText(lbl, q[0], q[1]);
-    const b0 = P3(p.x, yb, 0), b1 = P3(p.x, yb, Zp);
-    hits3.push({ x: q[0] - lw / 2, y: q[1] - 14, w: lw, h: 19, sel: i, seg: [b0, b1] });      // label box + mast line = one target
+    const pt = i !== 1 || Math.abs(r.total) < 0.5 ? "" : r.total > 0 ? " (push-off)" : " (pull-off)";
+    const l2 = i !== 1 || Math.abs(r.total) < 0.5 ? "" : r.total > 0 ? "steady arm in compression" : "steady arm in tension";
+    const lbl = (i === 1 ? "support " : "") + p.name + pt, q = P3(p.x, yb, Zp + 1.4);
+    ctx.font = "10.5px Inter,Segoe UI,sans-serif"; const lw2 = l2 ? ctx.measureText(l2).width + 14 : 0;
+    const f1 = `${sel || i === 1 ? 600 : 400} 11px Inter,Segoe UI,sans-serif`;              // support i: same style as the plan label
+    ctx.font = f1; const lw = Math.max(ctx.measureText(lbl).width + 14, lw2);
+    const qy = l2 ? q[1] - 15 : q[1], bh = l2 ? 37 : 19, b0 = P3(p.x, yb, 0), b1 = P3(p.x, yb, Zp);
+    if (i === 1) supBox = { x0: q[0] - lw / 2, x1: q[0] + lw / 2, y0: qy - 14, y1: qy - 14 + bh };
+    labels3.push({ d: D3(p.x, yb, Zp + 1.4), draw: () => {
+      ctx.beginPath(); ctx.setLineDash(sel || !hov ? [] : [3, 3]); if (ctx.roundRect) ctx.roundRect(q[0] - lw / 2, qy - 14, lw, bh, 9); else ctx.rect(q[0] - lw / 2, qy - 14, lw, bh);
+      ctx.fillStyle = col("--panel"); ctx.fill(); ctx.strokeStyle = sel || hov ? col("--accent") : col("--line"); ctx.lineWidth = sel ? 1.6 : sel || hov ? 1.2 : 1; ctx.stroke(); ctx.setLineDash([]);
+      if (l2) { ctx.textAlign = "center"; ctx.fillStyle = col("--muted"); ctx.font = "10.5px Inter,Segoe UI,sans-serif"; ctx.fillText(l2, q[0], q[1]); }
+      ctx.font = f1; ctx.textAlign = "center"; ctx.fillStyle = sel || hov ? col("--accent") : i === 1 ? col("--ink") : col("--muted"); ctx.fillText(lbl, q[0], qy);
+      hits3.push({ x: q[0] - lw / 2, y: qy - 14, w: lw, h: bh, sel: i, seg: [b0, b1] });      // label box + mast line = one target
+    } });
   });
   poly(g.P.map(p => [p.x, p.u * ys, Zw]), col("--wire"), 2.6);
   g.P.forEach(p => { const q = P3(p.x, p.u * ys, Zw); ctx.beginPath(); ctx.arc(q[0], q[1], 3.5, 0, 6.3); ctx.fillStyle = col("--wire"); ctx.fill(); });
 
-  const F = [[r.stag, "--stag", -2.6], [r.curve, "--curve", 2.6], [r.total, "--res", 0]];
-  const Fm = Math.max(...F.map(f => Math.abs(f[0])), 1e-9), Lm = Math.min(10, 0.18 * (S.li + S.lp));
-  const p1 = g.P[1];
-  F.forEach(([v, c, off]) => {
-    if (!opt.forces || Math.abs(v) < 0.5) return;
-    const L = S.sd[1] * Lm * v / Fm, a = [off, p1.u * ys, Zw], b = [off, a[1] + L, a[2]], cc = col(c);
+  if (opt.forces && Math.abs(r.total) >= 0.5) {
+    const p1 = g.P[1], ym1 = p1.a * ys + S.sd[1] * poleD(1), wN = [0, p1.u * ys, Zw], mN = [0, ym1, Zw];   // wire node, mast at wire height
+    const comp = r.total >= 0, fs = Math.abs(r.stag) / (Math.abs(r.stag) + Math.abs(r.curve) || 1);
+    const at = t => [0, wN[1] + (mN[1] - wN[1]) * t, Zw];
+    const W0 = P3(...wN), M0 = P3(...mN), Ls = Math.hypot(M0[0] - W0[0], M0[1] - W0[1]) || 1, ux = (M0[0] - W0[0]) / Ls, uy = (M0[1] - W0[1]) / Ls;
+    const t0 = Math.min(0.5, 7 / Ls), t1 = 1 - t0;
+    ctx.globalAlpha = 0.45; ctx.lineCap = "butt";
+    if (fs > 0) line(at(t0), at(t0 + (t1 - t0) * fs), col("--stag"), 6.4);
+    if (fs < 1) line(at(t0 + (t1 - t0) * fs), at(t1), col("--curve"), 6.4);
+    ctx.globalAlpha = 1;
+    const chev = (t, d) => {                                 // d = +1 points towards the mast, -1 towards the wire
+      const q = P3(...at(t)), c = col(t <= t0 + (t1 - t0) * fs ? "--stag" : "--curve"), bx = -d * ux, by = -d * uy;
+      ctx.beginPath(); ctx.moveTo(q[0] + bx * 6 - by * 5, q[1] + by * 6 + bx * 5); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[0] + bx * 6 + by * 5, q[1] + by * 6 - bx * 5);
+      ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.lineCap = ctx.lineJoin = "round"; ctx.setLineDash([]); ctx.stroke(); ctx.lineCap = "butt"; ctx.lineJoin = "miter";
+    };
+    { const nx = -uy, ny = ux, mid = P3(...at(0.5));
+      // side of the arm to write on: away from the resultant arrow (compression) or from the b_i box below the wire node (tension)
+      const avoid = comp ? P3(1.2, (wN[1] + mN[1]) / 2, Zw) : P3(0, wN[1], Zw - 1.3);
+      const sg = nx * (mid[0] - avoid[0]) + ny * (mid[1] - avoid[1]) >= 0 ? 1 : -1;
+      const short = Ls < 45;                                   // arm nearly end-on to the camera: stack both labels beside its midpoint instead
+      const lab3 = (t, txt, v, c, row) => { if (Math.abs(v) < 0.5) return;
+        const P = short ? at(0.5) : at(t), q = P3(...P);
+        const x = short ? q[0] + (mid[0] >= avoid[0] ? 14 : -14) : q[0] + sg * nx * 12, y = short ? q[1] + (row ? 9 : -5) : q[1] + sg * ny * 12 + 4;
+        top3.push({ draw: () => {
+          const T = `${txt} ${sgn(v, 0)} N`; ctx.font = "600 11px Inter,Segoe UI,sans-serif"; const tw = ctx.measureText(T).width;
+          let al = x < q[0] ? "right" : "left", xx = x; const L = al === "right" ? xx - tw : xx, R = L + tw;
+          if (supBox && R > supBox.x0 - 4 && L < supBox.x1 + 4 && y > supBox.y0 - 2 && y - 10 < supBox.y1 + 2) {      // overlaps support i's label
+            if (Math.abs(q[0] - supBox.x0) < Math.abs(q[0] - supBox.x1)) { al = "right"; xx = supBox.x0 - 6; } else { al = "left"; xx = supBox.x1 + 6; }
+          }
+          ctx.textAlign = al; ctx.lineWidth = 3; ctx.strokeStyle = col("--canvas"); ctx.strokeText(T, xx, y); ctx.fillStyle = c; ctx.fillText(T, xx, y); ctx.textAlign = "center"; } }); };
+      const tS = Math.min(0.85, Math.max(t0 + (t1 - t0) * fs / 2, 26 / Ls)), tC = Math.min(0.95, Math.max(t0 + (t1 - t0) * (fs + (1 - fs) / 2), tS + 15 / Ls));
+      lab3(tS, "stagger", r.stag, col("--stag"), 0); lab3(tC, "curvature", r.curve, col("--curve"), 1); }
+    if (Ls > 40) { const e = Math.min(0.3, 16 / Ls); if (comp) { chev(e, 1); chev(1 - e, -1); } else { chev(Math.min(0.3, 6 / Ls), -1); chev(1 - Math.min(0.3, 6 / Ls), 1); } }
+    // resultant: beside the arm (compression) or from the wire node, pointing away from the mast (tension)
+    const Lm = Math.min(10, 0.18 * (S.li + S.lp)), dirY = Math.sign(mN[1] - wN[1]) || 1, off = comp ? 1.2 : 0;
+    const a = [off, wN[1], Zw], b = [off, wN[1] + (comp ? dirY : -dirY) * Math.min(Lm, comp ? Math.abs(mN[1] - wN[1]) * 0.85 : Lm), Zw], cc = col("--res");
     line(a, b, cc, 3.4);
     const q = P3(...b), q0 = P3(...a), ang = Math.atan2(q[1] - q0[1], q[0] - q0[0]);
     ctx.beginPath(); ctx.moveTo(q[0], q[1]);
     ctx.lineTo(q[0] - 10 * Math.cos(ang - .4), q[1] - 10 * Math.sin(ang - .4));
     ctx.lineTo(q[0] - 10 * Math.cos(ang + .4), q[1] - 10 * Math.sin(ang + .4));
     ctx.closePath(); ctx.fillStyle = cc; ctx.fill();
-    text([off, b[1] + Math.sign(L) * 1.6, b[2] + 0.4], `${sgn(v, 0)} N`, cc, 11.5);
-  });
+    const qm = comp ? P3(off, (a[1] + b[1]) / 2, Zw) : q;
+    { let x = qm[0] + 9; const y = qm[1] + (comp ? 4 : -6), put = (t, f, dy = 0) => { ctx.font = f; ctx.strokeText(t, x, y + dy); ctx.fillText(t, x, y + dy); x += ctx.measureText(t).width; };
+      ctx.textAlign = "left"; ctx.fillStyle = cc; ctx.lineWidth = 3; ctx.strokeStyle = col("--canvas");
+      put("F", "600 11px Inter,Segoe UI,sans-serif"); put("R,i", "600 8.5px Inter,Segoe UI,sans-serif", 2.5); put(` = ${sgn(r.total, 0)} N`, "600 11px Inter,Segoe UI,sans-serif");
+      ctx.textAlign = "center"; }
+  }
   // dimension boxes drawn last so they sit on top of the arrows (and are clickable: see hits3)
   const head = (q0, q1, c, size = 10) => {
     const ang = Math.atan2(q1[1] - q0[1], q1[0] - q0[0]), sz = Math.min(size, Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) * 0.8 + 3);
@@ -779,11 +841,7 @@ function draw3D(r) {
     ctx.lineTo(q1[0] - sz * Math.cos(ang + .4), q1[1] - sz * Math.sin(ang + .4));
     ctx.closePath(); ctx.fillStyle = c; ctx.fill();
   };
-  const leader = (qm, py, c) => {
-    ctx.beginPath(); ctx.moveTo(qm[0], qm[1]); ctx.lineTo(qm[0], py + (py > qm[1] ? -9 : 9));
-    ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.globalAlpha = 0.6; ctx.stroke(); ctx.globalAlpha = 1;
-  };
-  const pill3 = (cx, cy, parts, c, f) => {
+  const pill3now = (cx, cy, parts, c, f) => {
     const fnt = sz => `600 ${sz}px Inter,"Segoe UI",sans-serif`;
     let wt = 0; parts.forEach(([t, sz]) => { ctx.font = fnt(sz); wt += ctx.measureText(t).width; });
     const w = wt + 18, x0 = cx - w / 2, y0 = cy - 9;
@@ -793,11 +851,17 @@ function draw3D(r) {
     parts.forEach(([t, sz, dy = 0]) => { ctx.font = fnt(sz); ctx.fillText(t, x, cy + 4 + dy); x += ctx.measureText(t).width; });
     hits3.push({ x: x0, y: y0, w, h: 18, f });
   };
-  if (opt.stagger) g.P.forEach((p, i) => {               // stagger: axis point -> wire point, at wire height
+  // a pill anchored at a 3D point: leader from `from` (screen) to the pill, both drawn in depth order
+  const pill3 = (anchor, from, parts, c, f) => {
+    const q = P3(...anchor);
+    labels3.push({ d: D3(...anchor), draw: () => {
+      if (from) { ctx.beginPath(); ctx.moveTo(from[0], from[1]); ctx.lineTo(q[0], q[1] + (q[1] > from[1] ? -9 : 9)); ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.globalAlpha = 0.6; ctx.stroke(); ctx.globalAlpha = 1; }
+      pill3now(q[0], q[1], parts, c, f);
+    } });
+  };
+  if (opt.stagger) g.P.forEach((p, i) => {               // stagger: axis point -> wire point, at wire height; label 1.3 m below the wire node
     if (Math.abs(p.b) > 1e-9) line([p.x, p.a * ys, Zw], [p.x, p.u * ys, Zw], col("--stag"), 3.4);
-    const qa = P3(p.x, p.a * ys, Zw), qb = P3(p.x, p.u * ys, Zw), qm = [(qa[0] + qb[0]) / 2, (qa[1] + qb[1]) / 2], py = qm[1] + 28;
-    leader(qm, py, col("--stag"));
-    pill3(qm[0], py, [["b", 11], [["i−1", "i", "i+1"][i], 8.5, 2.5], [` = ${sgn(p.b, 2)} m`, 11]], col("--stag"), ["bm", "bi", "bp"][i]);
+    pill3([p.x, p.u * ys, Zw - 1.3], P3(p.x, p.u * ys, Zw), [["b", 11], [["i−1", "i", "i+1"][i], 8.5, 2.5], [` = ${sgn(p.b, 2)} m`, 11]], col("--stag"), ["bm", "bi", "bp"][i]);
   });
   if (opt.versine) {                    // chord of each span + versine from the chord midpoint to the track axis
     [{ f: "hi", h: r.hi, A: g.P[0], B: g.P[1], k: r.ki, xm: -S.li / 2, arc: g.axis.slice(0, 41), sb: "f,i" },
@@ -810,17 +874,18 @@ function draw3D(r) {
       const E = hit ? [hit[0], hit[1], Zw] : [d.xm, axisU(d.xm, d.k) * ys, Zw];
       line([d.A.x, d.A.a * ys, Zw], [d.B.x, d.B.a * ys, Zw], cc, 1.4, [2, 3]);
       line(M, E, cc, 3); head(P3(...M), P3(...E), cc);
-      const qm = P3(...M), qe = P3(...E), py = qm[1] + (qe[1] < qm[1] ? 30 : -30);
-      leader(qm, py, cc);
-      pill3(qm[0], py, [["h", 11], [d.sb, 8.5, 2.5], [` = ${sgn(d.h, 2)} m`, 11]], cc, d.f);
+      const qe = P3(...E), qm = P3(...M), up = qe[1] < qm[1] ? -1.3 : 1.3;              // label 1.3 m off the chord midpoint, away from the arrow
+      pill3([M[0], M[1], Zw + up], qm, [["h", 11], [d.sb, 8.5, 2.5], [` = ${sgn(d.h, 2)} m`, 11]], cc, d.f);
     });
   }
   if (opt.tsdim) g.P.forEach((p, k) => {  // track axis -> support face, every support, on the ground
     const ts = S[TSK[k]] / 1000 * ys, dc = col("--dim");
     line([p.x, p.a * ys, 0], [p.x, p.a * ys + S.sd[k] * ts, 0], dc, 1.4, [3, 3]);
-    const qm = P3(p.x, p.a * ys + S.sd[k] * ts / 2, 0), py = qm[1] + 24; leader(qm, py, dc);
-    pill3(qm[0], py, [["T", 11], ["S," + SUPN[k], 8.5, 2.5], [` = ${Math.round(S[TSK[k]])} mm`, 11]], dc, TSK[k]);
+    const mid = [p.x, p.a * ys + S.sd[k] * ts / 2, 0];
+    pill3([mid[0], mid[1], -1.1], P3(...mid), [["T", 11], ["S," + SUPN[k], 8.5, 2.5], [` = ${Math.round(S[TSK[k]])} mm`, 11]], dc, TSK[k]);   // just below the ground line
   });
+  labels3.sort((a, b) => b.d - a.d).forEach(L => L.draw());
+  top3.forEach(L => L.draw());          // far to near: nearer labels cover farther ones
   ctx.textAlign = "left"; ctx.fillStyle = col("--muted"); ctx.font = "11px Inter,sans-serif";
   ctx.fillText(ys === 1 ? "true scale" : `lateral ×${ys.toFixed(1)}, heights true`, 12, h - 12);
 }
@@ -844,8 +909,8 @@ const segDist = (x, y, [a, b]) => { const dx = b[0] - a[0], dy = b[1] - a[1], t 
 const hit3At = e => {
   const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
   const inBox = h => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h;
-  return hits3.find(h => h.sel === undefined && inBox(h))                       // dimension boxes sit on top
-      || hits3.find(h => h.sel !== undefined && (inBox(h) || segDist(x, y, h.seg) <= 7));
+  for (let k = hits3.length - 1; k >= 0; k--) if (inBox(hits3[k])) return hits3[k];       // labels are drawn far to near: the last one drawn is on top
+  return hits3.find(h => h.sel !== undefined && segDist(x, y, h.seg) <= 7);
 };
 const setHov3 = k => { if (k !== hov3) { hov3 = k; redraw(); } };
 cv.addEventListener("pointermove", e => {
@@ -1128,7 +1193,7 @@ function update() {
 $("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "" : "dark"; redraw(); };
 if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
 new ResizeObserver(() => redraw()).observe(svg);
-window.addEventListener("load", () => { fitX(); update(); });
+window.addEventListener("load", () => { fitX(); update(); autoY("p"); autoY("d"); redraw(); });   // both views open auto-scaled
 </script>
 </body>
 </html>
