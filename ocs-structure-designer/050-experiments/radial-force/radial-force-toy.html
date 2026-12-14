@@ -178,6 +178,16 @@ svg#plan .edit:hover rect{stroke:var(--accent);stroke-width:1.6}
 svg#plan{display:block;width:100%;height:430px}
 canvas#c3d{display:block;width:100%;height:410px;cursor:grab;touch-action:none}
 canvas#c3d:active{cursor:grabbing}
+.draghandle{position:relative;display:inline-grid;place-items:center;width:22px;height:28px;margin:0 2px 0 -6px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:grab;touch-action:none}
+.draghandle:hover,.draghandle:focus-visible{background:var(--soft);color:var(--ink)}
+.draghandle:active{cursor:grabbing}
+.vdrag .draghandle::after{display:none!important}
+section.card.vdrag{position:relative;z-index:20;box-shadow:0 18px 40px rgb(0 0 0 / .35);transition:none;opacity:.97}
+section.card.vmove{transition:transform .16s ease}
+.vresize{position:absolute;left:0;right:0;bottom:0;height:10px;cursor:ns-resize;touch-action:none;z-index:5;display:grid;place-items:center}
+.vresize::before{content:"";width:44px;height:4px;border-radius:2px;background:var(--line);transition:background .12s}
+.vresize:hover::before,.vresize.on::before,.vresize:focus-visible::before{background:var(--accent)}
+.vresize:focus-visible{outline:none}
 .hint.tl{right:auto;bottom:auto;left:10px;top:8px}
 .hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:3px 8px;border-radius:7px;pointer-events:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 16px 14px;font-size:11.5px;color:var(--muted)}
@@ -260,9 +270,9 @@ canvas#c3d:active{cursor:grabbing}
     <div class="bars" id="bars"></div>
   </section>
 
-  <section class="card">
+  <section class="card" data-vcard="p">
     <div class="vizhead">
-      <h3>Plan view</h3><span class="grow"></span>
+      <button class="draghandle" data-tip="Drag to move this view" aria-label="Move the plan view (drag, or Alt+arrow keys)"><svg viewBox="0 0 24 24" width="14" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button><h3>Plan view</h3><span class="grow"></span>
       <label class="ctl">Along track <input type="range" id="sx" min="2" max="40" step="2"><span class="vnum"><input type="number" id="sxn" min="0.5" max="400" step="0.5"><span>px/m</span></span></label>
       <label class="ctl">Lateral exaggeration <input type="range" id="ys" min="1" max="20" step="1"><span class="vnum"><span>×</span><input type="number" id="ysn" min="1" max="100" step="0.1"></span></label>
       <button class="btn" id="trueScale">True scale</button><button class="btn" id="autoScale">Auto scale</button><button class="btn" id="fitView" title="Fit the spans to the view: refit the along-track scale and clear the pan">Fit</button>
@@ -272,13 +282,13 @@ canvas#c3d:active{cursor:grabbing}
       <div class="tgroup" role="group" aria-label="Layers shown in this view"><button class="tog" data-opt="versine" data-tip="Chord + versine" aria-label="Chord + versine" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 18Q12 2 21 18'/><path d='M3 18h18' stroke-dasharray='2 2.6'/><path d='M12 18v-7.6M9.6 12.6l2.4-2.4 2.4 2.4'/></svg></button><button class="tog" data-opt="stagger" data-tip="Stagger" aria-label="Stagger" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 12h18' stroke-dasharray='2 2.6'/><path d='M3 6.5 9 17.5 15 6.5 21 17.5'/></svg></button><button class="tog" data-opt="spans" data-tip="Span dimensions" aria-label="Span dimensions" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 12h18M3 7v10M21 7v10M7 9l-4 3 4 3M17 9l4 3-4 3'/></svg></button><button class="tog" data-opt="tsdim" data-tip="Support distances T_S" aria-label="Support distances T S" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M5 3v18'/><path d='M20 6v12' stroke-dasharray='2 2.6'/><path d='M5 12h15M8.5 9.5 6 12l2.5 2.5M16.5 9.5 19 12l-2.5 2.5'/></svg></button><button class="tog" data-opt="grid" data-tip="Grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='4' width='16' height='16' rx='2.5'/><path d='M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16'/></svg></button><span class="rulerSplit"><button class="tog" data-opt="ruler" data-tip="Stagger ruler · right-click for settings" aria-label="Stagger ruler (right-click for settings)" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5Q12 3.5 21 7.5M3 12Q12 8 21 12M3 16.5Q12 12.5 21 16.5"/><path d="M12 4.5v15"/></svg></button><div class="pop rulerPop" role="dialog" aria-label="Stagger ruler settings"><label><span>Ruler opacity</span><input type="range" class="optRulerOp" min="5" max="100" step="5" value="30" aria-label="Ruler opacity"><b class="rOpVal">30%</b></label><label><span>Max stagger ±</span><input type="range" class="optRulerE" min="0" max="1" step="0.1" value="0.6" aria-label="Ruler maximum stagger (0 = auto)"><b class="rEVal">0.6 m</b></label></div></span><button class="tog" data-opt="forces" data-tip="Force arrows" aria-label="Force arrows" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 21V5M6.5 10.5 12 5l5.5 5.5'/></svg></button><span class="trackSplit"><button class="tog" data-opt="track" data-tip="Track · right-click for opacity" aria-label="Track (right-click for opacity)" aria-haspopup="dialog" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 3 5.5 21M16 3l2.5 18'/><path d='M6.7 9h10.6M6 14.5h12M5.4 19.5h13.2'/></svg></button><div class="pop trackPop" role="dialog" aria-label="Track opacity"><span>Track opacity</span><input type="range" class="optOp" min="5" max="100" step="5" value="70" aria-label="Track opacity"><b class="opVal">70%</b></div></span><span class="trainSplit"><button class="tog" data-opt="train" data-tip="Train + pantograph · right-click for settings" aria-label="Train and pantograph (right-click for settings)" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h18"/><path d="M9.5 7.5 12 2.5l2.5 5"/><path d="M7 7.5h10a3 3 0 0 1 3 3V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.5a3 3 0 0 1 3-3z"/><path d="M6.5 10.5h11v3.5h-11z"/><path d="M7.5 17h.01M16.5 17h.01" stroke-width="2.4"/><path d="M7 22.5h10"/></svg></button><div class="pop trainPop" role="dialog" aria-label="Pantograph position"><label><span>Pantograph at</span><input type="range" class="optTrainF" min="-1" max="1" step="0.02" value="-0.4" aria-label="Pantograph position along the spans"><b class="trVal">−12.0 m</b></label><label><span>Train opacity</span><input type="range" class="optTrainOp" min="5" max="100" step="5" value="20" aria-label="Train opacity"><b class="trOpVal">20%</b></label></div></span></div>
       <span class="tip">right-click Ruler, Track or Train for settings · click a dimension box to edit it</span>
     </div>
-    <div class="stage"><div class="frame"><svg id="plan"></svg><div class="hint tl">drag: pan · wheel: zoom · double-click: fit</div></div></div>
+    <div class="stage"><div class="frame"><svg id="plan"></svg><div class="hint tl">drag: pan · wheel: zoom · double-click: fit</div><div class="vresize" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize the plan view: drag, or arrow keys; double-click to reset"></div></div></div>
     <div class="legend" data-view="p"><span><i style="background:var(--wire)"></i>contact wire</span><span><i style="background:repeating-linear-gradient(90deg,var(--axis) 0 7px,transparent 7px 9px,var(--axis) 9px 10px,transparent 10px 12px)"></i>track axis (centreline)</span><span><i style="background:var(--stag);opacity:.5"></i>steady arm: stagger share</span><span><i style="background:var(--curve);opacity:.5"></i>steady arm: curvature share</span><span><i style="background:var(--res)"></i>resultant on support i</span><span class="legRuler" style="display:none"><i style="background:var(--muted);opacity:.6"></i>stagger ruler: b in m, + right of the track axis</span></div>
   </section>
 
-  <section class="card">
+  <section class="card" data-vcard="d">
     <div class="vizhead">
-      <h3>3D view</h3><span class="grow"></span>
+      <button class="draghandle" data-tip="Drag to move this view" aria-label="Move the 3D view (drag, or Alt+arrow keys)"><svg viewBox="0 0 24 24" width="14" height="18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button><h3>3D view</h3><span class="grow"></span>
       <label class="ctl">Zoom <input type="range" id="zm" min="0.3" max="5" step="0.1"><span class="vnum"><span>×</span><input type="number" id="zmn" min="0.3" max="5" step="0.1"></span></label>
       <label class="ctl">Lateral exaggeration <input type="range" id="ys3" min="1" max="20" step="1"><span class="vnum"><span>×</span><input type="number" id="ys3n" min="1" max="100" step="0.1"></span></label>
       <button class="btn" id="trueScale3">True scale</button><button class="btn" id="autoScale3">Auto scale</button><button class="btn" id="resetCam" title="Reset the camera: orbit, zoom and pan">Reset view</button>
@@ -288,7 +298,7 @@ canvas#c3d:active{cursor:grabbing}
       <div class="tgroup" role="group" aria-label="Layers shown in this view"><button class="tog" data-opt="versine" data-tip="Chord + versine" aria-label="Chord + versine" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 18Q12 2 21 18'/><path d='M3 18h18' stroke-dasharray='2 2.6'/><path d='M12 18v-7.6M9.6 12.6l2.4-2.4 2.4 2.4'/></svg></button><button class="tog" data-opt="stagger" data-tip="Stagger" aria-label="Stagger" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 12h18' stroke-dasharray='2 2.6'/><path d='M3 6.5 9 17.5 15 6.5 21 17.5'/></svg></button><button class="tog" data-opt="spans" data-tip="Span dimensions" aria-label="Span dimensions" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 12h18M3 7v10M21 7v10M7 9l-4 3 4 3M17 9l4 3-4 3'/></svg></button><button class="tog" data-opt="tsdim" data-tip="Support distances T_S" aria-label="Support distances T S" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M5 3v18'/><path d='M20 6v12' stroke-dasharray='2 2.6'/><path d='M5 12h15M8.5 9.5 6 12l2.5 2.5M16.5 9.5 19 12l-2.5 2.5'/></svg></button><button class="tog" data-opt="grid" data-tip="Grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='4' width='16' height='16' rx='2.5'/><path d='M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16'/></svg></button><span class="rulerSplit"><button class="tog" data-opt="ruler" data-tip="Stagger ruler · right-click for settings" aria-label="Stagger ruler (right-click for settings)" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5Q12 3.5 21 7.5M3 12Q12 8 21 12M3 16.5Q12 12.5 21 16.5"/><path d="M12 4.5v15"/></svg></button><div class="pop rulerPop" role="dialog" aria-label="Stagger ruler settings"><label><span>Ruler opacity</span><input type="range" class="optRulerOp" min="5" max="100" step="5" value="30" aria-label="Ruler opacity"><b class="rOpVal">30%</b></label><label><span>Max stagger ±</span><input type="range" class="optRulerE" min="0" max="1" step="0.1" value="0.6" aria-label="Ruler maximum stagger (0 = auto)"><b class="rEVal">0.6 m</b></label></div></span><button class="tog" data-opt="forces" data-tip="Force arrows" aria-label="Force arrows" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 21V5M6.5 10.5 12 5l5.5 5.5'/></svg></button><span class="trackSplit"><button class="tog" data-opt="track" data-tip="Track · right-click for opacity" aria-label="Track (right-click for opacity)" aria-haspopup="dialog" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M8 3 5.5 21M16 3l2.5 18'/><path d='M6.7 9h10.6M6 14.5h12M5.4 19.5h13.2'/></svg></button><div class="pop trackPop" role="dialog" aria-label="Track opacity"><span>Track opacity</span><input type="range" class="optOp" min="5" max="100" step="5" value="70" aria-label="Track opacity"><b class="opVal">70%</b></div></span><span class="trainSplit"><button class="tog" data-opt="train" data-tip="Train + pantograph · right-click for settings" aria-label="Train and pantograph (right-click for settings)" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h18"/><path d="M9.5 7.5 12 2.5l2.5 5"/><path d="M7 7.5h10a3 3 0 0 1 3 3V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7.5a3 3 0 0 1 3-3z"/><path d="M6.5 10.5h11v3.5h-11z"/><path d="M7.5 17h.01M16.5 17h.01" stroke-width="2.4"/><path d="M7 22.5h10"/></svg></button><div class="pop trainPop" role="dialog" aria-label="Pantograph position"><label><span>Pantograph at</span><input type="range" class="optTrainF" min="-1" max="1" step="0.02" value="-0.4" aria-label="Pantograph position along the spans"><b class="trVal">−12.0 m</b></label><label><span>Train opacity</span><input type="range" class="optTrainOp" min="5" max="100" step="5" value="20" aria-label="Train opacity"><b class="trOpVal">20%</b></label></div></span></div>
       <span class="tip">right-click Ruler, Track or Train for settings · click a dimension box to edit it</span>
     </div>
-    <div class="stage"><div class="frame"><canvas id="c3d"></canvas><div class="hint">drag: orbit · wheel: zoom · middle-drag or Shift+drag: pan · double middle-click: reset</div></div></div>
+    <div class="stage"><div class="frame"><canvas id="c3d"></canvas><div class="hint">drag: orbit · wheel: zoom · middle-drag or Shift+drag: pan · double middle-click: reset</div><div class="vresize" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize the 3D view: drag, or arrow keys; double-click to reset"></div></div></div>
     <div class="legend" data-view="d"><span><i style="background:var(--wire)"></i>contact wire</span><span><i style="background:repeating-linear-gradient(90deg,var(--axis) 0 7px,transparent 7px 9px,var(--axis) 9px 10px,transparent 10px 12px)"></i>track axis (centreline)</span><span><i style="background:var(--stag);opacity:.5"></i>steady arm: stagger share</span><span><i style="background:var(--curve);opacity:.5"></i>steady arm: curvature share</span><span><i style="background:var(--res)"></i>resultant on support i</span><span class="legRuler" style="display:none"><i style="background:var(--muted);opacity:.6"></i>stagger ruler: b in m, + right of the track axis</span></div>
   </section>
 
@@ -1345,7 +1355,75 @@ function update() {
 }
 $("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "" : "dark"; redraw(); };
 if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
-new ResizeObserver(() => redraw()).observe(svg);
+{ const ro = new ResizeObserver(() => redraw()); ro.observe(svg); ro.observe(cv); }
+// ------------------------------------------------------------------ view layout: reorder the plan / 3D cards, resize their frames
+const LAYOUT_KEY = "radial-toy-layout", VIEW_H = { p: 430, d: 410 }, VIEW_MIN = 220, VIEW_MAX = 1400;
+const layout = { order: ["p", "d"], h: { p: VIEW_H.p, d: VIEW_H.d } };
+try { const o = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}");
+  if (Array.isArray(o.order) && o.order.length === 2 && o.order.includes("p") && o.order.includes("d")) layout.order = o.order;
+  if (o.h) ["p", "d"].forEach(v => { if (typeof o.h[v] === "number") layout.h[v] = Math.min(VIEW_MAX, Math.max(VIEW_MIN, o.h[v])); });
+} catch (_) {}
+const saveLayout = () => { try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch (_) {} };
+const vcard = v => document.querySelector(`section[data-vcard="${v}"]`), vel = v => v === "p" ? svg : cv;
+function applyLayout() {
+  const a = vcard(layout.order[0]), b = vcard(layout.order[1]);
+  if (a.nextElementSibling !== b) a.after(b);                    // the two view cards are neighbours; keep them in the saved order
+  ["p", "d"].forEach(v => { vel(v).style.height = layout.h[v] + "px"; });
+}
+applyLayout();
+// reorder: drag the grip; the card follows the pointer and swaps with its neighbour once past its middle
+document.querySelectorAll(".draghandle").forEach(hd => {
+  const card = hd.closest("section"), v = card.dataset.vcard;
+  const swapWith = dir => {                                    // dir -1 = move up, +1 = move down; returns true when moved
+    const o = layout.order, i = o.indexOf(v), j = i + dir;
+    if (j < 0 || j > 1) return false;
+    [o[i], o[j]] = [o[j], o[i]]; applyLayout(); saveLayout(); return true;
+  };
+  hd.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    e.preventDefault(); hd.setPointerCapture(e.pointerId);
+    card.classList.add("vdrag");
+    const rest = () => { const t = card.style.transform; card.style.transform = ""; const top = card.getBoundingClientRect().top; card.style.transform = t; return top; };
+    let restTop = rest(), y0 = e.clientY;
+    const move = ev => {
+      let dy = ev.clientY - y0;
+      const other = vcard(layout.order[1 - layout.order.indexOf(v)]), ob = other.getBoundingClientRect(), mid = restTop + dy + card.offsetHeight / 2;
+      const up = layout.order.indexOf(v) === 1;
+      if ((up && mid < ob.top + ob.height / 2 && swapWith(-1)) || (!up && mid > ob.top + ob.height / 2 && swapWith(1))) {
+        const visual = restTop + dy; restTop = rest(); dy = visual - restTop; y0 = ev.clientY - dy;     // keep the card under the pointer
+      }
+      card.style.transform = `translateY(${dy}px)`;
+    };
+    const end = () => {
+      hd.removeEventListener("pointermove", move); hd.removeEventListener("pointerup", end); hd.removeEventListener("pointercancel", end);
+      card.classList.remove("vdrag"); card.classList.add("vmove"); card.style.transform = "";
+      setTimeout(() => card.classList.remove("vmove"), 180); hd.blur();      // a mouse drag should not leave the grip highlighted
+    };
+    hd.addEventListener("pointermove", move); hd.addEventListener("pointerup", end); hd.addEventListener("pointercancel", end);
+  });
+  hd.addEventListener("keydown", e => {                         // keyboard: Alt+Up / Alt+Down (plain arrows too, the grip has no other use)
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault(); if (swapWith(e.key === "ArrowUp" ? -1 : 1)) { hd.focus({ preventScroll: true }); hd.scrollIntoView({ block: "nearest" }); }
+  });
+});
+// resize: drag the bar on the frame's bottom edge; arrow keys step 20 px; double-click restores the default height
+document.querySelectorAll(".vresize").forEach(bar => {
+  const v = bar.closest("section").dataset.vcard;
+  const setH = hh => { layout.h[v] = Math.round(Math.min(VIEW_MAX, Math.max(VIEW_MIN, hh))); vel(v).style.height = layout.h[v] + "px"; redraw(); };
+  bar.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add("on");
+    const y0 = e.clientY, h0 = layout.h[v];
+    const move = ev => setH(h0 + ev.clientY - y0);
+    const end = () => { bar.classList.remove("on"); saveLayout(); bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", end); bar.removeEventListener("pointercancel", end); };
+    bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+  });
+  bar.addEventListener("dblclick", () => { setH(VIEW_H[v]); saveLayout(); });
+  bar.addEventListener("keydown", e => {
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault(); setH(layout.h[v] + (e.key === "ArrowDown" ? 20 : -20)); saveLayout();
+  });
+});
 // Enter in any number box commits the value and leaves the box (the blur handlers reformat it); the in-place editor handles its own Enter
 document.addEventListener("keydown", e => {
   const t = e.target;
