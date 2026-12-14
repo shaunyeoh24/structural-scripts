@@ -1,0 +1,8 @@
+090-runs/
+.venv/
+__pycache__/
+
+# copyrighted standards and books: keep local, never commit
+010-engineering-references/standards/
+# internal project reports: keep local, never commit
+010-engineering-references/internal-report-references/

@@ -1,0 +1,3579 @@
+                                                                 PAGE NO.    1
+
+
+
+             ****************************************************        
+             *                                                  *        
+             *           STAAD.Pro 2026                         *        
+             *           Version  26.00.00.340                  *        
+             *           Proprietary Program of                 *        
+             *           Bentley Systems, Inc.                  *        
+             *           Date=    DEC  8, 2026                  *        
+             *           Time=    12:14:54                      *        
+             *                                                  *        
+             *  Licensed to: PESTECH Technology Sdn Bhd         *        
+             ****************************************************        
+
+
+
+     1. STAAD SPACE DROP TUBE CANTILEVER STRUCTURE
+INPUT FILE: C:\Users\ptnasal\Documents\GitHub\structural-scripts\ocs-structure-designer\v5-cable-sweep.. .STD
+     2. SET NL 15
+     3. *=============================================================================
+     4. * JOB INFORMATION
+     5. *=============================================================================
+     6. * V4: PRETENSION CASE (OLD L7) AND ALL COMBINATIONS USING IT REMOVED.
+     7. *     ALUMINIUM EN 1999 STAAD CHECK REMOVED (STAAD HAS NO EUROCODE 9 MODULE).
+     8. *     ALUMINIUM TUBES (4-8, 10, 12) AND WIRES (9, 11) ARE HAND-CHECKED FROM
+     9. *     THE MEMBER FORCES. STEEL MAST (1-3) IS STILL CHECKED BY STAAD (EN 1993).
+    10. *---------------------------------------------------------------------------- -
+    11. * V5 CABLE SWEEP CASE T03-0.25KN (TENSION 0.25 KN); DERIVED FROM V4
+    12. START JOB INFORMATION
+    13. ENGINEER DATE 9/23/2026
+    14. JOB NAME KVDT2
+    15. JOB CLIENT KTMB
+    16. JOB REV 0
+    17. JOB PART DROPTUBE CANTILEVER STRUCTURE
+    18. ENGINEER NAME FATEN
+    19. CHECKER NAME ASRAN
+    20. END JOB INFORMATION
+    21. INPUT WIDTH 79
+    22. * UNITS: METRES, KN (STRESSES IN KN/M2, SO 1 N/MM2 = 1000 KN/M2)
+    23. UNIT METER KN
+    25. *=============================================================================
+    26. * GEOMETRY
+    27. *=============================================================================
+    28. * NODE 1 = MAST BASE (ORIGIN)  | NODE 4 = MAST TOP (FIXED SUPPORT, Y = 3.55)
+    29. * NODE 2 = CANTILEVER LEVEL    | NODE 5 = CANTILEVER TIP (X = 3.0)
+    30. * NODE 11 = OUTER END OF THE LOWER ARM (X = 4.5)
+    31. *---------------------------------------------------------------------------- -
+    32. * JOINT COORDINATES
+    33. *---------------------------------------------------------------------------- -
+    34. JOINT COORDINATES
+    35. 1 0 0 0; 2 0 2.67 0; 3 0 0.6 0; 4 0 3.55 0; 5 3 2.67 0; 8 0.5 2.67 0
+    36. 9 0.41154 0.883963 0; 10 1.37 1.53 0; 11 4.5 1.53 0; 12 3 1.03 0
+    38. *---------------------------------------------------------------------------- -
+    39. * MEMBER INCIDENCES
+    40. *   1-3        : MAST (SHS 150X6.3, STEEL)
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    2
+        
+    41. *   4-8, 10, 12: CANTILEVER TUBES (55 X 6 MM ALUMINIUM)
+    42. *                (OLD MEMBER 7 SPLIT AT NODE 10 INTO 7 [9-10] AND 12 [10-5],
+    43. *                 SO NODE 10 IS NOW CONNECTED TO THE CANTILEVER TUBE)
+    44. *   9, 11      : WIRE STAYS, TENSION-ONLY (6 MM DIA STAINLESS STEEL)
+    45. *---------------------------------------------------------------------------- -
+    46. MEMBER INCIDENCES
+    47. 1 1 3; 2 3 2; 3 2 4; 4 2 8; 5 3 9; 6 8 5; 7 9 10; 8 10 11; 9 5 11; 10 11 12
+    48. 11 10 12; 12 10 5
+    50. *=============================================================================
+    51. * MATERIALS
+    52. *=============================================================================
+    53. * ALUMINIUM ALMGSI1F31: E = 70000 N/MM2, G = 27000 N/MM2
+    54. *   POISSON = E / (2G) - 1 = 0.296
+    55. *   FY,K = 260 N/MM2, FU,K = 319 N/MM2
+    56. * STAINLESS STEEL WIRE: E = 193 GPA = 1.93E8 KN/M2, DENSITY 76.82 KN/M3
+    57. *---------------------------------------------------------------------------- -
+    58. DEFINE MATERIAL START
+    59. ISOTROPIC STEEL
+    60. E 2.05E+08
+    61. POISSON 0.3
+    62. DENSITY 76.8195
+    63. ALPHA 1.2E-05
+    64. DAMP 0.03
+    65. TYPE STEEL
+    66. ISOTROPIC ALUMINUM
+    67. E 7E+07
+    68. POISSON 0.296
+    69. DENSITY 26.6018
+    70. ALPHA 2.3E-05
+    71. DAMP 0.03
+    72. TYPE ALUMINUM
+    73. ISOTROPIC STAINLESSSTEEL
+    74. E 1.93E+08
+    75. POISSON 0.3
+    76. DENSITY 76.82
+    77. ALPHA 1.7E-05
+    78. DAMP 0.03
+    79. TYPE STAINLESSSTEEL
+    80. END DEFINE MATERIAL
+    82. *=============================================================================
+    83. * SECTION PROPERTIES
+    84. *=============================================================================
+    85. * MAST: SHS 150X6.3 FROM THE EUROCODE DATABASE
+    86. *---------------------------------------------------------------------------- -
+    87. MEMBER PROPERTY 'EUROPE (EN 2023).DB3'
+    88. 1 TO 3 TABLE 'SHS' ST 'SHS 150X6.3'
+    90. * ALUMINIUM TUBES: USER-DEFINED PIPE, OD = OUTER DIA, ID = INNER DIA (METRES)
+    91. *   55 X 6 MM -> OD 0.055, ID 0.055 - 2(0.006) = 0.043
+    92. MEMBER PROPERTY EUROPEAN
+    93. 4 TO 8 10 12 TABLE ST PIPE OD 0.055 ID 0.043
+    95. * WIRE STAYS: SOLID ROUND, 6 MM DIAMETER (A = 28.3 MM2)
+    96. MEMBER PROPERTY EUROPEAN
+    97. 9 11 PRIS YD 0.006
+    99. *---------------------------------------------------------------------------- -
+   100. * MATERIAL ASSIGNMENT
+   101. *---------------------------------------------------------------------------- -
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    3
+        
+   102. CONSTANTS
+   103. MATERIAL STEEL MEMB 1 TO 3
+   104. MATERIAL ALUMINUM MEMB 4 TO 8 10 12
+   105. MATERIAL STAINLESSSTEEL MEMB 9 11
+   107. *=============================================================================
+   108. * SUPPORTS
+   109. *=============================================================================
+   110. SUPPORTS
+   111. 4 FIXED
+   113. *=============================================================================
+   114. * CABLE MEMBERS (V5)
+   115. *=============================================================================
+   116. * SWEEP CASE T03-0.25KN: TENSION 0.25 KN
+   117. * WIRES 9 AND 11 ARE BASIC NONLINEAR CABLES (NO ADVANCED LICENCE NEEDED).
+   118. * TENSION IS A PRELOAD USED TO SET THE UNSTRESSED LENGTH; IT IS NOT THE FINAL
+   119. * TENSION. LENGTH = CHORD MEANS AN EXACT FIT WITH NO PRELOAD.
+   120. *---------------------------------------------------------------------------- -
+   121. MEMBER CABLE
+   122. 9 TENSION 0.25
+   123. 11 TENSION 0.25
+   125. *=============================================================================
+   126. * PRIMARY LOAD CASES
+   127. *=============================================================================
+   128. * L1 : DEAD LOAD (SELF WEIGHT)
+   129. *---------------------------------------------------------------------------- -
+   130. LOAD 1 LOADTYPE DEAD  TITLE DL
+   131. SELFWEIGHT Y -1
+   132. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+
+
+
+            P R O B L E M   S T A T I S T I C S
+            -----------------------------------
+
+     NUMBER OF JOINTS         10  NUMBER OF MEMBERS      12
+     NUMBER OF PLATES          0  NUMBER OF SOLIDS        0
+     NUMBER OF SURFACES        0  NUMBER OF SUPPORTS      1
+
+           Using 64-bit analysis engine.
+ 
+           SOLVER USED IS THE IN-CORE ADVANCED MATH SOLVER
+ 
+   TOTAL      PRIMARY LOAD CASES =     1, TOTAL DEGREES OF FREEDOM =      54
+   TOTAL LOAD COMBINATION  CASES =     0  SO FAR.
+
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    4
+        
+
+
+   LOADING     1  LOADTYPE DEAD  TITLE DL                                     
+   -----------
+
+       SELFWEIGHT  Y   -1.000
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     1
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              15
+              2             0.700               7
+              3             1.000               1
+              4             1.800               4
+              5             2.600               4
+              6             3.300               4
+              7             4.500               5
+              8             5.700               5
+              9             6.800               4
+             10             8.400               3
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               1
+             23            38.700               1
+             24            42.300               1
+             25            45.000               1
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   26
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 49.000
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     1
+
+
+FOR LOADING -     1
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00-8.25042E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     2 0.00000E+00-4.11788E-01 0.00000E+00 0.00000E+00 0.00000E+00-5.11878E-04
+     3-5.94619E-11-3.73286E-01 0.00000E+00 0.00000E+00 0.00000E+00-4.21317E-04
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    5
+        
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     4 0.00000E+00-1.21006E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     5-2.95622E-10-5.71950E-02 0.00000E+00 0.00000E+00 0.00000E+00 1.94355E-02
+     8 0.00000E+00-3.68553E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.22851E-02
+     9 2.46807E-10-2.03424E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.84701E-03
+    10-1.94918E-11-7.89400E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.44295E-02
+    11-5.50605E-11-5.99228E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.49154E-02
+    12-8.51992E-11-2.12760E-02 0.00000E+00 0.00000E+00 0.00000E+00-4.85611E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     1
+          LOADTYPE DEAD  TITLE DL                                     
+
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693851E+00
+                        Y =  0.178644567E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     1
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     1 )
+       SUMMATION FORCE-X =          -0.00
+       SUMMATION FORCE-Y =          -1.26
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -0.64
+
+TOTAL REACTION LOAD    1
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     1 )
+       SUMMATION FORCE-X =           0.00
+       SUMMATION FORCE-Y =           0.68
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           0.31
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      1)
+             MAXIMUMS    AT NODE
+      X = -5.94934E-02       1
+      Y = -6.19551E-02       5
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ= -4.55252E-04       9
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    6
+        
+     2      0.00     -0.41      0.00       0.00       0.00      -0.00
+            0.00      0.20     -0.00      -0.00      -0.00       0.00  000000
+
+     3     -0.00     -0.37      0.00       0.00       0.00      -0.00
+            0.00      0.18     -0.00      -0.00      -0.00       0.00  000000
+
+     4      0.00     -0.12      0.00       0.00       0.00       0.00
+           -0.00     -0.56     -0.00      -0.00      -0.00      -0.31  111111
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   133. CHANGE
+   135. *---------------------------------------------------------------------------- -
+   136. * L2 : RADIAL LOAD (15 DEG) AT CANTILEVER NODES
+   137. *---------------------------------------------------------------------------- -
+   138. LOAD 2 LOADTYPE WIND  TITLE RL (RADIAL LOAD 15 DEG)
+   139. JOINT LOAD
+   140. 5 12 FX 0.92
+   141. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    7
+        
+
+
+   LOADING     2  LOADTYPE WIND  TITLE RL (RADIAL LOAD 15 DEG)                
+   -----------
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.92      0.00        0.00      0.00      0.00      0.00
+      12      0.92      0.00        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     2
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              20
+              2             0.700              13
+              3             1.000              14
+              4             1.800              38
+              5             2.600              29
+              6             3.300              22
+              7             4.500              25
+              8             5.700              21
+              9             6.800              17
+             10             8.400              15
+             11             9.600               2
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               3
+             23            38.700               3
+             24            42.300               3
+             25            45.000               1
+             26            49.000               1
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   27
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 52.000
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     2
+
+
+FOR LOADING -     2
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    8
+        
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     5 9.20000E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+    12 9.20000E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     2
+          LOADTYPE WIND  TITLE RL (RADIAL LOAD 15 DEG)                
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.299999999E+01
+                        Y =  0.184999999E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     2
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     2 )
+       SUMMATION FORCE-X =           1.84
+       SUMMATION FORCE-Y =           0.00
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -3.40
+
+TOTAL REACTION LOAD    2
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     2 )
+       SUMMATION FORCE-X =          -0.96
+       SUMMATION FORCE-Y =          -0.00
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           1.78
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      2)
+             MAXIMUMS    AT NODE
+      X =  9.26866E-01      12
+      Y =  3.82754E+00      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  1.49728E-02      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     4      0.00      0.00      0.00       0.00       0.00       0.00
+            0.96      0.00     -0.00      -0.00      -0.00       1.62  111111
+
+     5      0.92      0.00      0.00       0.00       0.00       0.00
+           -0.48     -0.00     -0.00      -0.00      -0.00       0.00  000000
+
+    10      0.00      0.00      0.00       0.00       0.00       0.00
+            0.69     -0.20     -0.00      -0.00      -0.00      -0.00  000000
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.    9
+        
+    12      0.92      0.00      0.00       0.00       0.00       0.00
+           -1.17      0.20     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   142. CHANGE
+   144. *---------------------------------------------------------------------------- -
+   145. * L3 : WIND ACROSS TRACK (GLOBAL X)
+   146. *---------------------------------------------------------------------------- -
+   147. LOAD 3 LOADTYPE WIND  TITLE WL (WIND LOAD ACROSS TRACK)
+   148. MEMBER LOAD
+   149. 1 TO 3 UNI GX 0.087
+   150. JOINT LOAD
+   151. 5 FX 0.0978
+   152. 12 FX 0.1146
+   153. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   10
+        
+
+
+   LOADING     3  LOADTYPE WIND  TITLE WL (WIND LOAD ACROSS TRACK)            
+   -----------
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      1     0.0870 GX   0.00    0.60
+      2     0.0870 GX   0.00    2.07
+      3     0.0870 GX   0.00    0.88
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.10      0.00        0.00      0.00      0.00      0.00
+      12      0.11      0.00        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     3
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              17
+              2             0.700               9
+              3             1.000               3
+              4             1.800               7
+              5             2.600               6
+              6             3.300               5
+              7             4.500               6
+              8             5.700               6
+              9             6.800              14
+             10             8.400              15
+             11             9.600               2
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               1
+             23            38.700               1
+             24            42.300               1
+             25            45.000               1
+             26            49.000               1
+             27            52.000               1
+             28            56.000               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   11
+        
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   29
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 60.000
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     3
+
+
+FOR LOADING -     3
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 2.61000E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00-2.61000E-03
+     2 1.28325E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 2.54511E-02
+     3 1.16145E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00-2.84555E-02
+     4 3.82800E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 5.61440E-03
+     5 9.78000E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+    12 1.14600E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     3
+          LOADTYPE WIND  TITLE WL (WIND LOAD ACROSS TRACK)            
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.122244612E+01
+                        Y =  0.177913234E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     3
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     3 )
+       SUMMATION FORCE-X =           0.52
+       SUMMATION FORCE-Y =           0.00
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -0.93
+
+TOTAL REACTION LOAD    3
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     3 )
+       SUMMATION FORCE-X =          -0.33
+       SUMMATION FORCE-Y =          -0.00
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           0.61
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   12
+        
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      3)
+             MAXIMUMS    AT NODE
+      X =  1.58046E-01      12
+      Y =  6.20287E-01      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  2.29273E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     4      0.04      0.00      0.00       0.00       0.00       0.01
+            0.29      0.00     -0.00      -0.00      -0.00       0.55  111111
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   154. CHANGE
+   156. *---------------------------------------------------------------------------- -
+   157. * L4 : WIND ALONG TRACK (GLOBAL Z)
+   158. *---------------------------------------------------------------------------- -
+   159. LOAD 4 LOADTYPE WIND  TITLE WL (WIND LOAD ALONG TRACK)
+   160. MEMBER LOAD
+   161. 4 TO 12 UNI GZ -0.0287
+   162. 1 TO 3 UNI GZ -0.087
+   163. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   13
+        
+
+
+   LOADING     4  LOADTYPE WIND  TITLE WL (WIND LOAD ALONG TRACK)             
+   -----------
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      4    -0.0287 GZ   0.00    0.50
+      5    -0.0287 GZ   0.00    0.50
+      6    -0.0287 GZ   0.00    2.50
+      7    -0.0287 GZ   0.00    1.16
+      8    -0.0287 GZ   0.00    3.13
+      9    -0.0287 GZ   0.00    1.88
+     10    -0.0287 GZ   0.00    1.58
+     11    -0.0287 GZ   0.00    1.70
+     12    -0.0287 GZ   0.00    1.99
+      1    -0.0870 GZ   0.00    0.60
+      2    -0.0870 GZ   0.00    2.07
+      3    -0.0870 GZ   0.00    0.88
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     4
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              34
+              2             0.700              58
+              3             1.000              35
+              4             1.800              44
+              5             2.600              33
+              6             3.300              27
+              7             4.500              30
+              8             5.700              27
+              9             6.800              24
+             10             8.400              23
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               1
+             23            38.700               1
+             24            42.300               1
+             25            45.000               1
+             26            49.000               1
+             27            52.000               1
+             28            56.000               1
+             29            60.000               1
+             30            63.000               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   14
+        
+             31            67.000               1
+             32            71.000               1
+             33            74.000               1
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   15
+        
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   16
+        
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   17
+        
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   18
+        
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   19
+        
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     4 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     4
+
+
+FOR LOADING -     4
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   20
+        
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00 0.00000E+00-2.61000E-02-2.61000E-03 0.00000E+00 0.00000E+00
+     2 0.00000E+00 0.00000E+00-1.35500E-01 2.54511E-02 5.97917E-04 0.00000E+00
+     3 0.00000E+00 0.00000E+00-1.23320E-01-2.87951E-02 4.92133E-04 0.00000E+00
+     4 0.00000E+00 0.00000E+00-3.82800E-02 5.61440E-03 0.00000E+00 0.00000E+00
+     5 0.00000E+00 0.00000E+00-9.14545E-02 5.42327E-03-2.27022E-02 0.00000E+00
+     8 0.00000E+00 0.00000E+00-4.30500E-02 0.00000E+00 1.43500E-02 0.00000E+00
+     9 0.00000E+00 0.00000E+00-2.37616E-02-1.44635E-03 2.15746E-03 0.00000E+00
+    10 0.00000E+00 0.00000E+00-1.14512E-01-3.63734E-03 2.85356E-02 0.00000E+00
+    11 0.00000E+00 0.00000E+00-9.46408E-02 1.89078E-03-2.91033E-02 0.00000E+00
+    12 0.00000E+00 0.00000E+00-4.71556E-02-1.89078E-03 5.67234E-03 0.00000E+00
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     4
+          LOADTYPE WIND  TITLE WL (WIND LOAD ALONG TRACK)             
+
+
+           CENTER OF FORCE BASED ON Z FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.139595382E+01
+                        Y =  0.178967490E+01
+                        Z = -0.000000000E+00
+TOTAL APPLIED LOAD     4
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     4 )
+       SUMMATION FORCE-X =           0.00
+       SUMMATION FORCE-Y =           0.00
+       SUMMATION FORCE-Z =          -0.74
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=          -1.32  MY=           1.03  MZ=           0.00
+
+TOTAL REACTION LOAD    4
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     4 )
+       SUMMATION FORCE-X =            NaN
+       SUMMATION FORCE-Y =            NaN
+       SUMMATION FORCE-Z =            NaN
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=            NaN  MY=            NaN  MZ=            NaN
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      4)
+             MAXIMUMS    AT NODE
+      X =  0.00000E+00       0
+      Y =  0.00000E+00       0
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  0.00000E+00       0
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   21
+        
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   164. CHANGE
+   166. *---------------------------------------------------------------------------- -
+   167. * L5 : CONSTRUCTION LOAD AT CANTILEVER TIP
+   168. *---------------------------------------------------------------------------- -
+   169. LOAD 5 LOADTYPE NONE  TITLE C (CONSTRUCTION)
+   170. JOINT LOAD
+   171. 5 FY -0.56
+   172. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   22
+        
+
+
+   LOADING     5  LOADTYPE NONE  TITLE C (CONSTRUCTION)                       
+   -----------
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.00     -0.56        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     5
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              15
+              2             0.700               3
+              3             1.000               3
+              4             1.800              10
+              5             2.600              44
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =    6
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         =  3.300
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     5
+
+
+FOR LOADING -     5
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     5 0.00000E+00-5.60000E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     5
+          LOADTYPE NONE  TITLE C (CONSTRUCTION)                       
+
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.299999999E+01
+                        Y =  0.266999998E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     5
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     5 )
+       SUMMATION FORCE-X =           0.00
+       SUMMATION FORCE-Y =          -0.56
+       SUMMATION FORCE-Z =           0.00
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   23
+        
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -1.68
+
+TOTAL REACTION LOAD    5
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     5 )
+       SUMMATION FORCE-X =  2.2443854E-04
+       SUMMATION FORCE-Y =  1.8069253E-02
+       SUMMATION FORCE-Z =  0.0000000E+00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=  0.0000000E+00  MY=  0.0000000E+00  MZ=  5.3461176E-02
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      5)
+             MAXIMUMS    AT NODE
+      X = -1.03618E-02       1
+      Y = -1.06914E-02       5
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ= -9.54066E-05      12
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     5      0.00     -0.56      0.00       0.00       0.00       0.00
+            0.00      0.02     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   173. CHANGE
+   175. *---------------------------------------------------------------------------- -
+   176. * L6 : DESIGN WIND PRESSURE (X) BY MEMBER GROUP
+   177. *   MAST 1-3 | CANTILEVER TUBES 4-8, 10, 12 | WIRES 9, 11
+   178. *---------------------------------------------------------------------------- -
+   179. LOAD 6 LOADTYPE WIND  TITLE DESIGN WIND PRESSURE
+   180. MEMBER LOAD
+   181. 1 TO 3 UNI GX 0.0621
+   182. 4 TO 8 10 12 UNI GX 0.0315
+   183. 9 11 UNI GX 0.0176
+   184. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   24
+        
+
+
+   LOADING     6  LOADTYPE WIND  TITLE DESIGN WIND PRESSURE                   
+   -----------
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      1     0.0621 GX   0.00    0.60
+      2     0.0621 GX   0.00    2.07
+      3     0.0621 GX   0.00    0.88
+      4     0.0315 GX   0.00    0.50
+      5     0.0315 GX   0.00    0.50
+      6     0.0315 GX   0.00    2.50
+      7     0.0315 GX   0.00    1.16
+      8     0.0315 GX   0.00    3.13
+     10     0.0315 GX   0.00    1.58
+     12     0.0315 GX   0.00    1.99
+      9     0.0176 GX   0.00    1.88
+     11     0.0176 GX   0.00    1.70
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     6
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              17
+              2             0.700               9
+              3             1.000               5
+              4             1.800               8
+              5             2.600               7
+              6             3.300               6
+              7             4.500               6
+              8             5.700               5
+              9             6.800               4
+             10             8.400               3
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               1
+             23            38.700               1
+             24            42.300               1
+             25            45.000               1
+             26            49.000               1
+             27            52.000               1
+             28            56.000               1
+             29            60.000               1
+             30            63.000               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   25
+        
+             31            67.000               1
+             32            71.000               1
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   33
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 74.000
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     6
+
+
+FOR LOADING -     6
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 1.86300E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00-1.86300E-03
+     2 9.94725E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 1.81668E-02
+     3 9.07785E-02 1.45588E-10 0.00000E+00 0.00000E+00 0.00000E+00-2.06841E-02
+     4 2.73240E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 4.00752E-03
+     5 8.72828E-02 2.30816E-10 0.00000E+00 0.00000E+00 0.00000E+00 5.95237E-03
+     8 4.72500E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     9 2.60798E-02 4.53035E-10 0.00000E+00 0.00000E+00 0.00000E+00-1.58746E-03
+    10 1.13834E-01-1.32070E-09 0.00000E+00 0.00000E+00 0.00000E+00-3.99221E-03
+    11 9.07800E-02 6.66927E-11 0.00000E+00 0.00000E+00 0.00000E+00 2.07525E-03
+    12 3.99066E-02-7.46568E-11 0.00000E+00 0.00000E+00 0.00000E+00-2.07525E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     6
+          LOADTYPE WIND  TITLE DESIGN WIND PRESSURE                   
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.152866087E+01
+                        Y =  0.179854902E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     6
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     6 )
+       SUMMATION FORCE-X =           0.64
+       SUMMATION FORCE-Y =          -0.00
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -1.15
+
+TOTAL REACTION LOAD    6
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     6 )
+       SUMMATION FORCE-X =          -0.48
+       SUMMATION FORCE-Y =           0.00
+       SUMMATION FORCE-Z =           0.00
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   26
+        
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           0.88
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      6)
+             MAXIMUMS    AT NODE
+      X =  1.92105E-01      12
+      Y =  2.72715E-01      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  1.35640E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     4      0.03      0.00      0.00       0.00       0.00       0.00
+            0.45     -0.00     -0.00      -0.00      -0.00       0.83  111111
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   185. CHANGE
+   187. *=============================================================================
+   188. * LOAD COMBINATIONS (AS REPEAT LOAD PRIMARY CASES FOR TENSION-ONLY ANALYSIS)
+   189. *=============================================================================
+   190. * KEY: SW = SELF WEIGHT (L1), RL = RADIAL LOAD (L2), WL = WIND (L3 / L4),
+   191. *      C = CONSTRUCTION (L5), DWP = DESIGN WIND PRESSURE (L6)
+   192. * ULS = CASES 7, 8, 9, 14   (STRENGTH CHECKS)
+   193. * SLS = CASES 10-13, 15     (DEFLECTION CHECKS)
+   194. *---------------------------------------------------------------------------- -
+   195. * ULS: RADIAL LOAD CASES (FACTOR 1.3 / 1.5)
+   196. *---------------------------------------------------------------------------- -
+   197. LOAD 7 LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.5C
+   198. REPEAT LOAD
+   199. 1 1.3 2 1.3 5 1.5
+   200. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   27
+        
+
+
+   LOADING     7  LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.5C                       
+   -----------
+
+       SELFWEIGHT  Y   -1.300
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      1.20      0.00        0.00      0.00      0.00      0.00
+      12      1.20      0.00        0.00      0.00      0.00      0.00
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.00     -0.84        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     7
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              19
+              2             0.700              13
+              3             1.000               9
+              4             1.800              11
+              5             2.600              12
+              6             3.300              17
+              7             4.500              21
+              8             5.700              18
+              9             6.800              16
+             10             8.400              14
+             11             9.600               2
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   18
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 24.500
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     7
+
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   28
+        
+FOR LOADING -     7
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00-1.07255E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     2 0.00000E+00-5.35324E-01 0.00000E+00 0.00000E+00 0.00000E+00-6.65442E-04
+     3-2.93396E-10-4.85272E-01 0.00000E+00 0.00000E+00 0.00000E+00-5.47712E-04
+     4 0.00000E+00-1.57308E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     5 1.19600E+00-9.14354E-01 0.00000E+00 0.00000E+00 0.00000E+00 2.52661E-02
+     8 0.00000E+00-4.79118E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.59706E-02
+     9-3.15401E-10-2.64451E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.40111E-03
+    10-7.90622E-10-1.02622E-01 0.00000E+00 0.00000E+00 0.00000E+00-3.17583E-02
+    11 2.31969E-10-7.78997E-02 0.00000E+00 0.00000E+00 0.00000E+00 3.23900E-02
+    12 1.19600E+00-2.76589E-02 0.00000E+00 0.00000E+00 0.00000E+00-6.31294E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     7
+          LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.5C                       
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.299999999E+01
+                        Y =  0.184999999E+01
+                        Z =  0.000000000E+00
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.135050319E+01
+                        Y =  0.208546687E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     7
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     7 )
+       SUMMATION FORCE-X =           2.39
+       SUMMATION FORCE-Y =          -2.48
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -7.78
+
+TOTAL REACTION LOAD    7
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     7 )
+       SUMMATION FORCE-X =          -0.59
+       SUMMATION FORCE-Y =           0.73
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           1.91
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   29
+        
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      7)
+             MAXIMUMS    AT NODE
+      X =  3.45566E-01      12
+      Y =  8.12330E-01      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  4.40923E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     2      0.00     -0.54      0.00       0.00       0.00      -0.00
+            0.00      0.13     -0.00      -0.00      -0.00       0.00  000000
+
+     3     -0.00     -0.49      0.00       0.00       0.00      -0.00
+            0.00      0.12     -0.00      -0.00      -0.00       0.00  000000
+
+     4      0.00     -0.16      0.00       0.00       0.00       0.00
+            0.59     -0.57     -0.00      -0.00      -0.00       0.17  111111
+
+     5      1.20     -0.91      0.00       0.00       0.00       0.03
+           -0.29      0.22     -0.00      -0.00      -0.00      -0.01  000000
+
+    10     -0.00     -0.10      0.00       0.00       0.00      -0.03
+            0.12     -0.01     -0.00      -0.00      -0.00       0.01  000000
+
+    12      1.20     -0.03      0.00       0.00       0.00      -0.01
+           -0.42      0.04     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   201. CHANGE
+   203. LOAD 8 LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3WL(ACROSS TRACK)
+   204. REPEAT LOAD
+   205. 1 1.3 2 1.3 3 1.3
+   206. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   30
+        
+
+
+   LOADING     8  LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3WL(ACROSS TRACK)        
+   -----------
+
+       SELFWEIGHT  Y   -1.300
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      1.20      0.00        0.00      0.00      0.00      0.00
+      12      1.20      0.00        0.00      0.00      0.00      0.00
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      1     0.1131 GX   0.00    0.60
+      2     0.1131 GX   0.00    2.07
+      3     0.1131 GX   0.00    0.88
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.13      0.00        0.00      0.00      0.00      0.00
+      12      0.15      0.00        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     8
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              21
+              2             0.700              14
+              3             1.000              10
+              4             1.800              12
+              5             2.600              11
+              6             3.300              16
+              7             4.500              22
+              8             5.700              20
+              9             6.800              16
+             10             8.400              15
+             11             9.600               2
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   31
+        
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   20
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 29.600
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     8
+
+
+FOR LOADING -     8
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 3.39300E-02-1.07255E-01 0.00000E+00 0.00000E+00 0.00000E+00-3.39300E-03
+     2 1.66822E-01-5.35324E-01 0.00000E+00 0.00000E+00 0.00000E+00 3.24210E-02
+     3 1.50989E-01-4.85272E-01 0.00000E+00 0.00000E+00 0.00000E+00-3.75399E-02
+     4 4.97640E-02-1.57308E-01 0.00000E+00 0.00000E+00 0.00000E+00 7.29872E-03
+     5 1.32314E+00-7.43535E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.52661E-02
+     8 0.00000E+00-4.79118E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.59706E-02
+     9-3.15401E-10-2.64451E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.40111E-03
+    10-7.90622E-10-1.02622E-01 0.00000E+00 0.00000E+00 0.00000E+00-3.17583E-02
+    11 2.31969E-10-7.78997E-02 0.00000E+00 0.00000E+00 0.00000E+00 3.23900E-02
+    12 1.34498E+00-2.76589E-02 0.00000E+00 0.00000E+00 0.00000E+00-6.31294E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     8
+          LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3WL(ACROSS TRACK)        
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.260760190E+01
+                        Y =  0.183435583E+01
+                        Z =  0.000000000E+00
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693855E+00
+                        Y =  0.178644568E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD     8
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     8 )
+       SUMMATION FORCE-X =           3.07
+       SUMMATION FORCE-Y =          -1.64
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -6.46
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   32
+        
+TOTAL REACTION LOAD    8
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     8 )
+       SUMMATION FORCE-X =          -0.94
+       SUMMATION FORCE-Y =           0.60
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           2.03
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      8)
+             MAXIMUMS    AT NODE
+      X =  6.01043E-01      12
+      Y =  1.59565E+00      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  7.26670E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     2      0.17     -0.54      0.00       0.00       0.00       0.03
+           -0.05      0.16     -0.00      -0.00      -0.00      -0.01  000000
+
+     3      0.15     -0.49      0.00       0.00       0.00      -0.04
+           -0.04      0.14     -0.00      -0.00      -0.00       0.01  000000
+
+     4      0.05     -0.16      0.00       0.00       0.00       0.01
+            0.89     -0.44     -0.00      -0.00      -0.00       1.31  111111
+
+     5      1.32     -0.07      0.00       0.00       0.00       0.03
+           -0.39      0.02     -0.00      -0.00      -0.00      -0.01  000000
+
+    10     -0.00     -0.10      0.00       0.00       0.00      -0.03
+            0.25     -0.04     -0.00      -0.00      -0.00       0.01  000000
+
+    12      1.34     -0.03      0.00       0.00       0.00      -0.01
+           -0.65      0.08     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   207. CHANGE
+   209. LOAD 9 LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3WL(ALONG TRACK)
+   210. REPEAT LOAD
+   211. 1 1.3 2 1.3 4 1.3
+   212. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   33
+        
+
+
+   LOADING     9  LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3WL(ALONG TRACK)         
+   -----------
+
+       SELFWEIGHT  Y   -1.300
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      1.20      0.00        0.00      0.00      0.00      0.00
+      12      1.20      0.00        0.00      0.00      0.00      0.00
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      4    -0.0373 GZ   0.00    0.50
+      5    -0.0373 GZ   0.00    0.50
+      6    -0.0373 GZ   0.00    2.50
+      7    -0.0373 GZ   0.00    1.16
+      8    -0.0373 GZ   0.00    3.13
+      9    -0.0373 GZ   0.00    1.88
+     10    -0.0373 GZ   0.00    1.58
+     11    -0.0373 GZ   0.00    1.70
+     12    -0.0373 GZ   0.00    1.99
+      1    -0.1131 GZ   0.00    0.60
+      2    -0.1131 GZ   0.00    2.07
+      3    -0.1131 GZ   0.00    0.88
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE     9
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              43
+              2             0.700              53
+              3             1.000              32
+              4             1.800              42
+              5             2.600              33
+              6             3.300              26
+              7             4.500              30
+              8             5.700              27
+              9             6.800              23
+             10             8.400              23
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   34
+        
+             19            26.600               1
+             20            29.600               1
+             21            32.800               3
+             22            35.200               1
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   35
+        
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   36
+        
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   37
+        
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   38
+        
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   39
+        
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   40
+        
+
+   *WARNING: LOAD CASE     9 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+
+     CABLE ANALYSIS COMPLETE  FOR CASE     9
+
+
+FOR LOADING -     9
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00-1.07255E-01-3.39300E-02-3.39300E-03 0.00000E+00 0.00000E+00
+     2 0.00000E+00-5.35324E-01-1.76150E-01 3.30865E-02 7.77292E-04-6.65442E-04
+     3-2.93396E-10-4.85272E-01-1.60316E-01-3.74336E-02 6.39773E-04-5.47712E-04
+     4 0.00000E+00-1.57308E-01-4.97640E-02 7.29872E-03 0.00000E+00 0.00000E+00
+     5 1.19600E+00-7.43535E-02-1.18891E-01 7.05025E-03-2.95129E-02 2.52661E-02
+     8 0.00000E+00-4.79118E-02-5.59650E-02 0.00000E+00 1.86550E-02-1.59706E-02
+     9-3.15401E-10-2.64451E-02-3.08900E-02-1.88026E-03 2.80470E-03-2.40111E-03
+    10-7.90622E-10-1.02622E-01-1.48865E-01-4.72855E-03 3.70963E-02-3.17583E-02
+    11 2.31969E-10-7.78997E-02-1.23033E-01 2.45801E-03-3.78342E-02 3.23900E-02
+    12 1.19600E+00-2.76589E-02-6.13022E-02-2.45801E-03 7.37404E-03-6.31294E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.     9
+          LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3WL(ALONG TRACK)         
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.299999999E+01
+                        Y =  0.184999999E+01
+                        Z =  0.148594672E-08
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693855E+00
+                        Y =  0.178644568E+01
+                        Z =  0.880253414E-10
+
+           CENTER OF FORCE BASED ON Z FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.139595378E+01
+                        Y =  0.178967487E+01
+                        Z = -0.000000000E+00
+TOTAL APPLIED LOAD     9
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING     9 )
+       SUMMATION FORCE-X =           2.39
+       SUMMATION FORCE-Y =          -1.64
+       SUMMATION FORCE-Z =          -0.96
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=          -1.72  MY=           1.34  MZ=          -5.26
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   41
+        
+TOTAL REACTION LOAD    9
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING     9 )
+       SUMMATION FORCE-X =            NaN
+       SUMMATION FORCE-Y =            NaN
+       SUMMATION FORCE-Z =            NaN
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=            NaN  MY=            NaN  MZ=            NaN
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING      9)
+             MAXIMUMS    AT NODE
+      X =  0.00000E+00       0
+      Y =  0.00000E+00       0
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  0.00000E+00       0
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   213. CHANGE
+   215. *---------------------------------------------------------------------------- -
+   216. * SLS: RADIAL LOAD CASES (FACTOR 1.0)
+   217. *---------------------------------------------------------------------------- -
+   218. LOAD 10 LOADTYPE NONE  TITLE 1.0SW
+   219. REPEAT LOAD
+   220. 1 1.0
+   221. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   42
+        
+
+
+   LOADING    10  LOADTYPE NONE  TITLE 1.0SW                                  
+   -----------
+
+       SELFWEIGHT  Y   -1.000
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE    10
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              15
+              2             0.700               7
+              3             1.000               1
+              4             1.800               4
+              5             2.600               4
+              6             3.300               4
+              7             4.500               5
+              8             5.700               5
+              9             6.800               4
+             10             8.400               3
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               1
+             23            38.700               1
+             24            42.300               1
+             25            45.000               1
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   26
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 49.000
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE    10
+
+
+FOR LOADING -    10
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00-8.25042E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     2 0.00000E+00-4.11788E-01 0.00000E+00 0.00000E+00 0.00000E+00-5.11878E-04
+     3-5.94619E-11-3.73286E-01 0.00000E+00 0.00000E+00 0.00000E+00-4.21317E-04
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   43
+        
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     4 0.00000E+00-1.21006E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     5-2.95622E-10-5.71950E-02 0.00000E+00 0.00000E+00 0.00000E+00 1.94355E-02
+     8 0.00000E+00-3.68553E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.22851E-02
+     9 2.46807E-10-2.03424E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.84701E-03
+    10-1.94918E-11-7.89400E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.44295E-02
+    11-5.50605E-11-5.99228E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.49154E-02
+    12-8.51992E-11-2.12760E-02 0.00000E+00 0.00000E+00 0.00000E+00-4.85611E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.    10
+          LOADTYPE NONE  TITLE 1.0SW                                  
+
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693851E+00
+                        Y =  0.178644567E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD    10
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING    10 )
+       SUMMATION FORCE-X =          -0.00
+       SUMMATION FORCE-Y =          -1.26
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -0.64
+
+TOTAL REACTION LOAD   10
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING    10 )
+       SUMMATION FORCE-X =           0.00
+       SUMMATION FORCE-Y =           0.68
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           0.31
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING     10)
+             MAXIMUMS    AT NODE
+      X = -5.94934E-02       1
+      Y = -6.19551E-02       5
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ= -4.55252E-04       9
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   44
+        
+     2      0.00     -0.41      0.00       0.00       0.00      -0.00
+            0.00      0.20     -0.00      -0.00      -0.00       0.00  000000
+
+     3     -0.00     -0.37      0.00       0.00       0.00      -0.00
+            0.00      0.18     -0.00      -0.00      -0.00       0.00  000000
+
+     4      0.00     -0.12      0.00       0.00       0.00       0.00
+           -0.00     -0.56     -0.00      -0.00      -0.00      -0.31  111111
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   222. CHANGE
+   224. LOAD 11 LOADTYPE NONE  TITLE 1.0SW+1.0RL
+   225. REPEAT LOAD
+   226. 1 1.0 2 1.0
+   227. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   45
+        
+
+
+   LOADING    11  LOADTYPE NONE  TITLE 1.0SW+1.0RL                            
+   -----------
+
+       SELFWEIGHT  Y   -1.000
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.92      0.00        0.00      0.00      0.00      0.00
+      12      0.92      0.00        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE    11
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              19
+              2             0.700              13
+              3             1.000               9
+              4             1.800              12
+              5             2.600               9
+              6             3.300               8
+              7             4.500              17
+              8             5.700              19
+              9             6.800              16
+             10             8.400              15
+             11             9.600               2
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   19
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 26.600
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE    11
+
+
+FOR LOADING -    11
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00-8.25042E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     2 0.00000E+00-4.11788E-01 0.00000E+00 0.00000E+00 0.00000E+00-5.11878E-04
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   46
+        
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     3-5.94619E-11-3.73286E-01 0.00000E+00 0.00000E+00 0.00000E+00-4.21317E-04
+     4 0.00000E+00-1.21006E-01 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+     5 9.20000E-01-5.71950E-02 0.00000E+00 0.00000E+00 0.00000E+00 1.94355E-02
+     8 0.00000E+00-3.68553E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.22851E-02
+     9 2.46807E-10-2.03424E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.84701E-03
+    10-1.94918E-11-7.89400E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.44295E-02
+    11-5.50605E-11-5.99228E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.49154E-02
+    12 9.20000E-01-2.12760E-02 0.00000E+00 0.00000E+00 0.00000E+00-4.85611E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.    11
+          LOADTYPE NONE  TITLE 1.0SW+1.0RL                            
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.299999999E+01
+                        Y =  0.184999999E+01
+                        Z =  0.000000000E+00
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693851E+00
+                        Y =  0.178644567E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD    11
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING    11 )
+       SUMMATION FORCE-X =           1.84
+       SUMMATION FORCE-Y =          -1.26
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -4.04
+
+TOTAL REACTION LOAD   11
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING    11 )
+       SUMMATION FORCE-X =          -0.49
+       SUMMATION FORCE-Y =           0.42
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           1.08
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING     11)
+             MAXIMUMS    AT NODE
+      X =  3.44613E-01      12
+      Y =  8.38707E-01      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  4.01651E-03      11
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   47
+        
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     2      0.00     -0.41      0.00       0.00       0.00      -0.00
+            0.00      0.11     -0.00      -0.00      -0.00       0.00  000000
+
+     3     -0.00     -0.37      0.00       0.00       0.00      -0.00
+            0.00      0.10     -0.00      -0.00      -0.00       0.00  000000
+
+     4      0.00     -0.12      0.00       0.00       0.00       0.00
+            0.49     -0.30     -0.00      -0.00      -0.00       0.66  111111
+
+     5      0.92     -0.06      0.00       0.00       0.00       0.02
+           -0.24      0.02     -0.00      -0.00      -0.00      -0.01  000000
+
+    10     -0.00     -0.08      0.00       0.00       0.00      -0.02
+            0.10     -0.01     -0.00      -0.00      -0.00       0.01  000000
+
+    12      0.92     -0.02      0.00       0.00       0.00      -0.00
+           -0.35      0.04     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   228. CHANGE
+   230. LOAD 12 LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0WL(ACROSS TRACK)
+   231. REPEAT LOAD
+   232. 1 1.0 2 1.0 3 1.0
+   233. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   48
+        
+
+
+   LOADING    12  LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0WL(ACROSS TRACK)        
+   -----------
+
+       SELFWEIGHT  Y   -1.000
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.92      0.00        0.00      0.00      0.00      0.00
+      12      0.92      0.00        0.00      0.00      0.00      0.00
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      1     0.0870 GX   0.00    0.60
+      2     0.0870 GX   0.00    2.07
+      3     0.0870 GX   0.00    0.88
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.10      0.00        0.00      0.00      0.00      0.00
+      12      0.11      0.00        0.00      0.00      0.00      0.00
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE    12
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              20
+              2             0.700              14
+              3             1.000               9
+              4             1.800              12
+              5             2.600              10
+              6             3.300              12
+              7             4.500              23
+              8             5.700              19
+              9             6.800              17
+             10             8.400              15
+             11             9.600               2
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+             19            26.600               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   49
+        
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   20
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 29.600
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE    12
+
+
+FOR LOADING -    12
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 2.61000E-02-8.25042E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.61000E-03
+     2 1.28325E-01-4.11788E-01 0.00000E+00 0.00000E+00 0.00000E+00 2.49392E-02
+     3 1.16145E-01-3.73286E-01 0.00000E+00 0.00000E+00 0.00000E+00-2.88768E-02
+     4 3.82800E-02-1.21006E-01 0.00000E+00 0.00000E+00 0.00000E+00 5.61440E-03
+     5 1.01780E+00-5.71950E-02 0.00000E+00 0.00000E+00 0.00000E+00 1.94355E-02
+     8 0.00000E+00-3.68553E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.22851E-02
+     9 2.46807E-10-2.03424E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.84701E-03
+    10-1.94918E-11-7.89400E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.44295E-02
+    11-5.50605E-11-5.99228E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.49154E-02
+    12 1.03460E+00-2.12760E-02 0.00000E+00 0.00000E+00 0.00000E+00-4.85611E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.    12
+          LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0WL(ACROSS TRACK)        
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.260760192E+01
+                        Y =  0.183435584E+01
+                        Z =  0.000000000E+00
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693851E+00
+                        Y =  0.178644567E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD    12
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING    12 )
+       SUMMATION FORCE-X =           2.36
+       SUMMATION FORCE-Y =          -1.26
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -4.97
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   50
+        
+TOTAL REACTION LOAD   12
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING    12 )
+       SUMMATION FORCE-X =          -0.73
+       SUMMATION FORCE-Y =           0.46
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           1.56
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING     12)
+             MAXIMUMS    AT NODE
+      X =  4.62620E-01      12
+      Y =  1.23428E+00      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  5.60561E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     2      0.13     -0.41      0.00       0.00       0.00       0.02
+           -0.04      0.12     -0.00      -0.00      -0.00      -0.01  000000
+
+     3      0.12     -0.37      0.00       0.00       0.00      -0.03
+           -0.03      0.11     -0.00      -0.00      -0.00       0.01  000000
+
+     4      0.04     -0.12      0.00       0.00       0.00       0.01
+            0.69     -0.34     -0.00      -0.00      -0.00       1.01  111111
+
+     5      1.02     -0.06      0.00       0.00       0.00       0.02
+           -0.30      0.02     -0.00      -0.00      -0.00      -0.01  000000
+
+    10     -0.00     -0.08      0.00       0.00       0.00      -0.02
+            0.18     -0.03     -0.00      -0.00      -0.00       0.01  000000
+
+    12      1.03     -0.02      0.00       0.00       0.00      -0.00
+           -0.48      0.06     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   234. CHANGE
+   236. LOAD 13 LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0WL(ALONG TRACK)
+   237. REPEAT LOAD
+   238. 1 1.0 2 1.0 4 1.0
+   239. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   51
+        
+
+
+   LOADING    13  LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0WL(ALONG TRACK)         
+   -----------
+
+       SELFWEIGHT  Y   -1.000
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.92      0.00        0.00      0.00      0.00      0.00
+      12      0.92      0.00        0.00      0.00      0.00      0.00
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      4    -0.0287 GZ   0.00    0.50
+      5    -0.0287 GZ   0.00    0.50
+      6    -0.0287 GZ   0.00    2.50
+      7    -0.0287 GZ   0.00    1.16
+      8    -0.0287 GZ   0.00    3.13
+      9    -0.0287 GZ   0.00    1.88
+     10    -0.0287 GZ   0.00    1.58
+     11    -0.0287 GZ   0.00    1.70
+     12    -0.0287 GZ   0.00    1.99
+      1    -0.0870 GZ   0.00    0.60
+      2    -0.0870 GZ   0.00    2.07
+      3    -0.0870 GZ   0.00    0.88
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE    13
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              30
+              2             0.700              52
+              3             1.000              33
+              4             1.800              43
+              5             2.600              33
+              6             3.300              26
+              7             4.500              30
+              8             5.700              27
+              9             6.800              23
+             10             8.400              23
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   52
+        
+             19            26.600               1
+             20            29.600               1
+             21            32.800               1
+             22            35.200               1
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   53
+        
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   54
+        
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   55
+        
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   56
+        
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   57
+        
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+
+   *WARNING: LOAD CASE    13 HAS INFINITE OR NAN VALUES FOR DISPLACEMENTS.
+             STRUCTURE IS EITHER UNSTABLE OR HAS BUCKLED OR AN ITERATIVE SOLUTION HAS DIVERGED.
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   58
+        
+
+     CABLE ANALYSIS COMPLETE  FOR CASE    13
+
+
+FOR LOADING -    13
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 0.00000E+00-8.25042E-02-2.61000E-02-2.61000E-03 0.00000E+00 0.00000E+00
+     2 0.00000E+00-4.11788E-01-1.35500E-01 2.54511E-02 5.97917E-04-5.11878E-04
+     3-5.94619E-11-3.73286E-01-1.23320E-01-2.87951E-02 4.92133E-04-4.21317E-04
+     4 0.00000E+00-1.21006E-01-3.82800E-02 5.61440E-03 0.00000E+00 0.00000E+00
+     5 9.20000E-01-5.71950E-02-9.14545E-02 5.42327E-03-2.27022E-02 1.94355E-02
+     8 0.00000E+00-3.68553E-02-4.30500E-02 0.00000E+00 1.43500E-02-1.22851E-02
+     9 2.46807E-10-2.03424E-02-2.37616E-02-1.44635E-03 2.15746E-03-1.84701E-03
+    10-1.94918E-11-7.89400E-02-1.14512E-01-3.63734E-03 2.85356E-02-2.44295E-02
+    11-5.50605E-11-5.99228E-02-9.46408E-02 1.89078E-03-2.91033E-02 2.49154E-02
+    12 9.20000E-01-2.12760E-02-4.71556E-02-1.89078E-03 5.67234E-03-4.85611E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.    13
+          LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0WL(ALONG TRACK)         
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.299999999E+01
+                        Y =  0.184999999E+01
+                        Z =  0.965865333E-09
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693851E+00
+                        Y =  0.178644567E+01
+                        Z =  0.572164686E-10
+
+           CENTER OF FORCE BASED ON Z FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.139595382E+01
+                        Y =  0.178967490E+01
+                        Z = -0.000000000E+00
+TOTAL APPLIED LOAD    13
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING    13 )
+       SUMMATION FORCE-X =           1.84
+       SUMMATION FORCE-Y =          -1.26
+       SUMMATION FORCE-Z =          -0.74
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=          -1.32  MY=           1.03  MZ=          -4.04
+
+TOTAL REACTION LOAD   13
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING    13 )
+       SUMMATION FORCE-X =            NaN
+       SUMMATION FORCE-Y =            NaN
+       SUMMATION FORCE-Z =            NaN
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   59
+        
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=            NaN  MY=            NaN  MZ=            NaN
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING     13)
+             MAXIMUMS    AT NODE
+      X =  0.00000E+00       0
+      Y =  0.00000E+00       0
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  0.00000E+00       0
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   240. CHANGE
+   242. *---------------------------------------------------------------------------- -
+   243. * DESIGN WIND PRESSURE CASES (ULS = 1.3, SLS = 1.0)
+   244. *---------------------------------------------------------------------------- -
+   245. LOAD 14 LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3DWP (ULS)
+   246. REPEAT LOAD
+   247. 1 1.3 2 1.3 6 1.3
+   248. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   60
+        
+
+
+   LOADING    14  LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3DWP (ULS)               
+   -----------
+
+       SELFWEIGHT  Y   -1.300
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      1.20      0.00        0.00      0.00      0.00      0.00
+      12      1.20      0.00        0.00      0.00      0.00      0.00
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      1     0.0807 GX   0.00    0.60
+      2     0.0807 GX   0.00    2.07
+      3     0.0807 GX   0.00    0.88
+      4     0.0410 GX   0.00    0.50
+      5     0.0410 GX   0.00    0.50
+      6     0.0410 GX   0.00    2.50
+      7     0.0410 GX   0.00    1.16
+      8     0.0410 GX   0.00    3.13
+     10     0.0410 GX   0.00    1.58
+     12     0.0410 GX   0.00    1.99
+      9     0.0229 GX   0.00    1.88
+     11     0.0229 GX   0.00    1.70
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE    14
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              21
+              2             0.700              15
+              3             1.000              10
+              4             1.800              12
+              5             2.600              10
+              6             3.300               8
+              7             4.500               9
+              8             5.700              17
+              9             6.800              16
+             10             8.400              14
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   61
+        
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   19
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 26.600
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE    14
+
+
+FOR LOADING -    14
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 2.42190E-02-1.07255E-01 0.00000E+00 0.00000E+00 0.00000E+00-2.42190E-03
+     2 1.29314E-01-5.35324E-01 0.00000E+00 0.00000E+00 0.00000E+00 2.29514E-02
+     3 1.18012E-01-4.85272E-01 0.00000E+00 0.00000E+00 0.00000E+00-2.74370E-02
+     4 3.55212E-02-1.57308E-01 0.00000E+00 0.00000E+00 0.00000E+00 5.20978E-03
+     5 1.30947E+00-7.43535E-02 0.00000E+00 0.00000E+00 0.00000E+00 3.30042E-02
+     8 6.14250E-02-4.79118E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.59706E-02
+     9 3.39037E-02-2.64451E-02 0.00000E+00 0.00000E+00 0.00000E+00-4.46481E-03
+    10 1.47984E-01-1.02622E-01 0.00000E+00 0.00000E+00 0.00000E+00-3.69482E-02
+    11 1.18014E-01-7.78997E-02 0.00000E+00 0.00000E+00 0.00000E+00 3.50878E-02
+    12 1.24788E+00-2.76589E-02 0.00000E+00 0.00000E+00 0.00000E+00-9.01076E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.    14
+          LOADTYPE NONE  TITLE 1.3SW+1.3RL+1.3DWP (ULS)               
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.261971074E+01
+                        Y =  0.183670174E+01
+                        Z =  0.000000000E+00
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693844E+00
+                        Y =  0.178644568E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD    14
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING    14 )
+       SUMMATION FORCE-X =           3.23
+       SUMMATION FORCE-Y =          -1.64
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -6.76
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   62
+        
+TOTAL REACTION LOAD   14
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING    14 )
+       SUMMATION FORCE-X =          -0.88
+       SUMMATION FORCE-Y =           0.55
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           1.89
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING     14)
+             MAXIMUMS    AT NODE
+      X =  5.30683E-01      12
+      Y =  1.13828E+00      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  5.60582E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     2      0.13     -0.54      0.00       0.00       0.00       0.02
+           -0.03      0.14     -0.00      -0.00      -0.00      -0.01  000000
+
+     3      0.12     -0.49      0.00       0.00       0.00      -0.03
+           -0.03      0.13     -0.00      -0.00      -0.00       0.01  000000
+
+     4      0.04     -0.16      0.00       0.00       0.00       0.01
+            0.85     -0.39     -0.00      -0.00      -0.00       1.25  111111
+
+     5      1.31     -0.07      0.00       0.00       0.00       0.03
+           -0.35      0.02     -0.00      -0.00      -0.00      -0.01  000000
+
+    10      0.15     -0.10      0.00       0.00       0.00      -0.04
+            0.13     -0.03     -0.00      -0.00      -0.00       0.01  000000
+
+    12      1.25     -0.03      0.00       0.00       0.00      -0.01
+           -0.51      0.06     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   249. CHANGE
+   251. LOAD 15 LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0DWP (SLS)
+   252. REPEAT LOAD
+   253. 1 1.0 2 1.0 6 1.0
+   255. *=============================================================================
+   256. * ANALYSIS
+   257. *=============================================================================
+   258. PERFORM CABLE ANALYSIS BASIC STEPS 40 EQITERATIONS 300 PRINT ALL
+   *NOTE* ANALYSIS IS PERFORMED USING THE OLD CABLE ALGORITHM.
+          IT IS RECOMMENDED TO USE THE NEW CABLE ALGORITHM.
+          FOR THIS ADVANCED LICENSE IS REQUIRED.
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   63
+        
+
+
+   LOADING    15  LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0DWP (SLS)               
+   -----------
+
+       SELFWEIGHT  Y   -1.000
+
+      ACTUAL WEIGHT OF THE STRUCTURE =       1.263 KN  
+
+
+   JOINT LOAD - UNIT KN   METE
+
+   JOINT   FORCE-X   FORCE-Y     FORCE-Z     MOM-X     MOM-Y     MOM-Z
+
+       5      0.92      0.00        0.00      0.00      0.00      0.00
+      12      0.92      0.00        0.00      0.00      0.00      0.00
+
+
+   MEMBER LOAD - UNIT KN   METE
+
+   MEMBER     UDL      L1     L2      CON       L     LIN1     LIN2
+
+      1     0.0621 GX   0.00    0.60
+      2     0.0621 GX   0.00    2.07
+      3     0.0621 GX   0.00    0.88
+      4     0.0315 GX   0.00    0.50
+      5     0.0315 GX   0.00    0.50
+      6     0.0315 GX   0.00    2.50
+      7     0.0315 GX   0.00    1.16
+      8     0.0315 GX   0.00    3.13
+     10     0.0315 GX   0.00    1.58
+     12     0.0315 GX   0.00    1.99
+      9     0.0176 GX   0.00    1.88
+     11     0.0176 GX   0.00    1.70
+
+     N O N L I N E A R   I T E R A T I O N S   FOR CASE    15
+         STEP NO.       % OF LOAD        ITERATIONS
+
+              1             0.300              20
+              2             0.700              14
+              3             1.000               9
+              4             1.800              12
+              5             2.600              10
+              6             3.300               8
+              7             4.500               8
+              8             5.700               6
+              9             6.800              15
+             10             8.400              14
+             11             9.600               1
+             12            11.500               1
+             13            13.500               1
+             14            15.000               1
+             15            17.400               1
+             16            19.800               1
+             17            21.700               1
+             18            24.500               1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   64
+        
+
+
+   EQUILIBRIUM ITERATION IN LOAD STEP =   19
+   NUMBER OF ITERATIONS               =  300
+   PERCENTAGE OF LOAD APPLIED         = 26.600
+
+
+  **WARNING: EQUIL.ITERATION LIMIT REACHED.
+             CABLE ANALYSIS FOR THIS CASE  S T O P P E D.
+
+     CABLE ANALYSIS COMPLETE  FOR CASE    15
+
+
+FOR LOADING -    15
+APPLIED JOINT EQUIVALENT LOADS
+ JOINT   FORCE-X     FORCE-Y     FORCE-Z      MOM-X       MOM-Y       MOM-Z
+     1 1.86300E-02-8.25042E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.86300E-03
+     2 9.94725E-02-4.11788E-01 0.00000E+00 0.00000E+00 0.00000E+00 1.76550E-02
+     3 9.07785E-02-3.73286E-01 0.00000E+00 0.00000E+00 0.00000E+00-2.11054E-02
+     4 2.73240E-02-1.21006E-01 0.00000E+00 0.00000E+00 0.00000E+00 4.00752E-03
+     5 1.00728E+00-5.71950E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.53878E-02
+     8 4.72500E-02-3.68553E-02 0.00000E+00 0.00000E+00 0.00000E+00-1.22851E-02
+     9 2.60798E-02-2.03424E-02 0.00000E+00 0.00000E+00 0.00000E+00-3.43447E-03
+    10 1.13834E-01-7.89400E-02 0.00000E+00 0.00000E+00 0.00000E+00-2.84217E-02
+    11 9.07800E-02-5.99228E-02 0.00000E+00 0.00000E+00 0.00000E+00 2.69906E-02
+    12 9.59907E-01-2.12760E-02 0.00000E+00 0.00000E+00 0.00000E+00-6.93135E-03
+
+          STATIC LOAD/REACTION/EQUILIBRIUM SUMMARY FOR CASE NO.    15
+          LOADTYPE NONE  TITLE 1.0SW+1.0RL+1.0DWP (SLS)               
+
+
+           CENTER OF FORCE BASED ON X FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.261971076E+01
+                        Y =  0.183670173E+01
+                        Z =  0.000000000E+00
+
+           CENTER OF FORCE BASED ON Y FORCES ONLY (METE).
+         (FORCES IN NON-GLOBAL DIRECTIONS WILL INVALIDATE RESULTS)
+
+                        X =  0.506693852E+00
+                        Y =  0.178644567E+01
+                        Z =  0.000000000E+00
+TOTAL APPLIED LOAD    15
+
+   ***TOTAL APPLIED LOAD ( KN   METE ) SUMMARY (LOADING    15 )
+       SUMMATION FORCE-X =           2.48
+       SUMMATION FORCE-Y =          -1.26
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=          -5.20
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   65
+        
+TOTAL REACTION LOAD   15
+
+   ***TOTAL REACTION LOAD( KN   METE ) SUMMARY (LOADING    15 )
+       SUMMATION FORCE-X =          -0.68
+       SUMMATION FORCE-Y =           0.42
+       SUMMATION FORCE-Z =           0.00
+
+      SUMMATION OF MOMENTS AROUND THE ORIGIN-
+      MX=           0.00  MY=           0.00  MZ=           1.45
+
+
+   MAXIMUM DISPLACEMENTS (  CM  /RADIANS) (LOADING     15)
+             MAXIMUMS    AT NODE
+      X =  4.07928E-01      12
+      Y =  8.79372E-01      11
+      Z =  0.00000E+00       0
+      RX=  0.00000E+00       0
+      RY=  0.00000E+00       0
+      RZ=  4.31553E-03      11
+
+
+
+   EXTERNAL AND INTERNAL JOINT LOAD SUMMARY ( KN   METE )-
+
+   JT     EXT FX/   EXT FY/   EXT FZ/    EXT MX/    EXT MY/    EXT MZ/
+          INT FX    INT FY    INT FZ     INT MX     INT MY     INT MZ
+
+                                                                      SUPPORT=1
+     2      0.10     -0.41      0.00       0.00       0.00       0.02
+           -0.03      0.11     -0.00      -0.00      -0.00      -0.00  000000
+
+     3      0.09     -0.37      0.00       0.00       0.00      -0.02
+           -0.02      0.10     -0.00      -0.00      -0.00       0.01  000000
+
+     4      0.03     -0.12      0.00       0.00       0.00       0.00
+            0.65     -0.30     -0.00      -0.00      -0.00       0.96  111111
+
+     5      1.01     -0.06      0.00       0.00       0.00       0.03
+           -0.27      0.02     -0.00      -0.00      -0.00      -0.01  000000
+
+    10      0.11     -0.08      0.00       0.00       0.00      -0.03
+            0.08     -0.01     -0.00      -0.00      -0.00       0.01  000000
+
+    12      0.96     -0.02      0.00       0.00       0.00      -0.01
+           -0.37      0.04     -0.00      -0.00      -0.00       0.00  000000
+
+
+
+   ************ END OF DATA FROM INTERNAL STORAGE ************
+
+
+   260. *=============================================================================
+   261. * CODE CHECKS
+   262. *=============================================================================
+   263. * STEEL MAST (MEMBERS 1-3) TO EN 1993-1-1
+   264. * ALUMINIUM TUBES (4-8, 10, 12) AND WIRES (9, 11) ARE HAND-CHECKED
+   265. * (SEE STAAD-RUNNER/HANDCHECK.PY): STAAD HAS NO EN 1999 ALUMINIUM CHECK.
+   266. *---------------------------------------------------------------------------- -
+   267. PARAMETER 1
+   268. CODE EN 1993-1-1:2005
+   269. CHECK CODE MEMB 1 TO 3
+STEEL DESIGN   
+
+                         STAAD.PRO CODE CHECKING - EN 1993-1-1:2005
+                         ********************************************
+                         NATIONAL ANNEX - NOT USED
+  
+ PROGRAM CODE REVISION V1.14 BS_EC3_2005/1
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   66
+        
+
+
+
+ ALL UNITS ARE - KN   METE (UNLESS OTHERWISE Noted)
+
+ MEMBER     TABLE       RESULT/   CRITICAL COND/     RATIO/     LOADING/
+                          FX            MY             MZ       LOCATION
+ =======================================================================
+
+
+       1 ST   SHS150X6.3  (STANDARD SECTIONS)
+                           PASS     EC-6.2.3 (T)       0.000        15
+                        0.09 T          0.00           0.00        0.55
+       2 ST   SHS150X6.3  (STANDARD SECTIONS)
+                           PASS     EC-6.2.9.1         0.009        15
+                        0.45 T          0.00          -0.43        2.07
+       3 ST   SHS150X6.3  (STANDARD SECTIONS)
+                           PASS     EC-6.2.9.1         0.021        15
+                        0.42 T          0.00          -0.96        0.88
+
+
+   ************** END OF TABULATED RESULT OF DESIGN **************
+
+
+   271. FINISH
+
+
+             *********** END OF THE STAAD.Pro RUN ***********         
+
+               **** DATE= DEC  8,2026   TIME= 12:15: 0 ****
+
+     DROP TUBE CANTILEVER STRUCTURE                           -- PAGE NO.   67
+        
+         ************************************************************
+         *   For technical assistance on STAAD.Pro, please visit    *
+         *   http://www.bentley.com/en/support/                     *
+         *                                                          *
+         *   Details about additional assistance from               *
+         *   Bentley and Partners can be found at program menu      *
+         *   Help->Technical Support                                *
+         *                                                          *
+         *           Copyright (c) Bentley Systems, Inc.            *
+         *                http://www.bentley.com                    *
+         ************************************************************
+                                                                     

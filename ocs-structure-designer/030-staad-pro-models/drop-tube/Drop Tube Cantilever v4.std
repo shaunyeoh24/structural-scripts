@@ -1,0 +1,240 @@
+STAAD SPACE DROP TUBE CANTILEVER STRUCTURE
+*=============================================================================
+* JOB INFORMATION
+*=============================================================================
+* v4: pretension case (old L7) and all combinations using it removed.
+*     Aluminium EN 1999 STAAD check removed (STAAD has no Eurocode 9 module).
+*     Aluminium tubes (4-8, 10, 12) and wires (9, 11) are hand-checked from
+*     the member forces. Steel mast (1-3) is still checked by STAAD (EN 1993).
+*-----------------------------------------------------------------------------
+START JOB INFORMATION
+ENGINEER DATE 9/23/2026
+JOB NAME KVDT2
+JOB CLIENT KTMB
+JOB REV 0
+JOB PART DROPTUBE CANTILEVER STRUCTURE
+ENGINEER NAME FATEN
+CHECKER NAME ASRAN
+END JOB INFORMATION
+INPUT WIDTH 79
+* Units: metres, kN (stresses in kN/m2, so 1 N/mm2 = 1000 kN/m2)
+UNIT METER KN
+
+*=============================================================================
+* GEOMETRY
+*=============================================================================
+* Node 1 = mast base (origin)  | Node 4 = mast top (fixed support, Y = 3.55)
+* Node 2 = cantilever level    | Node 5 = cantilever tip (X = 3.0)
+* Node 11 = outer end of the lower arm (X = 4.5)
+*-----------------------------------------------------------------------------
+* JOINT COORDINATES
+*-----------------------------------------------------------------------------
+JOINT COORDINATES
+1 0 0 0; 2 0 2.67 0; 3 0 0.6 0; 4 0 3.55 0; 5 3 2.67 0; 8 0.5 2.67 0;
+9 0.41154 0.883963 0; 10 1.37 1.53 0; 11 4.5 1.53 0; 12 3 1.03 0;
+
+*-----------------------------------------------------------------------------
+* MEMBER INCIDENCES
+*   1-3        : mast (SHS 150X6.3, steel)
+*   4-8, 10, 12: cantilever tubes (55 x 6 mm aluminium)
+*                (old member 7 split at node 10 into 7 [9-10] and 12 [10-5],
+*                 so node 10 is now connected to the cantilever tube)
+*   9, 11      : WIRE (MODELLED AS TENSION-ONLY ROD), 6 mm dia stainless steel
+*-----------------------------------------------------------------------------
+MEMBER INCIDENCES
+1 1 3; 2 3 2; 3 2 4; 4 2 8; 5 3 9; 6 8 5; 7 9 10; 8 10 11; 9 5 11; 10 11 12;
+11 10 12; 12 10 5;
+
+*=============================================================================
+* MATERIALS
+*=============================================================================
+* Aluminium AlMgSi1F31: E = 70000 N/mm2, G = 27000 N/mm2
+*   POISSON = E / (2G) - 1 = 0.296
+*   Fy,k = 260 N/mm2, Fu,k = 319 N/mm2
+* Stainless steel wire: E = 193 GPa = 1.93e8 kN/m2, density 76.82 kN/m3
+*-----------------------------------------------------------------------------
+DEFINE MATERIAL START
+ISOTROPIC STEEL
+E 2.05e+08
+POISSON 0.3
+DENSITY 76.8195
+ALPHA 1.2e-05
+DAMP 0.03
+TYPE STEEL
+ISOTROPIC ALUMINUM
+E 7e+07
+POISSON 0.296
+DENSITY 26.6018
+ALPHA 2.3e-05
+DAMP 0.03
+TYPE ALUMINUM
+ISOTROPIC STAINLESSSTEEL
+E 1.93e+08
+POISSON 0.3
+DENSITY 76.82
+ALPHA 1.7e-05
+DAMP 0.03
+TYPE STAINLESSSTEEL
+END DEFINE MATERIAL
+
+*=============================================================================
+* SECTION PROPERTIES
+*=============================================================================
+* Mast: SHS 150X6.3 from the Eurocode database
+*-----------------------------------------------------------------------------
+MEMBER PROPERTY 'EUROPE (EN 2023).DB3'
+1 TO 3 TABLE 'SHS' ST 'SHS 150X6.3'
+
+* Aluminium tubes: user-defined pipe, OD = outer dia, ID = inner dia (metres)
+*   55 x 6 mm -> OD 0.055, ID 0.055 - 2(0.006) = 0.043
+MEMBER PROPERTY EUROPEAN
+4 TO 8 10 12 TABLE ST PIPE OD 0.055 ID 0.043
+
+* WIRE (MODELLED AS TENSION-ONLY ROD): solid round, 6 mm diameter (A = 28.3 mm2)
+MEMBER PROPERTY EUROPEAN
+9 11 PRIS YD 0.006
+
+*-----------------------------------------------------------------------------
+* MATERIAL ASSIGNMENT
+*-----------------------------------------------------------------------------
+CONSTANTS
+MATERIAL STEEL MEMB 1 TO 3
+MATERIAL ALUMINUM MEMB 4 TO 8 10 12
+MATERIAL STAINLESSSTEEL MEMB 9 11
+
+*=============================================================================
+* SUPPORTS
+*=============================================================================
+SUPPORTS
+4 FIXED
+
+*=============================================================================
+* TENSION-ONLY MEMBERS
+*=============================================================================
+* WIRES 9 AND 11 (MODELLED AS TENSION-ONLY RODS) are switched off by STAAD
+* if they go into compression.
+* Analysis is iterative per load case, so combinations below are defined with
+* REPEAT LOAD (not LOAD COMB) to avoid invalid superposition.
+*-----------------------------------------------------------------------------
+MEMBER TENSION
+9 11
+
+*=============================================================================
+* PRIMARY LOAD CASES
+*=============================================================================
+* L1 : Dead load (self weight)
+*-----------------------------------------------------------------------------
+LOAD 1 LOADTYPE Dead  TITLE DL
+SELFWEIGHT Y -1
+
+*-----------------------------------------------------------------------------
+* L2 : Radial load (15 deg) at cantilever nodes
+*-----------------------------------------------------------------------------
+LOAD 2 LOADTYPE Wind  TITLE RL (RADIAL LOAD 15 DEG)
+JOINT LOAD
+5 12 FX 0.92
+
+*-----------------------------------------------------------------------------
+* L3 : Wind across track (global X)
+*-----------------------------------------------------------------------------
+LOAD 3 LOADTYPE Wind  TITLE WL (WIND LOAD ACROSS TRACK)
+MEMBER LOAD
+1 TO 3 UNI GX 0.087
+JOINT LOAD
+5 FX 0.0978
+12 FX 0.1146
+
+*-----------------------------------------------------------------------------
+* L4 : Wind along track (global Z)
+*-----------------------------------------------------------------------------
+LOAD 4 LOADTYPE Wind  TITLE WL (WIND LOAD ALONG TRACK)
+MEMBER LOAD
+4 TO 12 UNI GZ -0.0287
+1 TO 3 UNI GZ -0.087
+
+*-----------------------------------------------------------------------------
+* L5 : Construction load at cantilever tip
+*-----------------------------------------------------------------------------
+LOAD 5 LOADTYPE None  TITLE C (CONSTRUCTION)
+JOINT LOAD
+5 FY -0.56
+
+*-----------------------------------------------------------------------------
+* L6 : Design wind pressure (X) by member group
+*   Mast 1-3 | Cantilever tubes 4-8, 10, 12 | Wires 9, 11
+*-----------------------------------------------------------------------------
+LOAD 6 LOADTYPE Wind  TITLE DESIGN WIND PRESSURE
+MEMBER LOAD
+1 TO 3 UNI GX 0.0621
+4 TO 8 10 12 UNI GX 0.0315
+9 11 UNI GX 0.0176
+
+*=============================================================================
+* LOAD COMBINATIONS (as REPEAT LOAD primary cases for tension-only analysis)
+*=============================================================================
+* Key: SW = self weight (L1), RL = radial load (L2), WL = wind (L3 / L4),
+*      C = construction (L5), DWP = design wind pressure (L6)
+* ULS = cases 7, 8, 9, 14   (strength checks)
+* SLS = cases 10-13, 15     (deflection checks)
+*-----------------------------------------------------------------------------
+* ULS: radial load cases (factor 1.3 / 1.5)
+*-----------------------------------------------------------------------------
+LOAD 7 LOADTYPE None  TITLE 1.3SW+1.3RL+1.5C
+REPEAT LOAD
+1 1.3 2 1.3 5 1.5
+
+LOAD 8 LOADTYPE None  TITLE 1.3SW+1.3RL+1.3WL(ACROSS TRACK)
+REPEAT LOAD
+1 1.3 2 1.3 3 1.3
+
+LOAD 9 LOADTYPE None  TITLE 1.3SW+1.3RL+1.3WL(ALONG TRACK)
+REPEAT LOAD
+1 1.3 2 1.3 4 1.3
+
+*-----------------------------------------------------------------------------
+* SLS: radial load cases (factor 1.0)
+*-----------------------------------------------------------------------------
+LOAD 10 LOADTYPE None  TITLE 1.0SW
+REPEAT LOAD
+1 1.0
+
+LOAD 11 LOADTYPE None  TITLE 1.0SW+1.0RL
+REPEAT LOAD
+1 1.0 2 1.0
+
+LOAD 12 LOADTYPE None  TITLE 1.0SW+1.0RL+1.0WL(ACROSS TRACK)
+REPEAT LOAD
+1 1.0 2 1.0 3 1.0
+
+LOAD 13 LOADTYPE None  TITLE 1.0SW+1.0RL+1.0WL(ALONG TRACK)
+REPEAT LOAD
+1 1.0 2 1.0 4 1.0
+
+*-----------------------------------------------------------------------------
+* Design wind pressure cases (ULS = 1.3, SLS = 1.0)
+*-----------------------------------------------------------------------------
+LOAD 14 LOADTYPE None  TITLE 1.3SW+1.3RL+1.3DWP (ULS)
+REPEAT LOAD
+1 1.3 2 1.3 6 1.3
+
+LOAD 15 LOADTYPE None  TITLE 1.0SW+1.0RL+1.0DWP (SLS)
+REPEAT LOAD
+1 1.0 2 1.0 6 1.0
+
+*=============================================================================
+* ANALYSIS
+*=============================================================================
+PERFORM ANALYSIS PRINT ALL
+
+*=============================================================================
+* CODE CHECKS
+*=============================================================================
+* Steel mast (members 1-3) to EN 1993-1-1
+* Aluminium tubes (4-8, 10, 12) and wires (9, 11) are hand-checked
+* (see staad-runner/handcheck.py): STAAD has no EN 1999 aluminium check.
+*-----------------------------------------------------------------------------
+PARAMETER 1
+CODE EN 1993-1-1:2005
+CHECK CODE MEMB 1 TO 3
+
+FINISH

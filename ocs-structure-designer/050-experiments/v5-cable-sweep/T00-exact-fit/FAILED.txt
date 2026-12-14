@@ -1,0 +1,1 @@
+COMError(-2147352563, 'Memory is locked.', (None, None, None, 0, None))

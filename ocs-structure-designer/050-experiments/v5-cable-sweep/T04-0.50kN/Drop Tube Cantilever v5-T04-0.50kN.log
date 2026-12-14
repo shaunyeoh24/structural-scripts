@@ -1,0 +1,1614 @@
+12:15:57	Initializing STAAD Engine
+12:15:57	Run stream set up is complete.
+12:15:57	Initialize license libraries.
+12:15:57	License libraries initialized.
+12:15:57	Starting license(s) for A & D engine.
+12:15:58	License Status: Ok
+12:15:58	License information set up is complete.
+****************************************************************************
+*                            START OF ANALYSIS                             *
+****************************************************************************
+* Initiating Analysis At Tue Dec  8 12:15:58 2026
+                          PROGRAM: STAAD.Pro
+                          VERSION: 26.00.00.340
+                12:15:58:90  ENTERING STAAD
+                12:15:58:91  USING 64 BIT STAAD ENGINE
+                12:15:58:91  ENTERING MAINN
+                12:15:58:92  START JOB INFORMATION
+                12:15:58:92  INPUT WIDTH 79
+                12:15:58:92  UNIT METER KN
+                12:15:58:92  JOINT COORDINATES
+                12:15:58:92  ENTERING JOINTC
+                12:15:58:92  JOINTC NEWJ                                 400000
+  ++ Processing Joint Coordinates.                    12:15:58
+                12:15:58:92  MAX NODE NO.                                    12
+                12:15:58:92  MEMBER INCIDENCES
+  ++ Processing Member Information. 
+                12:15:58:92  DEFINE MATERIAL START
+                12:15:58:92  MEMBER PROPERTY 'EURO
+  ++ Reading Member Properties ...                    12:15:58
+  ++ Finished Reading Member Properties ...          270 ms
+                12:15:59:19    ++ Finished Reading Member Properties ...
+                12:15:59:19  MEMBER PROPERTY EUROP
+  ++ Reading Member Properties ...                    12:15:59
+  ++ Finished Reading Member Properties ...           20 ms
+                12:15:59:21    ++ Finished Reading Member Properties ...
+                12:15:59:21  MEMBER PROPERTY EUROP
+  ++ Reading Member Properties ...                    12:15:59
+  ++ Finished Reading Member Properties ...           10 ms
+                12:15:59:22    ++ Finished Reading Member Properties ...
+                12:15:59:22  CONSTANTS
+                12:15:59:22  SUPPORTS
+                12:15:59:22  ENTERING SUPPORT
+                12:15:59:22  MEMBER CABLE
+                12:15:59:22  LOAD 1 LOADTYPE DEAD
+                12:15:59:22  DUPLICATE ELEMENT CHECK
+                12:15:59:22  CHECKING STRUCTURAL INTEGRITY
+                12:15:59:22  CHECK UNCONNECTED JOINTS AND
+                12:15:59:22  CALCULATE MAX JOINT CONNECTIVITY
+                12:15:59:22  CHECK MULTIPLE STRUCTURES
+                12:15:59:22  ENTERING SUPPORT
+  ++ Processing Support Condition.                    12:15:59
+                12:15:59:22  NRJOLD                                           0
+                12:15:59:22  SUPPORT NOLD                                     0
+                12:15:59:22  SUPPORT N                                       54
+                12:15:59:22  BEFORE LOADPR
+                12:15:59:22  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:15:59
+                12:15:59:22  ENTER LOADPR
+                12:15:59:23  PERFORM CABLE ANALYSI
+                12:15:59:23  MAXIMUM E =                           2.973273E+04
+                12:15:59:23  MINIMUM E =                           1.015264E+04
+                12:15:59:23  MBW DOF BAND=                                    1
+                12:15:59:23  NUMBER OF PRIMARY CASES                          1
+                12:15:59:23  NUMBER OF CASES                                 65
+                12:15:59:23  #OF CASES W/ELEM INMEMORY                       65
+                12:15:59:23  Using 64-bit analysis engine
+  ++ Using 64-bit analysis engine...
+                12:15:59:23  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:15:59
+                12:15:59:23  Start Input for Next Load Case
+                12:15:59:23  case no=    1 seq. no=   1 idynl= 0
+                12:15:59:23  MASSSET                                          0
+                12:15:59:23  LOADEND ISLAVE                                   0
+                12:15:59:23  NVPREV                                           0
+                12:15:59:23  AMAXNON                               1.476378E+00
+                12:15:59:23  IRECSIZL=                                     4000
+                12:15:59:23  MTX BLOCKSIZE=                                  54
+                12:15:59:23  MI=                                             54
+                12:15:59:23  NORECL=                                          1
+                12:15:59:23  NORECL1=                                         1
+                12:15:59:23  IWORD=                                       32000
+                12:15:59:23  JRECSIZE=                                     4000
+                12:15:59:23  IWORDJ=                                      32000
+                12:15:59:23  IBYTE=                                           4
+                12:15:59:23  JOINTS=                                         10
+                12:15:59:23  MEMBERS=                                        12
+                12:15:59:23  PLATES =                                         0
+                12:15:59:23  SOLIDS =                                         0
+                12:15:59:23  NO. OF EQUATIONS=                               54
+                12:15:59:23  idyn=                                            0
+                12:15:59:23  ipd=                                             0
+                12:15:59:23  icablanl=                                        1
+                12:15:59:23  cable tension
+                12:15:59:23  ++ Processing Element Stiffness Matrix.
+                12:15:59:23  NV1                                              1
+LOADSTEP%=    0.30 ITERATION    1
+                12:15:59:37  ++ Processing Element Stiffness Matrix.
+                12:15:59:37  NV1                                              1
+                12:15:59:38  ++ Processing Element Stiffness Matrix.
+                12:15:59:38  NV1                                              1
+                12:15:59:38  ++ Processing Element Stiffness Matrix.
+                12:15:59:38  NV1                                              1
+                12:15:59:38  ++ Processing Element Stiffness Matrix.
+                12:15:59:38  NV1                                              1
+                12:15:59:39  ++ Processing Element Stiffness Matrix.
+                12:15:59:39  NV1                                              1
+                12:15:59:39  ++ Processing Element Stiffness Matrix.
+                12:15:59:39  NV1                                              1
+                12:15:59:40  ++ Processing Element Stiffness Matrix.
+                12:15:59:40  NV1                                              1
+                12:15:59:40  ++ Processing Element Stiffness Matrix.
+                12:15:59:40  NV1                                              1
+                12:15:59:40  ++ Processing Element Stiffness Matrix.
+                12:15:59:40  NV1                                              1
+                12:15:59:41  ++ Processing Element Stiffness Matrix.
+                12:15:59:41  NV1                                              1
+                12:15:59:41  ++ Processing Element Stiffness Matrix.
+                12:15:59:41  NV1                                              1
+                12:15:59:41  ++ Processing Element Stiffness Matrix.
+                12:15:59:42  NV1                                              1
+                12:15:59:42  ++ Processing Element Stiffness Matrix.
+                12:15:59:42  NV1                                              1
+                12:15:59:42  ++ Processing Element Stiffness Matrix.
+                12:15:59:42  NV1                                              1
+                12:15:59:43  ++ Processing Element Stiffness Matrix.
+                12:15:59:43  NV1                                              1
+                12:15:59:43  ++ Processing Element Stiffness Matrix.
+                12:15:59:43  NV1                                              1
+                12:15:59:43  ++ Processing Element Stiffness Matrix.
+                12:15:59:43  NV1                                              1
+                12:15:59:44  ++ Processing Element Stiffness Matrix.
+                12:15:59:44  NV1                                              1
+                12:15:59:44  ++ Processing Element Stiffness Matrix.
+                12:15:59:44  NV1                                              1
+                12:15:59:44  ++ Processing Element Stiffness Matrix.
+                12:15:59:45  NV1                                              1
+                12:15:59:45  ++ Processing Element Stiffness Matrix.
+                12:15:59:45  NV1                                              1
+                12:15:59:46  ++ Processing Element Stiffness Matrix.
+                12:15:59:46  NV1                                              1
+                12:15:59:46  ++ Processing Element Stiffness Matrix.
+                12:15:59:46  NV1                                              1
+                12:15:59:46  ++ Processing Element Stiffness Matrix.
+                12:15:59:46  NV1                                              1
+                12:15:59:47  ++ Processing Element Stiffness Matrix.
+                12:15:59:47  NV1                                              1
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=     1
+                12:15:59:57  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:15:59
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:15:59:58  COMBINATION CASES=                               0
+                12:15:59:58  MAX CM MEMORY (KILOWORDS)                       27
+                12:15:59:58  AFTER SOLVER 1
+                12:15:59:58  REOPEN AS SEQ                                    0
+                12:15:59:58  CHANGE
+                12:15:59:58    CHANGE COMMAND PROCESSED
+                12:15:59:58  LOAD 2 LOADTYPE WIND
+                12:15:59:58  BEFORE LOADPR
+                12:15:59:58  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:15:59
+                12:15:59:58  ENTER LOADPR
+                12:15:59:58  PERFORM CABLE ANALYSI
+                12:15:59:58  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:15:59
+                12:15:59:58  Start Input for Next Load Case
+                12:15:59:58  IJL CASE                                         2
+                12:15:59:58  LINE NO                                         14
+                12:15:59:58  case no=    2 seq. no=   2 idynl= 0
+                12:15:59:58  LOADEND ISLAVE                                   0
+                12:15:59:58  NVPREV                                           1
+                12:15:59:58  AMAXNON                               1.476378E+00
+                12:15:59:58  IRECSIZL=                                     4000
+                12:15:59:58  MTX BLOCKSIZE=                                  54
+                12:15:59:58  MI=                                             54
+                12:15:59:58  NORECL=                                          1
+                12:15:59:58  NORECL1=                                         1
+                12:15:59:58  IWORD=                                       32000
+                12:15:59:58  JRECSIZE=                                     4000
+                12:15:59:58  IWORDJ=                                      32000
+                12:15:59:58  IBYTE=                                           4
+                12:15:59:58  JOINTS=                                         10
+                12:15:59:58  MEMBERS=                                        12
+                12:15:59:58  PLATES =                                         0
+                12:15:59:58  SOLIDS =                                         0
+                12:15:59:58  NO. OF EQUATIONS=                               54
+                12:15:59:58  idyn=                                            0
+                12:15:59:58  ipd=                                             0
+                12:15:59:58  icablanl=                                        1
+                12:15:59:58  cable tension
+                12:15:59:58  ++ Processing Element Stiffness Matrix.
+                12:15:59:58  NV1                                              2
+LOADSTEP%=    0.30 ITERATION    1
+                12:15:59:59  ++ Processing Element Stiffness Matrix.
+                12:15:59:59  NV1                                              2
+                12:15:59:60  ++ Processing Element Stiffness Matrix.
+                12:15:59:60  NV1                                              2
+                12:15:59:60  ++ Processing Element Stiffness Matrix.
+                12:15:59:60  NV1                                              2
+                12:15:59:60  ++ Processing Element Stiffness Matrix.
+                12:15:59:60  NV1                                              2
+                12:15:59:62  ++ Processing Element Stiffness Matrix.
+                12:15:59:62  NV1                                              2
+                12:15:59:62  ++ Processing Element Stiffness Matrix.
+                12:15:59:62  NV1                                              2
+                12:15:59:63  ++ Processing Element Stiffness Matrix.
+                12:15:59:63  NV1                                              2
+                12:15:59:65  ++ Processing Element Stiffness Matrix.
+                12:15:59:65  NV1                                              2
+                12:15:59:65  ++ Processing Element Stiffness Matrix.
+                12:15:59:65  NV1                                              2
+                12:15:59:66  ++ Processing Element Stiffness Matrix.
+                12:15:59:66  NV1                                              2
+                12:15:59:66  ++ Processing Element Stiffness Matrix.
+                12:15:59:66  NV1                                              2
+                12:15:59:66  ++ Processing Element Stiffness Matrix.
+                12:15:59:66  NV1                                              2
+                12:15:59:66  ++ Processing Element Stiffness Matrix.
+                12:15:59:66  NV1                                              2
+                12:15:59:67  ++ Processing Element Stiffness Matrix.
+                12:15:59:67  NV1                                              2
+                12:15:59:67  ++ Processing Element Stiffness Matrix.
+                12:15:59:67  NV1                                              2
+                12:15:59:67  ++ Processing Element Stiffness Matrix.
+                12:15:59:67  NV1                                              2
+                12:15:59:67  ++ Processing Element Stiffness Matrix.
+                12:15:59:67  NV1                                              2
+                12:15:59:67  ++ Processing Element Stiffness Matrix.
+                12:15:59:67  NV1                                              2
+                12:15:59:68  ++ Processing Element Stiffness Matrix.
+                12:15:59:68  NV1                                              2
+                12:15:59:68  ++ Processing Element Stiffness Matrix.
+                12:15:59:68  NV1                                              2
+                12:15:59:68  ++ Processing Element Stiffness Matrix.
+                12:15:59:68  NV1                                              2
+                12:15:59:68  ++ Processing Element Stiffness Matrix.
+                12:15:59:68  NV1                                              2
+                12:15:59:69  ++ Processing Element Stiffness Matrix.
+                12:15:59:69  NV1                                              2
+                12:15:59:69  ++ Processing Element Stiffness Matrix.
+                12:15:59:69  NV1                                              2
+                12:15:59:69  ++ Processing Element Stiffness Matrix.
+                12:15:59:69  NV1                                              2
+                12:15:59:69  ++ Processing Element Stiffness Matrix.
+                12:15:59:69  NV1                                              2
+                12:15:59:70  ++ Processing Element Stiffness Matrix.
+                12:15:59:70  NV1                                              2
+                12:15:59:70  ++ Processing Element Stiffness Matrix.
+                12:15:59:70  NV1                                              2
+                12:15:59:70  ++ Processing Element Stiffness Matrix.
+                12:15:59:70  NV1                                              2
+                12:15:59:70  ++ Processing Element Stiffness Matrix.
+                12:15:59:70  NV1                                              2
+                12:15:59:71  ++ Processing Element Stiffness Matrix.
+                12:15:59:71  NV1                                              2
+                12:15:59:71  ++ Processing Element Stiffness Matrix.
+                12:15:59:71  NV1                                              2
+                12:15:59:71  ++ Processing Element Stiffness Matrix.
+                12:15:59:71  NV1                                              2
+                12:15:59:71  ++ Processing Element Stiffness Matrix.
+                12:15:59:71  NV1                                              2
+                12:15:59:71  ++ Processing Element Stiffness Matrix.
+                12:15:59:71  NV1                                              2
+                12:15:59:72  ++ Processing Element Stiffness Matrix.
+                12:15:59:72  NV1                                              2
+                12:15:59:72  ++ Processing Element Stiffness Matrix.
+                12:15:59:72  NV1                                              2
+                12:15:59:72  ++ Processing Element Stiffness Matrix.
+                12:15:59:72  NV1                                              2
+                12:15:59:73  ++ Processing Element Stiffness Matrix.
+                12:15:59:73  NV1                                              2
+CABLE CASE CONVERGED=     2
+                12:15:59:73  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:15:59
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:15:59:73  COMBINATION CASES=                               0
+                12:15:59:73  MAX CM MEMORY (KILOWORDS)                       27
+                12:15:59:73  AFTER SOLVER 1
+                12:15:59:73  REOPEN AS SEQ                                    0
+                12:15:59:73  CHANGE
+                12:15:59:73    CHANGE COMMAND PROCESSED
+                12:15:59:73  LOAD 3 LOADTYPE WIND
+                12:15:59:73  BEFORE LOADPR
+                12:15:59:73  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:15:59
+                12:15:59:73  ENTER LOADPR
+                12:15:59:73  PERFORM CABLE ANALYSI
+                12:15:59:73  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:15:59
+                12:15:59:73  Start Input for Next Load Case
+                12:15:59:73  IJL CASE                                         3
+                12:15:59:73  LINE NO                                         26
+                12:15:59:73  case no=    3 seq. no=   3 idynl= 0
+                12:15:59:73  LOADEND ISLAVE                                   0
+                12:15:59:73  NVPREV                                           2
+                12:15:59:73  AMAXNON                               1.476378E+00
+                12:15:59:73  IRECSIZL=                                     4000
+                12:15:59:73  MTX BLOCKSIZE=                                  54
+                12:15:59:73  MI=                                             54
+                12:15:59:73  NORECL=                                          1
+                12:15:59:73  NORECL1=                                         1
+                12:15:59:73  IWORD=                                       32000
+                12:15:59:73  JRECSIZE=                                     4000
+                12:15:59:73  IWORDJ=                                      32000
+                12:15:59:73  IBYTE=                                           4
+                12:15:59:73  JOINTS=                                         10
+                12:15:59:73  MEMBERS=                                        12
+                12:15:59:73  PLATES =                                         0
+                12:15:59:73  SOLIDS =                                         0
+                12:15:59:73  NO. OF EQUATIONS=                               54
+                12:15:59:73  idyn=                                            0
+                12:15:59:73  ipd=                                             0
+                12:15:59:73  icablanl=                                        1
+                12:15:59:73  cable tension
+                12:15:59:73  ++ Processing Element Stiffness Matrix.
+                12:15:59:73  NV1                                              3
+LOADSTEP%=    0.30 ITERATION    1
+                12:15:59:74  ++ Processing Element Stiffness Matrix.
+                12:15:59:74  NV1                                              3
+                12:15:59:74  ++ Processing Element Stiffness Matrix.
+                12:15:59:74  NV1                                              3
+                12:15:59:75  ++ Processing Element Stiffness Matrix.
+                12:15:59:75  NV1                                              3
+                12:15:59:75  ++ Processing Element Stiffness Matrix.
+                12:15:59:75  NV1                                              3
+                12:15:59:75  ++ Processing Element Stiffness Matrix.
+                12:15:59:75  NV1                                              3
+                12:15:59:76  ++ Processing Element Stiffness Matrix.
+                12:15:59:76  NV1                                              3
+                12:15:59:76  ++ Processing Element Stiffness Matrix.
+                12:15:59:76  NV1                                              3
+                12:15:59:76  ++ Processing Element Stiffness Matrix.
+                12:15:59:76  NV1                                              3
+                12:15:59:77  ++ Processing Element Stiffness Matrix.
+                12:15:59:77  NV1                                              3
+                12:15:59:77  ++ Processing Element Stiffness Matrix.
+                12:15:59:77  NV1                                              3
+                12:15:59:77  ++ Processing Element Stiffness Matrix.
+                12:15:59:77  NV1                                              3
+                12:15:59:77  ++ Processing Element Stiffness Matrix.
+                12:15:59:77  NV1                                              3
+                12:15:59:78  ++ Processing Element Stiffness Matrix.
+                12:15:59:78  NV1                                              3
+                12:15:59:78  ++ Processing Element Stiffness Matrix.
+                12:15:59:78  NV1                                              3
+                12:15:59:78  ++ Processing Element Stiffness Matrix.
+                12:15:59:78  NV1                                              3
+                12:15:59:79  ++ Processing Element Stiffness Matrix.
+                12:15:59:79  NV1                                              3
+                12:15:59:79  ++ Processing Element Stiffness Matrix.
+                12:15:59:79  NV1                                              3
+                12:15:59:79  ++ Processing Element Stiffness Matrix.
+                12:15:59:79  NV1                                              3
+                12:15:59:79  ++ Processing Element Stiffness Matrix.
+                12:15:59:79  NV1                                              3
+                12:15:59:80  ++ Processing Element Stiffness Matrix.
+                12:15:59:80  NV1                                              3
+                12:15:59:80  ++ Processing Element Stiffness Matrix.
+                12:15:59:80  NV1                                              3
+                12:15:59:80  ++ Processing Element Stiffness Matrix.
+                12:15:59:80  NV1                                              3
+                12:15:59:80  ++ Processing Element Stiffness Matrix.
+                12:15:59:80  NV1                                              3
+                12:15:59:81  ++ Processing Element Stiffness Matrix.
+                12:15:59:81  NV1                                              3
+                12:15:59:81  ++ Processing Element Stiffness Matrix.
+                12:15:59:81  NV1                                              3
+                12:15:59:81  ++ Processing Element Stiffness Matrix.
+                12:15:59:81  NV1                                              3
+                12:15:59:81  ++ Processing Element Stiffness Matrix.
+                12:15:59:81  NV1                                              3
+                12:15:59:82  ++ Processing Element Stiffness Matrix.
+                12:15:59:82  NV1                                              3
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=     3
+                12:15:59:90  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:15:59
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:15:59:90  COMBINATION CASES=                               0
+                12:15:59:90  MAX CM MEMORY (KILOWORDS)                       27
+                12:15:59:90  AFTER SOLVER 1
+                12:15:59:90  REOPEN AS SEQ                                    0
+                12:15:59:90  CHANGE
+                12:15:59:90    CHANGE COMMAND PROCESSED
+                12:15:59:90  LOAD 4 LOADTYPE WIND
+                12:15:59:90  BEFORE LOADPR
+                12:15:59:90  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:15:59
+                12:15:59:90  ENTER LOADPR
+                12:15:59:91  PERFORM CABLE ANALYSI
+                12:15:59:91  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:15:59
+                12:15:59:91  Start Input for Next Load Case
+                12:15:59:91  IJL CASE                                         4
+                12:15:59:91  LINE NO                                         49
+                12:15:59:91  case no=    4 seq. no=   4 idynl= 0
+                12:15:59:91  LOADEND ISLAVE                                   0
+                12:15:59:91  NVPREV                                           3
+                12:15:59:91  AMAXNON                               1.476378E+00
+                12:15:59:91  IRECSIZL=                                     4000
+                12:15:59:91  MTX BLOCKSIZE=                                  54
+                12:15:59:91  MI=                                             54
+                12:15:59:91  NORECL=                                          1
+                12:15:59:91  NORECL1=                                         1
+                12:15:59:91  IWORD=                                       32000
+                12:15:59:91  JRECSIZE=                                     4000
+                12:15:59:91  IWORDJ=                                      32000
+                12:15:59:91  IBYTE=                                           4
+                12:15:59:91  JOINTS=                                         10
+                12:15:59:91  MEMBERS=                                        12
+                12:15:59:91  PLATES =                                         0
+                12:15:59:91  SOLIDS =                                         0
+                12:15:59:91  NO. OF EQUATIONS=                               54
+                12:15:59:91  idyn=                                            0
+                12:15:59:91  ipd=                                             0
+                12:15:59:91  icablanl=                                        1
+                12:15:59:91  cable tension
+                12:15:59:91  ++ Processing Element Stiffness Matrix.
+                12:15:59:91  NV1                                              4
+LOADSTEP%=    0.30 ITERATION    1
+                12:15:59:91  ++ Processing Element Stiffness Matrix.
+                12:15:59:91  NV1                                              4
+                12:15:59:93  ++ Processing Element Stiffness Matrix.
+                12:15:59:93  NV1                                              4
+                12:15:59:94  ++ Processing Element Stiffness Matrix.
+                12:15:59:94  NV1                                              4
+                12:15:59:96  ++ Processing Element Stiffness Matrix.
+                12:15:59:96  NV1                                              4
+                12:15:59:97  ++ Processing Element Stiffness Matrix.
+                12:15:59:97  NV1                                              4
+                12:15:59:98  ++ Processing Element Stiffness Matrix.
+                12:15:59:98  NV1                                              4
+                12:15:59:99  ++ Processing Element Stiffness Matrix.
+                12:15:59:99  NV1                                              4
+                12:16: 0: 0  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 0  NV1                                              4
+                12:16: 0: 1  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 1  NV1                                              4
+                12:16: 0: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 2  NV1                                              4
+                12:16: 0: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 2  NV1                                              4
+                12:16: 0: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 2  NV1                                              4
+                12:16: 0: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 2  NV1                                              4
+                12:16: 0: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 3  NV1                                              4
+                12:16: 0: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 3  NV1                                              4
+                12:16: 0: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 3  NV1                                              4
+                12:16: 0: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 3  NV1                                              4
+                12:16: 0: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 4  NV1                                              4
+                12:16: 0: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 4  NV1                                              4
+                12:16: 0: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 4  NV1                                              4
+                12:16: 0: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 4  NV1                                              4
+                12:16: 0: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 4  NV1                                              4
+                12:16: 0: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 5  NV1                                              4
+                12:16: 0: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 5  NV1                                              4
+                12:16: 0: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 5  NV1                                              4
+                12:16: 0: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 5  NV1                                              4
+                12:16: 0: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 5  NV1                                              4
+                12:16: 0: 6  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 6  NV1                                              4
+                12:16: 0: 6  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 6  NV1                                              4
+                12:16: 0: 6  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 6  NV1                                              4
+                12:16: 0: 6  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 6  NV1                                              4
+                12:16: 0: 6  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 6  NV1                                              4
+                12:16: 0: 7  ++ Processing Element Stiffness Matrix.
+                12:16: 0: 7  NV1                                              4
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+CABLE OUT-OF-BALANCE, CASE FAILED=     4
+                12:16: 0:11  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 0
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 0:11  COMBINATION CASES=                               0
+                12:16: 0:11  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 0:11  AFTER SOLVER 1
+                12:16: 0:11  REOPEN AS SEQ                                    0
+                12:16: 0:11  CHANGE
+                12:16: 0:11    CHANGE COMMAND PROCESSED
+                12:16: 0:11  LOAD 5 LOADTYPE NONE
+                12:16: 0:11  BEFORE LOADPR
+                12:16: 0:11  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 0
+                12:16: 0:11  ENTER LOADPR
+                12:16: 0:11  PERFORM CABLE ANALYSI
+                12:16: 0:11  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 0
+                12:16: 0:12  Start Input for Next Load Case
+                12:16: 0:12  IJL CASE                                         5
+                12:16: 0:12  LINE NO                                         66
+                12:16: 0:12  case no=    5 seq. no=   5 idynl= 0
+                12:16: 0:12  LOADEND ISLAVE                                   0
+                12:16: 0:12  NVPREV                                           4
+                12:16: 0:12  AMAXNON                               1.476378E+00
+                12:16: 0:12  IRECSIZL=                                     4000
+                12:16: 0:12  MTX BLOCKSIZE=                                  54
+                12:16: 0:12  MI=                                             54
+                12:16: 0:12  NORECL=                                          1
+                12:16: 0:12  NORECL1=                                         1
+                12:16: 0:12  IWORD=                                       32000
+                12:16: 0:12  JRECSIZE=                                     4000
+                12:16: 0:12  IWORDJ=                                      32000
+                12:16: 0:12  IBYTE=                                           4
+                12:16: 0:12  JOINTS=                                         10
+                12:16: 0:12  MEMBERS=                                        12
+                12:16: 0:12  PLATES =                                         0
+                12:16: 0:12  SOLIDS =                                         0
+                12:16: 0:12  NO. OF EQUATIONS=                               54
+                12:16: 0:12  idyn=                                            0
+                12:16: 0:12  ipd=                                             0
+                12:16: 0:12  icablanl=                                        1
+                12:16: 0:12  cable tension
+                12:16: 0:12  ++ Processing Element Stiffness Matrix.
+                12:16: 0:12  NV1                                              5
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 0:12  ++ Processing Element Stiffness Matrix.
+                12:16: 0:12  NV1                                              5
+                12:16: 0:12  ++ Processing Element Stiffness Matrix.
+                12:16: 0:12  NV1                                              5
+                12:16: 0:13  ++ Processing Element Stiffness Matrix.
+                12:16: 0:13  NV1                                              5
+                12:16: 0:13  ++ Processing Element Stiffness Matrix.
+                12:16: 0:13  NV1                                              5
+                12:16: 0:20  ++ Processing Element Stiffness Matrix.
+                12:16: 0:21  NV1                                              5
+                12:16: 0:21  ++ Processing Element Stiffness Matrix.
+                12:16: 0:21  NV1                                              5
+                12:16: 0:21  ++ Processing Element Stiffness Matrix.
+                12:16: 0:21  NV1                                              5
+                12:16: 0:22  ++ Processing Element Stiffness Matrix.
+                12:16: 0:22  NV1                                              5
+                12:16: 0:22  ++ Processing Element Stiffness Matrix.
+                12:16: 0:22  NV1                                              5
+                12:16: 0:22  ++ Processing Element Stiffness Matrix.
+                12:16: 0:22  NV1                                              5
+                12:16: 0:22  ++ Processing Element Stiffness Matrix.
+                12:16: 0:22  NV1                                              5
+                12:16: 0:23  ++ Processing Element Stiffness Matrix.
+                12:16: 0:23  NV1                                              5
+                12:16: 0:23  ++ Processing Element Stiffness Matrix.
+                12:16: 0:23  NV1                                              5
+                12:16: 0:23  ++ Processing Element Stiffness Matrix.
+                12:16: 0:23  NV1                                              5
+                12:16: 0:23  ++ Processing Element Stiffness Matrix.
+                12:16: 0:23  NV1                                              5
+                12:16: 0:23  ++ Processing Element Stiffness Matrix.
+                12:16: 0:23  NV1                                              5
+                12:16: 0:24  ++ Processing Element Stiffness Matrix.
+                12:16: 0:24  NV1                                              5
+                12:16: 0:24  ++ Processing Element Stiffness Matrix.
+                12:16: 0:24  NV1                                              5
+                12:16: 0:24  ++ Processing Element Stiffness Matrix.
+                12:16: 0:24  NV1                                              5
+                12:16: 0:24  ++ Processing Element Stiffness Matrix.
+                12:16: 0:24  NV1                                              5
+                12:16: 0:24  ++ Processing Element Stiffness Matrix.
+                12:16: 0:24  NV1                                              5
+                12:16: 0:25  ++ Processing Element Stiffness Matrix.
+                12:16: 0:25  NV1                                              5
+                12:16: 0:25  ++ Processing Element Stiffness Matrix.
+                12:16: 0:25  NV1                                              5
+                12:16: 0:25  ++ Processing Element Stiffness Matrix.
+                12:16: 0:25  NV1                                              5
+                12:16: 0:25  ++ Processing Element Stiffness Matrix.
+                12:16: 0:25  NV1                                              5
+                12:16: 0:25  ++ Processing Element Stiffness Matrix.
+                12:16: 0:25  NV1                                              5
+                12:16: 0:26  ++ Processing Element Stiffness Matrix.
+                12:16: 0:26  NV1                                              5
+                12:16: 0:26  ++ Processing Element Stiffness Matrix.
+                12:16: 0:26  NV1                                              5
+                12:16: 0:26  ++ Processing Element Stiffness Matrix.
+                12:16: 0:26  NV1                                              5
+                12:16: 0:26  ++ Processing Element Stiffness Matrix.
+                12:16: 0:26  NV1                                              5
+                12:16: 0:26  ++ Processing Element Stiffness Matrix.
+                12:16: 0:26  NV1                                              5
+                12:16: 0:27  ++ Processing Element Stiffness Matrix.
+                12:16: 0:27  NV1                                              5
+                12:16: 0:27  ++ Processing Element Stiffness Matrix.
+                12:16: 0:27  NV1                                              5
+                12:16: 0:27  ++ Processing Element Stiffness Matrix.
+                12:16: 0:27  NV1                                              5
+                12:16: 0:27  ++ Processing Element Stiffness Matrix.
+                12:16: 0:27  NV1                                              5
+                12:16: 0:27  ++ Processing Element Stiffness Matrix.
+                12:16: 0:27  NV1                                              5
+                12:16: 0:28  ++ Processing Element Stiffness Matrix.
+                12:16: 0:28  NV1                                              5
+                12:16: 0:28  ++ Processing Element Stiffness Matrix.
+                12:16: 0:28  NV1                                              5
+                12:16: 0:28  ++ Processing Element Stiffness Matrix.
+                12:16: 0:28  NV1                                              5
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+CABLE OUT-OF-BALANCE, CASE FAILED=     5
+                12:16: 0:33  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 0
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 0:33  COMBINATION CASES=                               0
+                12:16: 0:33  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 0:33  AFTER SOLVER 1
+                12:16: 0:34  REOPEN AS SEQ                                    0
+                12:16: 0:34  CHANGE
+                12:16: 0:34    CHANGE COMMAND PROCESSED
+                12:16: 0:34  LOAD 6 LOADTYPE WIND
+                12:16: 0:34  BEFORE LOADPR
+                12:16: 0:34  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 0
+                12:16: 0:34  ENTER LOADPR
+                12:16: 0:34  PERFORM CABLE ANALYSI
+                12:16: 0:34  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 0
+                12:16: 0:34  Start Input for Next Load Case
+                12:16: 0:34  IJL CASE                                         6
+                12:16: 0:34  LINE NO                                         78
+                12:16: 0:34  case no=    6 seq. no=   6 idynl= 0
+                12:16: 0:34  LOADEND ISLAVE                                   0
+                12:16: 0:34  NVPREV                                           5
+                12:16: 0:34  AMAXNON                               1.476378E+00
+                12:16: 0:34  IRECSIZL=                                     4000
+                12:16: 0:34  MTX BLOCKSIZE=                                  54
+                12:16: 0:34  MI=                                             54
+                12:16: 0:34  NORECL=                                          1
+                12:16: 0:34  NORECL1=                                         1
+                12:16: 0:34  IWORD=                                       32000
+                12:16: 0:34  JRECSIZE=                                     4000
+                12:16: 0:34  IWORDJ=                                      32000
+                12:16: 0:34  IBYTE=                                           4
+                12:16: 0:34  JOINTS=                                         10
+                12:16: 0:34  MEMBERS=                                        12
+                12:16: 0:34  PLATES =                                         0
+                12:16: 0:34  SOLIDS =                                         0
+                12:16: 0:34  NO. OF EQUATIONS=                               54
+                12:16: 0:34  idyn=                                            0
+                12:16: 0:34  ipd=                                             0
+                12:16: 0:34  icablanl=                                        1
+                12:16: 0:34  cable tension
+                12:16: 0:34  ++ Processing Element Stiffness Matrix.
+                12:16: 0:34  NV1                                              6
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 0:35  ++ Processing Element Stiffness Matrix.
+                12:16: 0:35  NV1                                              6
+                12:16: 0:35  ++ Processing Element Stiffness Matrix.
+                12:16: 0:35  NV1                                              6
+                12:16: 0:36  ++ Processing Element Stiffness Matrix.
+                12:16: 0:36  NV1                                              6
+                12:16: 0:36  ++ Processing Element Stiffness Matrix.
+                12:16: 0:36  NV1                                              6
+                12:16: 0:36  ++ Processing Element Stiffness Matrix.
+                12:16: 0:36  NV1                                              6
+                12:16: 0:37  ++ Processing Element Stiffness Matrix.
+                12:16: 0:37  NV1                                              6
+                12:16: 0:37  ++ Processing Element Stiffness Matrix.
+                12:16: 0:37  NV1                                              6
+                12:16: 0:37  ++ Processing Element Stiffness Matrix.
+                12:16: 0:37  NV1                                              6
+                12:16: 0:38  ++ Processing Element Stiffness Matrix.
+                12:16: 0:38  NV1                                              6
+                12:16: 0:38  ++ Processing Element Stiffness Matrix.
+                12:16: 0:38  NV1                                              6
+                12:16: 0:38  ++ Processing Element Stiffness Matrix.
+                12:16: 0:38  NV1                                              6
+                12:16: 0:38  ++ Processing Element Stiffness Matrix.
+                12:16: 0:38  NV1                                              6
+                12:16: 0:38  ++ Processing Element Stiffness Matrix.
+                12:16: 0:38  NV1                                              6
+                12:16: 0:39  ++ Processing Element Stiffness Matrix.
+                12:16: 0:39  NV1                                              6
+                12:16: 0:39  ++ Processing Element Stiffness Matrix.
+                12:16: 0:39  NV1                                              6
+                12:16: 0:39  ++ Processing Element Stiffness Matrix.
+                12:16: 0:39  NV1                                              6
+                12:16: 0:39  ++ Processing Element Stiffness Matrix.
+                12:16: 0:39  NV1                                              6
+                12:16: 0:39  ++ Processing Element Stiffness Matrix.
+                12:16: 0:39  NV1                                              6
+                12:16: 0:40  ++ Processing Element Stiffness Matrix.
+                12:16: 0:40  NV1                                              6
+                12:16: 0:40  ++ Processing Element Stiffness Matrix.
+                12:16: 0:40  NV1                                              6
+                12:16: 0:40  ++ Processing Element Stiffness Matrix.
+                12:16: 0:40  NV1                                              6
+                12:16: 0:40  ++ Processing Element Stiffness Matrix.
+                12:16: 0:40  NV1                                              6
+                12:16: 0:41  ++ Processing Element Stiffness Matrix.
+                12:16: 0:41  NV1                                              6
+                12:16: 0:41  ++ Processing Element Stiffness Matrix.
+                12:16: 0:41  NV1                                              6
+                12:16: 0:41  ++ Processing Element Stiffness Matrix.
+                12:16: 0:41  NV1                                              6
+                12:16: 0:42  ++ Processing Element Stiffness Matrix.
+                12:16: 0:42  NV1                                              6
+                12:16: 0:42  ++ Processing Element Stiffness Matrix.
+                12:16: 0:42  NV1                                              6
+                12:16: 0:42  ++ Processing Element Stiffness Matrix.
+                12:16: 0:42  NV1                                              6
+                12:16: 0:42  ++ Processing Element Stiffness Matrix.
+                12:16: 0:42  NV1                                              6
+                12:16: 0:43  ++ Processing Element Stiffness Matrix.
+                12:16: 0:43  NV1                                              6
+                12:16: 0:43  ++ Processing Element Stiffness Matrix.
+                12:16: 0:43  NV1                                              6
+                12:16: 0:43  ++ Processing Element Stiffness Matrix.
+                12:16: 0:43  NV1                                              6
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=     6
+                12:16: 0:56  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 0
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 0:57  COMBINATION CASES=                               0
+                12:16: 0:57  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 0:57  AFTER SOLVER 1
+                12:16: 0:57  REOPEN AS SEQ                                    0
+                12:16: 0:57  CHANGE
+                12:16: 0:57    CHANGE COMMAND PROCESSED
+                12:16: 0:57  LOAD 7 LOADTYPE NONE
+                12:16: 0:57  BEFORE LOADPR
+                12:16: 0:57  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 0
+                12:16: 0:57  ENTER LOADPR
+                12:16: 0:58  PERFORM CABLE ANALYSI
+                12:16: 0:58  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 0
+                12:16: 0:58  Start Input for Next Load Case
+                12:16: 0:58  IJL CASE                                         7
+                12:16: 0:58  LINE NO                                         99
+                12:16: 0:58  case no=    7 seq. no=   7 idynl= 0
+                12:16: 0:58  LOADEND ISLAVE                                   0
+                12:16: 0:58  NVPREV                                           6
+                12:16: 0:58  AMAXNON                               1.476378E+00
+                12:16: 0:58  IRECSIZL=                                     4000
+                12:16: 0:58  MTX BLOCKSIZE=                                  54
+                12:16: 0:58  MI=                                             54
+                12:16: 0:58  NORECL=                                          1
+                12:16: 0:58  NORECL1=                                         1
+                12:16: 0:58  IWORD=                                       32000
+                12:16: 0:58  JRECSIZE=                                     4000
+                12:16: 0:58  IWORDJ=                                      32000
+                12:16: 0:58  IBYTE=                                           4
+                12:16: 0:58  JOINTS=                                         10
+                12:16: 0:58  MEMBERS=                                        12
+                12:16: 0:58  PLATES =                                         0
+                12:16: 0:58  SOLIDS =                                         0
+                12:16: 0:58  NO. OF EQUATIONS=                               54
+                12:16: 0:58  idyn=                                            0
+                12:16: 0:58  ipd=                                             0
+                12:16: 0:58  icablanl=                                        1
+                12:16: 0:58  cable tension
+                12:16: 0:58  ++ Processing Element Stiffness Matrix.
+                12:16: 0:58  NV1                                              7
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 0:59  ++ Processing Element Stiffness Matrix.
+                12:16: 0:59  NV1                                              7
+                12:16: 0:60  ++ Processing Element Stiffness Matrix.
+                12:16: 0:60  NV1                                              7
+                12:16: 0:60  ++ Processing Element Stiffness Matrix.
+                12:16: 0:60  NV1                                              7
+                12:16: 0:61  ++ Processing Element Stiffness Matrix.
+                12:16: 0:61  NV1                                              7
+                12:16: 0:62  ++ Processing Element Stiffness Matrix.
+                12:16: 0:62  NV1                                              7
+                12:16: 0:63  ++ Processing Element Stiffness Matrix.
+                12:16: 0:63  NV1                                              7
+                12:16: 0:64  ++ Processing Element Stiffness Matrix.
+                12:16: 0:64  NV1                                              7
+                12:16: 0:65  ++ Processing Element Stiffness Matrix.
+                12:16: 0:65  NV1                                              7
+                12:16: 0:66  ++ Processing Element Stiffness Matrix.
+                12:16: 0:66  NV1                                              7
+                12:16: 0:67  ++ Processing Element Stiffness Matrix.
+                12:16: 0:67  NV1                                              7
+                12:16: 0:67  ++ Processing Element Stiffness Matrix.
+                12:16: 0:67  NV1                                              7
+                12:16: 0:67  ++ Processing Element Stiffness Matrix.
+                12:16: 0:67  NV1                                              7
+                12:16: 0:68  ++ Processing Element Stiffness Matrix.
+                12:16: 0:68  NV1                                              7
+                12:16: 0:68  ++ Processing Element Stiffness Matrix.
+                12:16: 0:68  NV1                                              7
+                12:16: 0:68  ++ Processing Element Stiffness Matrix.
+                12:16: 0:68  NV1                                              7
+                12:16: 0:69  ++ Processing Element Stiffness Matrix.
+                12:16: 0:69  NV1                                              7
+                12:16: 0:69  ++ Processing Element Stiffness Matrix.
+                12:16: 0:69  NV1                                              7
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=     7
+                12:16: 0:82  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 0
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 0:83  COMBINATION CASES=                               0
+                12:16: 0:83  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 0:83  AFTER SOLVER 1
+                12:16: 0:83  REOPEN AS SEQ                                    0
+                12:16: 0:83  CHANGE
+                12:16: 0:83    CHANGE COMMAND PROCESSED
+                12:16: 0:83  LOAD 8 LOADTYPE NONE
+                12:16: 0:83  BEFORE LOADPR
+                12:16: 0:83  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 0
+                12:16: 0:83  ENTER LOADPR
+                12:16: 0:84  PERFORM CABLE ANALYSI
+                12:16: 0:84  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 0
+                12:16: 0:84  Start Input for Next Load Case
+                12:16: 0:84  IJL CASE                                         8
+                12:16: 0:84  LINE NO                                        135
+                12:16: 0:84  case no=    8 seq. no=   8 idynl= 0
+                12:16: 0:84  LOADEND ISLAVE                                   0
+                12:16: 0:84  NVPREV                                           7
+                12:16: 0:84  AMAXNON                               1.476378E+00
+                12:16: 0:84  IRECSIZL=                                     4000
+                12:16: 0:84  MTX BLOCKSIZE=                                  54
+                12:16: 0:84  MI=                                             54
+                12:16: 0:84  NORECL=                                          1
+                12:16: 0:84  NORECL1=                                         1
+                12:16: 0:84  IWORD=                                       32000
+                12:16: 0:84  JRECSIZE=                                     4000
+                12:16: 0:84  IWORDJ=                                      32000
+                12:16: 0:84  IBYTE=                                           4
+                12:16: 0:84  JOINTS=                                         10
+                12:16: 0:84  MEMBERS=                                        12
+                12:16: 0:84  PLATES =                                         0
+                12:16: 0:84  SOLIDS =                                         0
+                12:16: 0:84  NO. OF EQUATIONS=                               54
+                12:16: 0:84  idyn=                                            0
+                12:16: 0:84  ipd=                                             0
+                12:16: 0:84  icablanl=                                        1
+                12:16: 0:84  cable tension
+                12:16: 0:84  ++ Processing Element Stiffness Matrix.
+                12:16: 0:84  NV1                                              8
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 0:85  ++ Processing Element Stiffness Matrix.
+                12:16: 0:85  NV1                                              8
+                12:16: 0:86  ++ Processing Element Stiffness Matrix.
+                12:16: 0:86  NV1                                              8
+                12:16: 0:87  ++ Processing Element Stiffness Matrix.
+                12:16: 0:87  NV1                                              8
+                12:16: 0:88  ++ Processing Element Stiffness Matrix.
+                12:16: 0:88  NV1                                              8
+                12:16: 0:89  ++ Processing Element Stiffness Matrix.
+                12:16: 0:89  NV1                                              8
+                12:16: 0:89  ++ Processing Element Stiffness Matrix.
+                12:16: 0:89  NV1                                              8
+                12:16: 0:90  ++ Processing Element Stiffness Matrix.
+                12:16: 0:90  NV1                                              8
+                12:16: 0:92  ++ Processing Element Stiffness Matrix.
+                12:16: 0:92  NV1                                              8
+                12:16: 0:93  ++ Processing Element Stiffness Matrix.
+                12:16: 0:93  NV1                                              8
+                12:16: 0:94  ++ Processing Element Stiffness Matrix.
+                12:16: 0:94  NV1                                              8
+                12:16: 0:94  ++ Processing Element Stiffness Matrix.
+                12:16: 0:94  NV1                                              8
+                12:16: 0:94  ++ Processing Element Stiffness Matrix.
+                12:16: 0:94  NV1                                              8
+                12:16: 0:95  ++ Processing Element Stiffness Matrix.
+                12:16: 0:95  NV1                                              8
+                12:16: 0:95  ++ Processing Element Stiffness Matrix.
+                12:16: 0:95  NV1                                              8
+                12:16: 0:95  ++ Processing Element Stiffness Matrix.
+                12:16: 0:95  NV1                                              8
+                12:16: 0:96  ++ Processing Element Stiffness Matrix.
+                12:16: 0:96  NV1                                              8
+                12:16: 0:96  ++ Processing Element Stiffness Matrix.
+                12:16: 0:96  NV1                                              8
+                12:16: 0:96  ++ Processing Element Stiffness Matrix.
+                12:16: 0:96  NV1                                              8
+                12:16: 0:96  ++ Processing Element Stiffness Matrix.
+                12:16: 0:96  NV1                                              8
+                12:16: 0:97  ++ Processing Element Stiffness Matrix.
+                12:16: 0:97  NV1                                              8
+                12:16: 0:97  ++ Processing Element Stiffness Matrix.
+                12:16: 0:97  NV1                                              8
+                12:16: 0:97  ++ Processing Element Stiffness Matrix.
+                12:16: 0:97  NV1                                              8
+                12:16: 0:98  ++ Processing Element Stiffness Matrix.
+                12:16: 0:98  NV1                                              8
+                12:16: 0:98  ++ Processing Element Stiffness Matrix.
+                12:16: 0:98  NV1                                              8
+                12:16: 0:98  ++ Processing Element Stiffness Matrix.
+                12:16: 0:98  NV1                                              8
+                12:16: 0:99  ++ Processing Element Stiffness Matrix.
+                12:16: 0:99  NV1                                              8
+                12:16: 0:99  ++ Processing Element Stiffness Matrix.
+                12:16: 0:99  NV1                                              8
+                12:16: 0:99  ++ Processing Element Stiffness Matrix.
+                12:16: 0:99  NV1                                              8
+                12:16: 1: 0  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 0  NV1                                              8
+                12:16: 1: 0  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 0  NV1                                              8
+                12:16: 1: 0  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 0  NV1                                              8
+                12:16: 1: 1  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 1  NV1                                              8
+                12:16: 1: 1  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 1  NV1                                              8
+                12:16: 1: 1  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 1  NV1                                              8
+                12:16: 1: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 2  NV1                                              8
+                12:16: 1: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 2  NV1                                              8
+                12:16: 1: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 2  NV1                                              8
+                12:16: 1: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 3  NV1                                              8
+                12:16: 1: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 3  NV1                                              8
+CABLE CASE CONVERGED=     8
+                12:16: 1: 4  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 1
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 1: 4  COMBINATION CASES=                               0
+                12:16: 1: 4  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 1: 4  AFTER SOLVER 1
+                12:16: 1: 5  REOPEN AS SEQ                                    0
+                12:16: 1: 5  CHANGE
+                12:16: 1: 5    CHANGE COMMAND PROCESSED
+                12:16: 1: 5  LOAD 9 LOADTYPE NONE
+                12:16: 1: 5  BEFORE LOADPR
+                12:16: 1: 5  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 1
+                12:16: 1: 5  ENTER LOADPR
+                12:16: 1: 5  PERFORM CABLE ANALYSI
+                12:16: 1: 5  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 1
+                12:16: 1: 5  Start Input for Next Load Case
+                12:16: 1: 5  IJL CASE                                         9
+                12:16: 1: 5  LINE NO                                        182
+                12:16: 1: 5  case no=    9 seq. no=   9 idynl= 0
+                12:16: 1: 5  LOADEND ISLAVE                                   0
+                12:16: 1: 5  NVPREV                                           8
+                12:16: 1: 5  AMAXNON                               1.476378E+00
+                12:16: 1: 5  IRECSIZL=                                     4000
+                12:16: 1: 5  MTX BLOCKSIZE=                                  54
+                12:16: 1: 5  MI=                                             54
+                12:16: 1: 5  NORECL=                                          1
+                12:16: 1: 5  NORECL1=                                         1
+                12:16: 1: 5  IWORD=                                       32000
+                12:16: 1: 5  JRECSIZE=                                     4000
+                12:16: 1: 5  IWORDJ=                                      32000
+                12:16: 1: 5  IBYTE=                                           4
+                12:16: 1: 5  JOINTS=                                         10
+                12:16: 1: 5  MEMBERS=                                        12
+                12:16: 1: 5  PLATES =                                         0
+                12:16: 1: 5  SOLIDS =                                         0
+                12:16: 1: 5  NO. OF EQUATIONS=                               54
+                12:16: 1: 5  idyn=                                            0
+                12:16: 1: 5  ipd=                                             0
+                12:16: 1: 5  icablanl=                                        1
+                12:16: 1: 5  cable tension
+                12:16: 1: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 5  NV1                                              9
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 1: 7  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 7  NV1                                              9
+                12:16: 1: 9  ++ Processing Element Stiffness Matrix.
+                12:16: 1: 9  NV1                                              9
+                12:16: 1:10  ++ Processing Element Stiffness Matrix.
+                12:16: 1:10  NV1                                              9
+                12:16: 1:13  ++ Processing Element Stiffness Matrix.
+                12:16: 1:13  NV1                                              9
+                12:16: 1:15  ++ Processing Element Stiffness Matrix.
+                12:16: 1:15  NV1                                              9
+                12:16: 1:17  ++ Processing Element Stiffness Matrix.
+                12:16: 1:17  NV1                                              9
+                12:16: 1:19  ++ Processing Element Stiffness Matrix.
+                12:16: 1:19  NV1                                              9
+                12:16: 1:20  ++ Processing Element Stiffness Matrix.
+                12:16: 1:20  NV1                                              9
+                12:16: 1:22  ++ Processing Element Stiffness Matrix.
+                12:16: 1:22  NV1                                              9
+                12:16: 1:24  ++ Processing Element Stiffness Matrix.
+                12:16: 1:24  NV1                                              9
+                12:16: 1:24  ++ Processing Element Stiffness Matrix.
+                12:16: 1:24  NV1                                              9
+                12:16: 1:25  ++ Processing Element Stiffness Matrix.
+                12:16: 1:25  NV1                                              9
+                12:16: 1:25  ++ Processing Element Stiffness Matrix.
+                12:16: 1:25  NV1                                              9
+                12:16: 1:26  ++ Processing Element Stiffness Matrix.
+                12:16: 1:26  NV1                                              9
+                12:16: 1:26  ++ Processing Element Stiffness Matrix.
+                12:16: 1:26  NV1                                              9
+                12:16: 1:26  ++ Processing Element Stiffness Matrix.
+                12:16: 1:26  NV1                                              9
+                12:16: 1:27  ++ Processing Element Stiffness Matrix.
+                12:16: 1:27  NV1                                              9
+                12:16: 1:27  ++ Processing Element Stiffness Matrix.
+                12:16: 1:27  NV1                                              9
+                12:16: 1:27  ++ Processing Element Stiffness Matrix.
+                12:16: 1:27  NV1                                              9
+                12:16: 1:28  ++ Processing Element Stiffness Matrix.
+                12:16: 1:28  NV1                                              9
+                12:16: 1:28  ++ Processing Element Stiffness Matrix.
+                12:16: 1:28  NV1                                              9
+                12:16: 1:28  ++ Processing Element Stiffness Matrix.
+                12:16: 1:28  NV1                                              9
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+CABLE OUT-OF-BALANCE, CASE FAILED=     9
+                12:16: 1:36  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 1
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 1:36  COMBINATION CASES=                               0
+                12:16: 1:36  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 1:36  AFTER SOLVER 1
+                12:16: 1:37  REOPEN AS SEQ                                    0
+                12:16: 1:37  CHANGE
+                12:16: 1:37    CHANGE COMMAND PROCESSED
+                12:16: 1:37  LOAD 10 LOADTYPE NONE
+                12:16: 1:37  BEFORE LOADPR
+                12:16: 1:38  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 1
+                12:16: 1:38  ENTER LOADPR
+                12:16: 1:38  PERFORM CABLE ANALYSI
+                12:16: 1:38  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 1
+                12:16: 1:38  Start Input for Next Load Case
+                12:16: 1:38  IJL CASE                                        10
+                12:16: 1:38  LINE NO                                        223
+                12:16: 1:38  case no=   10 seq. no=  10 idynl= 0
+                12:16: 1:38  LOADEND ISLAVE                                   0
+                12:16: 1:38  NVPREV                                           9
+                12:16: 1:38  AMAXNON                               1.476378E+00
+                12:16: 1:38  IRECSIZL=                                     4000
+                12:16: 1:38  MTX BLOCKSIZE=                                  54
+                12:16: 1:38  MI=                                             54
+                12:16: 1:38  NORECL=                                          1
+                12:16: 1:38  NORECL1=                                         1
+                12:16: 1:38  IWORD=                                       32000
+                12:16: 1:38  JRECSIZE=                                     4000
+                12:16: 1:38  IWORDJ=                                      32000
+                12:16: 1:38  IBYTE=                                           4
+                12:16: 1:38  JOINTS=                                         10
+                12:16: 1:38  MEMBERS=                                        12
+                12:16: 1:38  PLATES =                                         0
+                12:16: 1:38  SOLIDS =                                         0
+                12:16: 1:38  NO. OF EQUATIONS=                               54
+                12:16: 1:38  idyn=                                            0
+                12:16: 1:38  ipd=                                             0
+                12:16: 1:38  icablanl=                                        1
+                12:16: 1:38  cable tension
+                12:16: 1:38  ++ Processing Element Stiffness Matrix.
+                12:16: 1:38  NV1                                             10
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 1:39  ++ Processing Element Stiffness Matrix.
+                12:16: 1:39  NV1                                             10
+                12:16: 1:39  ++ Processing Element Stiffness Matrix.
+                12:16: 1:40  NV1                                             10
+                12:16: 1:40  ++ Processing Element Stiffness Matrix.
+                12:16: 1:40  NV1                                             10
+                12:16: 1:40  ++ Processing Element Stiffness Matrix.
+                12:16: 1:40  NV1                                             10
+                12:16: 1:41  ++ Processing Element Stiffness Matrix.
+                12:16: 1:41  NV1                                             10
+                12:16: 1:41  ++ Processing Element Stiffness Matrix.
+                12:16: 1:41  NV1                                             10
+                12:16: 1:42  ++ Processing Element Stiffness Matrix.
+                12:16: 1:42  NV1                                             10
+                12:16: 1:42  ++ Processing Element Stiffness Matrix.
+                12:16: 1:42  NV1                                             10
+                12:16: 1:42  ++ Processing Element Stiffness Matrix.
+                12:16: 1:42  NV1                                             10
+                12:16: 1:43  ++ Processing Element Stiffness Matrix.
+                12:16: 1:43  NV1                                             10
+                12:16: 1:43  ++ Processing Element Stiffness Matrix.
+                12:16: 1:43  NV1                                             10
+                12:16: 1:44  ++ Processing Element Stiffness Matrix.
+                12:16: 1:44  NV1                                             10
+                12:16: 1:44  ++ Processing Element Stiffness Matrix.
+                12:16: 1:44  NV1                                             10
+                12:16: 1:44  ++ Processing Element Stiffness Matrix.
+                12:16: 1:44  NV1                                             10
+                12:16: 1:44  ++ Processing Element Stiffness Matrix.
+                12:16: 1:44  NV1                                             10
+                12:16: 1:45  ++ Processing Element Stiffness Matrix.
+                12:16: 1:45  NV1                                             10
+                12:16: 1:45  ++ Processing Element Stiffness Matrix.
+                12:16: 1:45  NV1                                             10
+                12:16: 1:45  ++ Processing Element Stiffness Matrix.
+                12:16: 1:45  NV1                                             10
+                12:16: 1:46  ++ Processing Element Stiffness Matrix.
+                12:16: 1:46  NV1                                             10
+                12:16: 1:46  ++ Processing Element Stiffness Matrix.
+                12:16: 1:46  NV1                                             10
+                12:16: 1:46  ++ Processing Element Stiffness Matrix.
+                12:16: 1:46  NV1                                             10
+                12:16: 1:47  ++ Processing Element Stiffness Matrix.
+                12:16: 1:47  NV1                                             10
+                12:16: 1:47  ++ Processing Element Stiffness Matrix.
+                12:16: 1:47  NV1                                             10
+                12:16: 1:47  ++ Processing Element Stiffness Matrix.
+                12:16: 1:47  NV1                                             10
+                12:16: 1:48  ++ Processing Element Stiffness Matrix.
+                12:16: 1:48  NV1                                             10
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=    10
+                12:16: 1:61  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 1
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 1:62  COMBINATION CASES=                               0
+                12:16: 1:62  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 1:62  AFTER SOLVER 1
+                12:16: 1:64  REOPEN AS SEQ                                    0
+                12:16: 1:64  CHANGE
+                12:16: 1:64    CHANGE COMMAND PROCESSED
+                12:16: 1:64  LOAD 11 LOADTYPE NONE
+                12:16: 1:64  BEFORE LOADPR
+                12:16: 1:64  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 1
+                12:16: 1:64  ENTER LOADPR
+                12:16: 1:64  PERFORM CABLE ANALYSI
+                12:16: 1:64  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 1
+                12:16: 1:64  Start Input for Next Load Case
+                12:16: 1:64  IJL CASE                                        11
+                12:16: 1:64  LINE NO                                        239
+                12:16: 1:64  case no=   11 seq. no=  11 idynl= 0
+                12:16: 1:64  LOADEND ISLAVE                                   0
+                12:16: 1:64  NVPREV                                          10
+                12:16: 1:64  AMAXNON                               1.476378E+00
+                12:16: 1:64  IRECSIZL=                                     4000
+                12:16: 1:64  MTX BLOCKSIZE=                                  54
+                12:16: 1:64  MI=                                             54
+                12:16: 1:64  NORECL=                                          1
+                12:16: 1:64  NORECL1=                                         1
+                12:16: 1:64  IWORD=                                       32000
+                12:16: 1:64  JRECSIZE=                                     4000
+                12:16: 1:64  IWORDJ=                                      32000
+                12:16: 1:64  IBYTE=                                           4
+                12:16: 1:64  JOINTS=                                         10
+                12:16: 1:64  MEMBERS=                                        12
+                12:16: 1:64  PLATES =                                         0
+                12:16: 1:64  SOLIDS =                                         0
+                12:16: 1:64  NO. OF EQUATIONS=                               54
+                12:16: 1:64  idyn=                                            0
+                12:16: 1:64  ipd=                                             0
+                12:16: 1:64  icablanl=                                        1
+                12:16: 1:64  cable tension
+                12:16: 1:64  ++ Processing Element Stiffness Matrix.
+                12:16: 1:64  NV1                                             11
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 1:65  ++ Processing Element Stiffness Matrix.
+                12:16: 1:65  NV1                                             11
+                12:16: 1:66  ++ Processing Element Stiffness Matrix.
+                12:16: 1:66  NV1                                             11
+                12:16: 1:67  ++ Processing Element Stiffness Matrix.
+                12:16: 1:67  NV1                                             11
+                12:16: 1:67  ++ Processing Element Stiffness Matrix.
+                12:16: 1:67  NV1                                             11
+                12:16: 1:68  ++ Processing Element Stiffness Matrix.
+                12:16: 1:68  NV1                                             11
+                12:16: 1:69  ++ Processing Element Stiffness Matrix.
+                12:16: 1:69  NV1                                             11
+                12:16: 1:70  ++ Processing Element Stiffness Matrix.
+                12:16: 1:70  NV1                                             11
+                12:16: 1:70  ++ Processing Element Stiffness Matrix.
+                12:16: 1:70  NV1                                             11
+                12:16: 1:71  ++ Processing Element Stiffness Matrix.
+                12:16: 1:71  NV1                                             11
+                12:16: 1:72  ++ Processing Element Stiffness Matrix.
+                12:16: 1:72  NV1                                             11
+                12:16: 1:72  ++ Processing Element Stiffness Matrix.
+                12:16: 1:72  NV1                                             11
+                12:16: 1:73  ++ Processing Element Stiffness Matrix.
+                12:16: 1:73  NV1                                             11
+                12:16: 1:73  ++ Processing Element Stiffness Matrix.
+                12:16: 1:73  NV1                                             11
+                12:16: 1:73  ++ Processing Element Stiffness Matrix.
+                12:16: 1:73  NV1                                             11
+                12:16: 1:74  ++ Processing Element Stiffness Matrix.
+                12:16: 1:74  NV1                                             11
+                12:16: 1:74  ++ Processing Element Stiffness Matrix.
+                12:16: 1:74  NV1                                             11
+                12:16: 1:74  ++ Processing Element Stiffness Matrix.
+                12:16: 1:74  NV1                                             11
+                12:16: 1:75  ++ Processing Element Stiffness Matrix.
+                12:16: 1:75  NV1                                             11
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=    11
+                12:16: 1:89  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 1
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 1:89  COMBINATION CASES=                               0
+                12:16: 1:89  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 1:89  AFTER SOLVER 1
+                12:16: 1:92  REOPEN AS SEQ                                    0
+                12:16: 1:92  CHANGE
+                12:16: 1:92    CHANGE COMMAND PROCESSED
+                12:16: 1:92  LOAD 12 LOADTYPE NONE
+                12:16: 1:92  BEFORE LOADPR
+                12:16: 1:92  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 1
+                12:16: 1:92  ENTER LOADPR
+                12:16: 1:93  PERFORM CABLE ANALYSI
+                12:16: 1:93  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 1
+                12:16: 1:93  Start Input for Next Load Case
+                12:16: 1:93  IJL CASE                                        12
+                12:16: 1:93  LINE NO                                        265
+                12:16: 1:93  case no=   12 seq. no=  12 idynl= 0
+                12:16: 1:93  LOADEND ISLAVE                                   0
+                12:16: 1:93  NVPREV                                          11
+                12:16: 1:93  AMAXNON                               1.476378E+00
+                12:16: 1:93  IRECSIZL=                                     4000
+                12:16: 1:93  MTX BLOCKSIZE=                                  54
+                12:16: 1:93  MI=                                             54
+                12:16: 1:93  NORECL=                                          1
+                12:16: 1:93  NORECL1=                                         1
+                12:16: 1:93  IWORD=                                       32000
+                12:16: 1:93  JRECSIZE=                                     4000
+                12:16: 1:93  IWORDJ=                                      32000
+                12:16: 1:93  IBYTE=                                           4
+                12:16: 1:93  JOINTS=                                         10
+                12:16: 1:93  MEMBERS=                                        12
+                12:16: 1:93  PLATES =                                         0
+                12:16: 1:93  SOLIDS =                                         0
+                12:16: 1:93  NO. OF EQUATIONS=                               54
+                12:16: 1:93  idyn=                                            0
+                12:16: 1:93  ipd=                                             0
+                12:16: 1:93  icablanl=                                        1
+                12:16: 1:93  cable tension
+                12:16: 1:93  ++ Processing Element Stiffness Matrix.
+                12:16: 1:93  NV1                                             12
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 1:95  ++ Processing Element Stiffness Matrix.
+                12:16: 1:95  NV1                                             12
+                12:16: 1:96  ++ Processing Element Stiffness Matrix.
+                12:16: 1:96  NV1                                             12
+                12:16: 1:96  ++ Processing Element Stiffness Matrix.
+                12:16: 1:96  NV1                                             12
+                12:16: 1:97  ++ Processing Element Stiffness Matrix.
+                12:16: 1:97  NV1                                             12
+                12:16: 1:98  ++ Processing Element Stiffness Matrix.
+                12:16: 1:98  NV1                                             12
+                12:16: 1:98  ++ Processing Element Stiffness Matrix.
+                12:16: 1:98  NV1                                             12
+                12:16: 1:99  ++ Processing Element Stiffness Matrix.
+                12:16: 1:99  NV1                                             12
+                12:16: 2: 0  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 0  NV1                                             12
+                12:16: 2: 1  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 1  NV1                                             12
+                12:16: 2: 2  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 2  NV1                                             12
+                12:16: 2: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 3  NV1                                             12
+                12:16: 2: 3  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 3  NV1                                             12
+                12:16: 2: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 4  NV1                                             12
+                12:16: 2: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 4  NV1                                             12
+                12:16: 2: 4  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 4  NV1                                             12
+                12:16: 2: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 5  NV1                                             12
+                12:16: 2: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 5  NV1                                             12
+                12:16: 2: 5  ++ Processing Element Stiffness Matrix.
+                12:16: 2: 5  NV1                                             12
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=    12
+                12:16: 2:20  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 2
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 2:21  COMBINATION CASES=                               0
+                12:16: 2:21  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 2:21  AFTER SOLVER 1
+                12:16: 2:23  REOPEN AS SEQ                                    0
+                12:16: 2:23  CHANGE
+                12:16: 2:23    CHANGE COMMAND PROCESSED
+                12:16: 2:23  LOAD 13 LOADTYPE NONE
+                12:16: 2:23  BEFORE LOADPR
+                12:16: 2:23  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 2
+                12:16: 2:23  ENTER LOADPR
+                12:16: 2:23  PERFORM CABLE ANALYSI
+                12:16: 2:23  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 2
+                12:16: 2:23  Start Input for Next Load Case
+                12:16: 2:23  IJL CASE                                        13
+                12:16: 2:23  LINE NO                                        312
+                12:16: 2:23  case no=   13 seq. no=  13 idynl= 0
+                12:16: 2:23  LOADEND ISLAVE                                   0
+                12:16: 2:23  NVPREV                                          12
+                12:16: 2:23  AMAXNON                               1.476378E+00
+                12:16: 2:23  IRECSIZL=                                     4000
+                12:16: 2:23  MTX BLOCKSIZE=                                  54
+                12:16: 2:23  MI=                                             54
+                12:16: 2:23  NORECL=                                          1
+                12:16: 2:23  NORECL1=                                         1
+                12:16: 2:23  IWORD=                                       32000
+                12:16: 2:23  JRECSIZE=                                     4000
+                12:16: 2:23  IWORDJ=                                      32000
+                12:16: 2:23  IBYTE=                                           4
+                12:16: 2:23  JOINTS=                                         10
+                12:16: 2:23  MEMBERS=                                        12
+                12:16: 2:23  PLATES =                                         0
+                12:16: 2:23  SOLIDS =                                         0
+                12:16: 2:23  NO. OF EQUATIONS=                               54
+                12:16: 2:23  idyn=                                            0
+                12:16: 2:24  ipd=                                             0
+                12:16: 2:24  icablanl=                                        1
+                12:16: 2:24  cable tension
+                12:16: 2:24  ++ Processing Element Stiffness Matrix.
+                12:16: 2:24  NV1                                             13
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 2:25  ++ Processing Element Stiffness Matrix.
+                12:16: 2:25  NV1                                             13
+                12:16: 2:26  ++ Processing Element Stiffness Matrix.
+                12:16: 2:26  NV1                                             13
+                12:16: 2:28  ++ Processing Element Stiffness Matrix.
+                12:16: 2:28  NV1                                             13
+                12:16: 2:30  ++ Processing Element Stiffness Matrix.
+                12:16: 2:30  NV1                                             13
+                12:16: 2:32  ++ Processing Element Stiffness Matrix.
+                12:16: 2:32  NV1                                             13
+                12:16: 2:33  ++ Processing Element Stiffness Matrix.
+                12:16: 2:34  NV1                                             13
+                12:16: 2:35  ++ Processing Element Stiffness Matrix.
+                12:16: 2:35  NV1                                             13
+                12:16: 2:36  ++ Processing Element Stiffness Matrix.
+                12:16: 2:36  NV1                                             13
+                12:16: 2:37  ++ Processing Element Stiffness Matrix.
+                12:16: 2:37  NV1                                             13
+                12:16: 2:39  ++ Processing Element Stiffness Matrix.
+                12:16: 2:39  NV1                                             13
+                12:16: 2:39  ++ Processing Element Stiffness Matrix.
+                12:16: 2:39  NV1                                             13
+                12:16: 2:39  ++ Processing Element Stiffness Matrix.
+                12:16: 2:39  NV1                                             13
+                12:16: 2:39  ++ Processing Element Stiffness Matrix.
+                12:16: 2:39  NV1                                             13
+                12:16: 2:40  ++ Processing Element Stiffness Matrix.
+                12:16: 2:40  NV1                                             13
+                12:16: 2:40  ++ Processing Element Stiffness Matrix.
+                12:16: 2:40  NV1                                             13
+                12:16: 2:40  ++ Processing Element Stiffness Matrix.
+                12:16: 2:40  NV1                                             13
+                12:16: 2:41  ++ Processing Element Stiffness Matrix.
+                12:16: 2:41  NV1                                             13
+                12:16: 2:41  ++ Processing Element Stiffness Matrix.
+                12:16: 2:41  NV1                                             13
+                12:16: 2:41  ++ Processing Element Stiffness Matrix.
+                12:16: 2:41  NV1                                             13
+                12:16: 2:42  ++ Processing Element Stiffness Matrix.
+                12:16: 2:42  NV1                                             13
+                12:16: 2:42  ++ Processing Element Stiffness Matrix.
+                12:16: 2:42  NV1                                             13
+                12:16: 2:42  ++ Processing Element Stiffness Matrix.
+                12:16: 2:42  NV1                                             13
+   ERROR: OUT-OF-BALANCE LOADS LARGER THAN INCREMENTAL LOADS AFTER ITERATION 153
+CABLE OUT-OF-BALANCE, CASE FAILED=    13
+                12:16: 2:50  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 2
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 2:50  COMBINATION CASES=                               0
+                12:16: 2:50  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 2:50  AFTER SOLVER 1
+                12:16: 2:52  REOPEN AS SEQ                                    0
+                12:16: 2:52  CHANGE
+                12:16: 2:52    CHANGE COMMAND PROCESSED
+                12:16: 2:52  LOAD 14 LOADTYPE NONE
+                12:16: 2:52  BEFORE LOADPR
+                12:16: 2:52  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 2
+                12:16: 2:52  ENTER LOADPR
+                12:16: 2:52  PERFORM CABLE ANALYSI
+                12:16: 2:52  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 2
+                12:16: 2:53  Start Input for Next Load Case
+                12:16: 2:53  IJL CASE                                        14
+                12:16: 2:53  LINE NO                                        353
+                12:16: 2:53  case no=   14 seq. no=  14 idynl= 0
+                12:16: 2:53  LOADEND ISLAVE                                   0
+                12:16: 2:53  NVPREV                                          13
+                12:16: 2:53  AMAXNON                               1.476378E+00
+                12:16: 2:53  IRECSIZL=                                     4000
+                12:16: 2:53  MTX BLOCKSIZE=                                  54
+                12:16: 2:53  MI=                                             54
+                12:16: 2:53  NORECL=                                          1
+                12:16: 2:53  NORECL1=                                         1
+                12:16: 2:53  IWORD=                                       32000
+                12:16: 2:53  JRECSIZE=                                     4000
+                12:16: 2:53  IWORDJ=                                      32000
+                12:16: 2:53  IBYTE=                                           4
+                12:16: 2:53  JOINTS=                                         10
+                12:16: 2:53  MEMBERS=                                        12
+                12:16: 2:53  PLATES =                                         0
+                12:16: 2:53  SOLIDS =                                         0
+                12:16: 2:53  NO. OF EQUATIONS=                               54
+                12:16: 2:53  idyn=                                            0
+                12:16: 2:53  ipd=                                             0
+                12:16: 2:53  icablanl=                                        1
+                12:16: 2:53  cable tension
+                12:16: 2:53  ++ Processing Element Stiffness Matrix.
+                12:16: 2:53  NV1                                             14
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 2:54  ++ Processing Element Stiffness Matrix.
+                12:16: 2:54  NV1                                             14
+                12:16: 2:55  ++ Processing Element Stiffness Matrix.
+                12:16: 2:55  NV1                                             14
+                12:16: 2:55  ++ Processing Element Stiffness Matrix.
+                12:16: 2:55  NV1                                             14
+                12:16: 2:56  ++ Processing Element Stiffness Matrix.
+                12:16: 2:56  NV1                                             14
+                12:16: 2:57  ++ Processing Element Stiffness Matrix.
+                12:16: 2:57  NV1                                             14
+                12:16: 2:58  ++ Processing Element Stiffness Matrix.
+                12:16: 2:58  NV1                                             14
+                12:16: 2:58  ++ Processing Element Stiffness Matrix.
+                12:16: 2:59  NV1                                             14
+                12:16: 2:59  ++ Processing Element Stiffness Matrix.
+                12:16: 2:59  NV1                                             14
+                12:16: 2:60  ++ Processing Element Stiffness Matrix.
+                12:16: 2:60  NV1                                             14
+                12:16: 2:61  ++ Processing Element Stiffness Matrix.
+                12:16: 2:61  NV1                                             14
+                12:16: 2:61  ++ Processing Element Stiffness Matrix.
+                12:16: 2:61  NV1                                             14
+                12:16: 2:62  ++ Processing Element Stiffness Matrix.
+                12:16: 2:62  NV1                                             14
+                12:16: 2:62  ++ Processing Element Stiffness Matrix.
+                12:16: 2:62  NV1                                             14
+                12:16: 2:63  ++ Processing Element Stiffness Matrix.
+                12:16: 2:63  NV1                                             14
+                12:16: 2:63  ++ Processing Element Stiffness Matrix.
+                12:16: 2:63  NV1                                             14
+                12:16: 2:64  ++ Processing Element Stiffness Matrix.
+                12:16: 2:64  NV1                                             14
+                12:16: 2:64  ++ Processing Element Stiffness Matrix.
+                12:16: 2:64  NV1                                             14
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=    14
+                12:16: 2:78  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 2
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 2:78  COMBINATION CASES=                               0
+                12:16: 2:78  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 2:78  AFTER SOLVER 1
+                12:16: 2:81  REOPEN AS SEQ                                    0
+                12:16: 2:81  CHANGE
+                12:16: 2:81    CHANGE COMMAND PROCESSED
+                12:16: 2:81  LOAD 15 LOADTYPE NONE
+                12:16: 2:81  BEFORE LOADPR
+                12:16: 2:81  REOPEN AS DIR                                    0
+  ++ Read/Check Data in Load Cases ..                 12:16: 2
+                12:16: 2:81  ENTER LOADPR
+                12:16: 2:81  PERFORM CABLE ANALYSI
+                12:16: 2:81  BEFORE SOLVER 1
+  ++ Using In-Core Advanced Math Solver
+  ++ Processing and setting up Load Vector.           12:16: 2
+                12:16: 2:81  Start Input for Next Load Case
+                12:16: 2:81  IJL CASE                                        15
+                12:16: 2:81  LINE NO                                        398
+                12:16: 2:81  case no=   15 seq. no=  15 idynl= 0
+                12:16: 2:81  LOADEND ISLAVE                                   0
+                12:16: 2:81  NVPREV                                          14
+                12:16: 2:81  AMAXNON                               1.476378E+00
+                12:16: 2:81  IRECSIZL=                                     4000
+                12:16: 2:81  MTX BLOCKSIZE=                                  54
+                12:16: 2:81  MI=                                             54
+                12:16: 2:81  NORECL=                                          1
+                12:16: 2:81  NORECL1=                                         1
+                12:16: 2:81  IWORD=                                       32000
+                12:16: 2:81  JRECSIZE=                                     4000
+                12:16: 2:81  IWORDJ=                                      32000
+                12:16: 2:81  IBYTE=                                           4
+                12:16: 2:81  JOINTS=                                         10
+                12:16: 2:81  MEMBERS=                                        12
+                12:16: 2:81  PLATES =                                         0
+                12:16: 2:81  SOLIDS =                                         0
+                12:16: 2:81  NO. OF EQUATIONS=                               54
+                12:16: 2:81  idyn=                                            0
+                12:16: 2:81  ipd=                                             0
+                12:16: 2:81  icablanl=                                        1
+                12:16: 2:81  cable tension
+                12:16: 2:81  ++ Processing Element Stiffness Matrix.
+                12:16: 2:81  NV1                                             15
+LOADSTEP%=    0.30 ITERATION    1
+                12:16: 2:83  ++ Processing Element Stiffness Matrix.
+                12:16: 2:83  NV1                                             15
+                12:16: 2:83  ++ Processing Element Stiffness Matrix.
+                12:16: 2:83  NV1                                             15
+                12:16: 2:84  ++ Processing Element Stiffness Matrix.
+                12:16: 2:84  NV1                                             15
+                12:16: 2:85  ++ Processing Element Stiffness Matrix.
+                12:16: 2:85  NV1                                             15
+                12:16: 2:85  ++ Processing Element Stiffness Matrix.
+                12:16: 2:85  NV1                                             15
+                12:16: 2:86  ++ Processing Element Stiffness Matrix.
+                12:16: 2:86  NV1                                             15
+                12:16: 2:87  ++ Processing Element Stiffness Matrix.
+                12:16: 2:87  NV1                                             15
+                12:16: 2:87  ++ Processing Element Stiffness Matrix.
+                12:16: 2:87  NV1                                             15
+                12:16: 2:88  ++ Processing Element Stiffness Matrix.
+                12:16: 2:88  NV1                                             15
+                12:16: 2:88  ++ Processing Element Stiffness Matrix.
+                12:16: 2:88  NV1                                             15
+                12:16: 2:89  ++ Processing Element Stiffness Matrix.
+                12:16: 2:89  NV1                                             15
+                12:16: 2:89  ++ Processing Element Stiffness Matrix.
+                12:16: 2:89  NV1                                             15
+                12:16: 2:90  ++ Processing Element Stiffness Matrix.
+                12:16: 2:90  NV1                                             15
+                12:16: 2:90  ++ Processing Element Stiffness Matrix.
+                12:16: 2:90  NV1                                             15
+                12:16: 2:90  ++ Processing Element Stiffness Matrix.
+                12:16: 2:90  NV1                                             15
+                12:16: 2:91  ++ Processing Element Stiffness Matrix.
+                12:16: 2:91  NV1                                             15
+                12:16: 2:91  ++ Processing Element Stiffness Matrix.
+                12:16: 2:91  NV1                                             15
+                12:16: 2:91  ++ Processing Element Stiffness Matrix.
+                12:16: 2:91  NV1                                             15
+CABLE ITERATION LIMIT EXCEEDED, CASE FAILED=    15
+                12:16: 3: 5  ++ Calculating Element Forces & Reactions.
+  ++ Calculating Member Forces.                       12:16: 3
+  ++ Analysis Successfully Completed ++ 
+************ END OF DATA FROM INTERNAL STORAGE ************
+                12:16: 3: 5  COMBINATION CASES=                               0
+                12:16: 3: 5  MAX CM MEMORY (KILOWORDS)                       27
+                12:16: 3: 5  AFTER SOLVER 1
+                12:16: 3: 8  REOPEN AS SEQ                                    0
+                12:16: 3: 8  PARAMETER 1
+                12:16: 3: 8  CHECK CODE MEMB 1 TO
+                12:16: 3: 8  ENTERING SECTNM110 IQ=                          12
+                12:16: 3: 8               NSEC=                              11
+                12:16: 3: 8             ISECTN=                               0
+  ++ Calculating Section Forces1-110.                 12:16: 3
+                12:16: 3:10  SECTNM110 DO 925
+  ++ Calculating Section Forces2.                     12:16: 3
+                12:16: 3:10  ENTERING ENVLP1 ITYP1=                          -3
+                12:16: 3:10  SECT DISPLACE
+  ++ Performing Steel Design 
+  ++ Start Steel Design ...                           12:16: 3
+                12:16: 3:11  Steel/Alum/Timber Design                        52
+ ++ Selection of Member      1
+************** END OF TABULATED RESULT OF DESIGN **************
+  ++ Finished Design ...                              20 ms
+                12:16: 3:13    ++ Finished Design ...
+                12:16: 3:13  Steel/Timber Design exit
+                12:16: 3:13  FINISH
+                12:16: 3:13  All Commands FINISHed
+                12:16: 3:13  DATASAVE for SPRO GUI
+  ++ Creating Displacement File (DSP)...              12:16: 3
+                12:16: 3:13  ++ Creating Displacement File (DSP)...
+  ++ Creating Reaction File (REA)...                  12:16: 3
+                12:16: 3:14  ++ Creating Reaction File (REA)...
+  ++ Creating Section Force File (BMD)...             12:16: 3
+                12:16: 3:14  ++ Creating Section Force File (BMD)...
+                12:16: 3:15  ++ Creating Section Displace File (SEC)...
+                12:16: 3:15  ENTERING ENVLP1 ITYP1=                          -5
+                12:16: 3:15  SECT DISPLACE
+  ++ Creating Section Displace File (SCN)...          12:16: 3
+                12:16: 3:16  ++ Creating Section Displace File (SCN)...
+  ++ Creating Design information File (DGN)...        12:16: 3
+                12:16: 3:16  ++ Creating Design information File (DGN)...
+  ++ Done.                                            12:16: 3
+                12:16: 3:16  ALLOCATED CM MEMORY (KILOWORDS)             300000
+                12:16: 3:16  MAX CM MEMORY (KILOWORDS)                       41
+                12:16: 3:17  DBS LONG SEC NAME
+ 
+  ++ End STAAD.Pro Run Elapsed Time =     5 Secs 
+   C:\Users\ptnasal\Documents\GitHub\structural-scripts....anl 
+* End Of Analysis At Tue Dec  8 12:16:03 2026
+* CPU usage = 4.333000
+* STAAD Exit Code: 100, Warning Count: 434, Error Count: 4, Duration: 4.333
+1 434 4 4.333
+****************************************************************************
+*                            END OF ANALYSIS                               *
+****************************************************************************

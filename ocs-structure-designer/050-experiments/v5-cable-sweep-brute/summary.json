@@ -1,0 +1,44 @@
+{
+ "reference_v4": {
+  "case": "v4-reference",
+  "input": "tension-only truss, no preload",
+  "tension_input_kN": 0.0,
+  "analysis": "Analysis completed without errors or warnings",
+  "errors": 0,
+  "warnings": 0,
+  "seconds": 0.0,
+  "tube_max_util": 0.24,
+  "tube_max_member": 5,
+  "tube_max_uls": 9,
+  "w9_T_selfweight_kN": 0.115,
+  "w9_T_ULSmax_kN": -0.0,
+  "w9_util": 0.0,
+  "w9_slack_ULS": "4/4",
+  "w11_T_selfweight_kN": 0.051,
+  "w11_T_ULSmax_kN": 0.938,
+  "w11_util": 0.1,
+  "w11_slack_ULS": "0/4"
+ },
+ "cases": [
+  {
+   "case": "T01-0.05kN",
+   "input": "TENSION 0.05 kN",
+   "tension_input_kN": 0.05,
+   "analysis": "Analysis completed with errors",
+   "errors": 4,
+   "warnings": 1836,
+   "seconds": 647.4,
+   "tube_max_util": 0.051,
+   "tube_max_member": 5,
+   "tube_max_uls": 14,
+   "w9_T_selfweight_kN": 0.063,
+   "w9_T_ULSmax_kN": 0.0,
+   "w9_util": 0.0,
+   "w9_slack_ULS": "4/4",
+   "w11_T_selfweight_kN": 0.004,
+   "w11_T_ULSmax_kN": 0.426,
+   "w11_util": 0.045,
+   "w11_slack_ULS": "1/4"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+[12/08/2026 12:17:45][INFO]:	Reading UID database.
+[12/08/2026 12:17:45][INFO]:	Start loading STAAD model.
+[12/08/2026 12:17:45][INFO]:	Reading model file.
+[12/08/2026 12:17:45][INFO]:	Reading model file is complete.
+[12/08/2026 12:17:45][INFO]:	Processing support.
+[12/08/2026 12:17:45][INFO]:	Processing springs.
+[12/08/2026 12:17:45][INFO]:	Processing properties.
+[12/08/2026 12:17:45][INFO]:	Processing physical properties.
+[12/08/2026 12:17:45][INFO]:	Processing constants.
+[12/08/2026 12:17:45][INFO]:	Processing BETA constants.
+[12/08/2026 12:17:45][INFO]:	Processing hidden analytical member loads.
+[12/08/2026 12:17:45][INFO]:	Processing command list for member release.
+[12/08/2026 12:17:45][INFO]:	Processing command list for member offset.
+[12/08/2026 12:17:45][INFO]:	Processing command list for member specs (cracked).
+[12/08/2026 12:17:45][INFO]:	Processing command list for member specs (axial).
+[12/08/2026 12:17:45][INFO]:	Processing command list for element release.
+[12/08/2026 12:17:45][INFO]:	Processing command list for element offset.
+[12/08/2026 12:17:45][INFO]:	Processing command list for element plate stress directive.
+[12/08/2026 12:17:45][INFO]:	Processing parameter for Chinese wind load case.
+[12/08/2026 12:17:45][INFO]:	End Processing command list.
+[12/08/2026 12:17:45][INFO]:	End loading STAAD model.
+[12/08/2026 12:17:52][INFO]:	Start Post Analysis method
+[12/08/2026 12:17:53][INFO]:	Removed all hidden plates from surfaces
+[12/08/2026 12:17:53][INFO]:	Removed all hidden plates
+[12/08/2026 12:17:53][INFO]:	Removed all hidden nodes
+[12/08/2026 12:17:53][INFO]:	Loading results from MSH file...
+[12/08/2026 12:17:53][INFO]:	Building result indices...
+[12/08/2026 12:17:53][INFO]:	Loading plate stress results...
+[12/08/2026 12:17:53][INFO]:	Set analysis report setup data
+[12/08/2026 12:17:53][INFO]:	Starting page setup...
+[12/08/2026 12:17:54][INFO]:	Page setup completed
+[12/08/2026 12:17:54][INFO]:	Setting available workflows...
+[12/08/2026 12:17:54][INFO]:	Post analysis method ends

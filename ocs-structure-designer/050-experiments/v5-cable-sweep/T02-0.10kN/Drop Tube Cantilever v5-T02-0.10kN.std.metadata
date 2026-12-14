@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<File>
+  <Metadata>
+    <JobName>KVDT2</JobName>
+    <Title>DROP TUBE CANTILEVER STRUCTURE</Title>
+    <Client>KTMB</Client>
+    <JobNumber>
+    </JobNumber>
+    <Revision>0</Revision>
+    <Part>DROPTUBE CANTILEVER STRUCTURE</Part>
+    <Reference>
+    </Reference>
+    <Engineer>FATEN</Engineer>
+    <Checker>ASRAN</Checker>
+    <Approver>
+    </Approver>
+    <EngineerReviewDate>9/23/2026</EngineerReviewDate>
+    <CheckerReviewDate>
+    </CheckerReviewDate>
+    <ApproverReviewDate>
+    </ApproverReviewDate>
+    <Comments>
+    </Comments>
+    <ConnectProjectId>
+    </ConnectProjectId>
+    <ConnectProjectName>
+    </ConnectProjectName>
+    <AnalysisStatus>Advanced Solver Results</AnalysisStatus>
+  </Metadata>
+</File>

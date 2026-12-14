@@ -1,0 +1,39 @@
+C>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+C>>
+C>>  Staad Filename: C:\Users\ptnasal\Documents\GitHub\structural-scripts\ocs-structure-designer\v5-cable-sweep-brute\T01-0.05kN\Drop Tube Cantilever v5-T01-0.05kN.std
+C>>
+C>>  Error Filename: C:\Users\ptnasal\Documents\GitHub\structural-scripts\ocs-structure-designer\v5-cable-sweep-brute\T01-0.err
+C>>
+C>>  Date: Tuesday, December 08, 2026     Time: 12 : 24 : 43 PM
+C>>
+C>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+E=>   132: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   141: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   153: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   163: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   172: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   184: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   200: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   206: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   212: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   221: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   227: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   233: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   239: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   248: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.
+E=>   258: PERFORM CABLE ANALYSIS BASIC STEPS 200 EQITERATIONS 1000 PRINT ALL
+*=> Error, STEPS value should be in the range 5 to 145.

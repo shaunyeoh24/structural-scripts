@@ -1,0 +1,9 @@
+case,input,tension_input_kN,analysis,errors,warnings,seconds,tube_max_util,tube_max_member,tube_max_uls,w9_T_selfweight_kN,w9_T_ULSmax_kN,w9_util,w9_slack_ULS,w11_T_selfweight_kN,w11_T_ULSmax_kN,w11_util,w11_slack_ULS
+v4-reference,"tension-only truss, no preload",0.0,Analysis completed without errors or warnings,0,0,0.0,0.24,5,9,0.115,-0.0,0.0,4/4,0.051,0.938,0.1,0/4
+T00-exact-fit,LENGTH = chord (zero preload),0.0,Analysis completed with errors,4,354,58.7,0.054,5,14,0.071,0.0,0.0,4/4,0.004,0.451,0.048,1/4
+T01-0.05kN,TENSION 0.05 kN,0.05,Analysis completed with errors,3,332,54.0,0.054,5,14,0.072,0.0,0.0,4/4,0.004,0.452,0.048,1/4
+T02-0.10kN,TENSION 0.10 kN,0.1,Analysis completed with errors,3,331,57.3,0.054,5,14,0.072,0.0,0.0,4/4,0.004,0.452,0.048,1/4
+T03-0.25kN,TENSION 0.25 kN,0.25,Analysis completed with errors,3,333,64.2,0.054,5,8,0.073,0.0,0.0,4/4,0.005,0.54,0.057,1/4
+T04-0.50kN,TENSION 0.50 kN,0.5,Analysis completed with errors,4,434,54.0,0.183,5,8,0.074,0.0,0.0,4/4,0.006,0.959,0.102,1/4
+T05-1.00kN,TENSION 1.00 kN,1.0,Analysis completed with errors,4,433,55.0,0.183,5,8,0.076,0.0,0.0,4/4,0.009,0.961,0.102,1/4
+T06-2.00kN,TENSION 2.00 kN,2.0,Analysis completed with errors,3,329,54.1,0.183,5,8,0.088,0.0,0.0,4/4,0.018,0.966,0.102,1/4

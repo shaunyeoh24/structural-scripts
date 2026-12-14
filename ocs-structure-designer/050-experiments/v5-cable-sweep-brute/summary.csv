@@ -1,0 +1,3 @@
+case,input,tension_input_kN,analysis,errors,warnings,seconds,tube_max_util,tube_max_member,tube_max_uls,w9_T_selfweight_kN,w9_T_ULSmax_kN,w9_util,w9_slack_ULS,w11_T_selfweight_kN,w11_T_ULSmax_kN,w11_util,w11_slack_ULS
+v4-reference,"tension-only truss, no preload",0.0,Analysis completed without errors or warnings,0,0,0.0,0.24,5,9,0.115,-0.0,0.0,4/4,0.051,0.938,0.1,0/4
+T01-0.05kN,TENSION 0.05 kN,0.05,Analysis completed with errors,4,1836,647.4,0.051,5,14,0.063,0.0,0.0,4/4,0.004,0.426,0.045,1/4
