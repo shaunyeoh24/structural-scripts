@@ -453,10 +453,10 @@ function scrubify(num) {
     num.select();
   });
   ["pointerup", "pointercancel"].forEach(t => box.addEventListener(t, () => {
-    if (d0 && d0.moved) { dragged = true; scrubEl = null; box.classList.remove("scrubbing"); num.blur(); }
+    if (d0 && d0.moved) { dragged = true; scrubEl = null; box.classList.remove("scrubbing"); num.select(); }   // stays focused with the value selected
     d0 = null;
   }));
-  box.addEventListener("click", () => { if (!dragged && document.activeElement !== num && !num.disabled) num.focus(); dragged = false; });
+  box.addEventListener("click", () => { if (dragged) num.select(); else if (document.activeElement !== num && !num.disabled) num.focus(); dragged = false; });
   num.addEventListener("mousedown", e => { if (document.activeElement !== num) e.preventDefault(); });
 }
 document.querySelectorAll(".num input[type=number], .vnum input[type=number]").forEach(scrubify);
@@ -1206,6 +1206,7 @@ document.querySelectorAll('#inputs input[type="number"], .vnum input[type="numbe
   let fresh = false;
   n.addEventListener("focus", () => { n.select(); fresh = true; });
   n.addEventListener("mouseup", e => { if (fresh) { e.preventDefault(); fresh = false; } });   // stop the click's mouseup from collapsing the selection
+  n.addEventListener("mousedown", () => { if (document.activeElement === n) fresh = false; });   // already focused (e.g. left selected after a scrub): this click should place the caret
   n.addEventListener("blur", () => { fresh = false; });
 });
 svg.addEventListener("mousedown", e => {                      // mousedown + preventDefault keeps focus on the editor when switching boxes
@@ -1276,7 +1277,6 @@ function openSup(k, r, host) {
     if (left + pw > host.clientWidth - SP_PAD) left = r.left - hb.left - pw - 18;   // no room on the right: open on the left
     spPlace(left, r.top - hb.top + r.height / 2 - 28);
   }
-  $("#spTS").focus({ preventScroll: true });
 }
 const closeSup = () => sp.classList.remove("open");
 const deselect = () => { closeSup(); if (S.sel !== null) { S.sel = null; update(); } };   // Esc or a click on empty space
