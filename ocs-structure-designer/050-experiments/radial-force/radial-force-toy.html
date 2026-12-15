@@ -1377,29 +1377,48 @@ document.querySelectorAll(".draghandle").forEach(hd => {
   const swapWith = dir => {                                    // dir -1 = move up, +1 = move down; returns true when moved
     const o = layout.order, i = o.indexOf(v), j = i + dir;
     if (j < 0 || j > 1) return false;
-    [o[i], o[j]] = [o[j], o[i]]; applyLayout(); saveLayout(); return true;
+    const other = vcard(o[j]), was = other.getBoundingClientRect().top;
+    [o[i], o[j]] = [o[j], o[i]];
+    if (dir > 0) card.before(other); else card.after(other);    // move the OTHER card: moving the dragged one would drop the pointer capture
+    other.style.transition = "none"; other.style.transform = `translateY(${was - other.getBoundingClientRect().top}px)`;   // slide it, don't jump
+    other.getBoundingClientRect();
+    other.style.transition = "transform .18s ease"; other.style.transform = "";
+    setTimeout(() => { other.style.transition = ""; }, 200);
+    saveLayout(); return true;
   };
   hd.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
-    e.preventDefault(); hd.setPointerCapture(e.pointerId);
-    card.classList.add("vdrag");
-    const rest = () => { const t = card.style.transform; card.style.transform = ""; const top = card.getBoundingClientRect().top; card.style.transform = t; return top; };
-    let restTop = rest(), y0 = e.clientY;
-    const move = ev => {
-      let dy = ev.clientY - y0;
-      const other = vcard(layout.order[1 - layout.order.indexOf(v)]), ob = other.getBoundingClientRect(), mid = restTop + dy + card.offsetHeight / 2;
-      const up = layout.order.indexOf(v) === 1;
-      if ((up && mid < ob.top + ob.height / 2 && swapWith(-1)) || (!up && mid > ob.top + ob.height / 2 && swapWith(1))) {
-        const visual = restTop + dy; restTop = rest(); dy = visual - restTop; y0 = ev.clientY - dy;     // keep the card under the pointer
+    e.preventDefault(); try { hd.setPointerCapture(e.pointerId); } catch (_) {}
+    card.classList.add("vdrag"); document.body.style.userSelect = "none";
+    // page coordinates throughout, so auto-scrolling while dragging keeps the card under the pointer
+    const restTop = () => { const t = card.style.transform; card.style.transform = ""; const top = card.getBoundingClientRect().top + scrollY; card.style.transform = t; return top; };
+    let rt = restTop(), y0 = e.clientY + scrollY, cy = e.clientY, raf = 0;
+    const apply = () => {
+      let dy = cy + scrollY - y0;
+      // swap when the card's leading edge passes the middle of the other card (= halfway between the card's two possible
+      // slots), with a 12 px dead zone; right after a swap the card sits just past that halfway line, so it can't swap back
+      const other = vcard(layout.order[1 - layout.order.indexOf(v)]), second = layout.order.indexOf(v) === 1;
+      const [f, l] = second ? [other, card] : [card, other], gap = l.offsetTop - f.offsetTop - f.offsetHeight;
+      const need = (other.offsetHeight + gap) / 2 + 12;
+      if ((second && dy < -need && swapWith(-1)) || (!second && dy > need && swapWith(1))) {
+        const visual = rt + dy; rt = restTop(); dy = visual - rt; y0 = cy + scrollY - dy;
       }
       card.style.transform = `translateY(${dy}px)`;
     };
+    const tick = () => {                                       // auto-scroll when the pointer sits near the top or bottom of the window
+      const edge = 60, sp = cy > innerHeight - edge ? (cy - innerHeight + edge) / 3 : cy < edge ? -(edge - cy) / 3 : 0;
+      if (sp) { const before = scrollY; scrollBy(0, sp); if (scrollY !== before) apply(); }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const move = ev => { cy = ev.clientY; apply(); };
     const end = () => {
-      hd.removeEventListener("pointermove", move); hd.removeEventListener("pointerup", end); hd.removeEventListener("pointercancel", end);
+      cancelAnimationFrame(raf); document.body.style.userSelect = "";
+      removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
       card.classList.remove("vdrag"); card.classList.add("vmove"); card.style.transform = "";
       setTimeout(() => card.classList.remove("vmove"), 180); hd.blur();      // a mouse drag should not leave the grip highlighted
     };
-    hd.addEventListener("pointermove", move); hd.addEventListener("pointerup", end); hd.addEventListener("pointercancel", end);
+    addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);   // on the window: keeps working even if capture is lost
   });
   hd.addEventListener("keydown", e => {                         // keyboard: Alt+Up / Alt+Down (plain arrows too, the grip has no other use)
     if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
