@@ -60,29 +60,50 @@ aside.card{padding:6px 18px 18px;align-self:start}   /* no inner scroll box: it 
 .pl-btn .ic-on{display:none}.pl-btn[aria-pressed=true] .ic-on{display:block}.pl-btn[aria-pressed=true] .ic-off{display:none}
 .pl-btn[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
 .paired.linked .pl-line{border-color:var(--accent)}
+.paired input[type=range]{position:relative;z-index:2}
+/* link capsule: a translucent teal bar clamping the two handles of a linked pair; its grip (between the rows) drags both */
+.tie{position:absolute;width:22px;pointer-events:none;z-index:1;opacity:.8}
+.tie-body{position:absolute;inset:0;border-radius:11px;background:color-mix(in srgb,var(--accent) 6%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 16%,transparent);transform:scaleY(0);transform-origin:top;opacity:0;transition:transform .15s ease-out,opacity .15s}
+.tie.on .tie-body{transform:scaleY(1);opacity:1}
+.tie-grip{position:absolute;left:0;right:0;top:21px;bottom:21px;cursor:ew-resize;touch-action:none;opacity:0;pointer-events:none;transition:opacity .15s .1s;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 41%,transparent) 1.4px,transparent 1.9px) center/100% 7px repeat-y}
+.tie.on .tie-grip{opacity:1;pointer-events:auto}
+.paired.tied input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent),0 1px 4px rgba(0,0,0,.35)}
+.paired.tied input[type=range]::-moz-range-thumb{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
 .paired.linked .num{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
 .paired:not(.linked) .pl-line{opacity:.35}.paired:not(.linked) .pl-btn{opacity:.5}.paired:not(.linked) .pl-btn:hover{opacity:1}
 .row label{font-size:12.5px;color:var(--ink)}
-.row.ts{grid-template-columns:70px 1fr 96px 32px;gap:8px}
-.typ{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;position:relative}
-.typ:hover{border-color:var(--accent)}
-.typ .i-pull{display:none}
-.typ.pull .i-push{display:none}
-.typ.pull .i-pull{display:block}
-.typ.zero{opacity:.55}
-.typ.bad{border-color:var(--res);box-shadow:0 0 0 2px color-mix(in srgb,var(--res) 25%,transparent)}
-.typ.bad::after{content:"!";position:absolute;top:-6px;right:-6px;width:13px;height:13px;border-radius:50%;background:var(--res);color:#fff;font-size:9px;font-weight:700;line-height:13px;text-align:center}
+.row.ts{grid-template-columns:70px 1fr 96px auto;gap:8px}
+.tsw{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:2px}   /* push-off | pull-off segmented control */
+.tsw button{width:42px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;padding:0;overflow:hidden}   /* 38px + 6px = 44px, the height of the number box in .row.ts */
+.tsw button svg{flex:none}
+.tsw button span{font-size:7.5px;line-height:1;font-weight:400;white-space:nowrap;pointer-events:none}   /* tiny label under the icon; bold only when selected */
+.tsw.push button[data-t=push] span,.tsw.pull button[data-t=pull] span{font-weight:700}
+.row.ts .num{height:44px}
+.tsw button:hover{color:var(--ink)}
+.tsw.push button[data-t=push],.tsw.pull button[data-t=pull]{background:color-mix(in srgb,var(--accent) 17%,transparent);color:var(--accent)}
 .row label small{color:var(--muted);display:block;font-size:10.5px;line-height:1.1}
 .num{display:flex;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:0 8px}
 .num input{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;padding:6px 0;outline:none;text-align:right;min-width:0}
 .num span{color:var(--muted);font-size:11.5px;margin-left:4px}
 .num:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:var(--line);outline:none}
+/* home marker: sliders whose range is symmetric about 0 get a grey tick at the centre (drawn under the thumb); double-click resets to 0 */
+input[type=range].home{height:11px;border-radius:0;background:linear-gradient(color-mix(in srgb,var(--axis) 70%,var(--panel)),color-mix(in srgb,var(--axis) 70%,var(--panel))) center/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 5px no-repeat}
+/* radius slider: centre = straight (R = ∞); outward: snap band, log section (nice numbers), linear section; ticks drawn by .rticks */
+.rwrap{position:relative;height:16px;display:flex;align-items:center}
+.rticks{position:absolute;inset:0;pointer-events:none}
+.rticks::before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:5px;background:var(--line)}
+.rticks i{position:absolute;top:50%;width:1px;margin-left:-.5px;transform:translateY(-50%);left:calc(8px + (100% - 16px) * var(--f));background:color-mix(in srgb,var(--axis) 70%,var(--panel))}
+.rticks b{position:absolute;left:50%;top:-7px;transform:translateX(-50%);font:600 9px/1 Inter,sans-serif;color:var(--muted);opacity:.35}
+.rticks i.zero{height:13px;width:1.5px;margin-left:-.75px}.rticks i.edge{height:9px}.rticks i.way{height:7px}
+input[type=range].rsl{position:relative;background:transparent;height:16px;margin:0}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);cursor:pointer}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;margin-bottom:8px}
 .seg button{border:0;background:transparent;color:var(--muted);padding:7px;border-radius:8px;font:inherit;font-size:12.5px;cursor:pointer;font-weight:600}
 .seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#mode button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#mode .segic{flex:none;opacity:.75;position:relative;top:-1px}#mode button.on .segic{color:var(--curve);opacity:1}
 .locked{display:none}   /* only the inputs of the selected curvature mode (radii or versines) are shown */
 .info{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font:600 9.5px/1 Inter,sans-serif;font-style:italic;text-transform:none;letter-spacing:0;cursor:help}
 .info:hover,.info:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
@@ -231,10 +252,10 @@ section.card.vmove{transition:transform .16s ease}
 
   <div class="sec" data-sec="curve">
     <h2><i style="background:var(--curve)"></i>Track curvature <span class="info" tabindex="0" role="note" aria-label="Sign, looking along increasing chainage: + = the track curves to the left (centre of the curve on the left), − = it curves to the right. Straight track: h_f = 0 or R = ∞. The track does not move when a support changes side." data-info="Sign, looking along increasing chainage: + = the track curves to the left (centre of the curve on the left), − = it curves to the right. Straight track: h_f = 0 or R = ∞. The track does not move when a support changes side.">i</span><button class="secbtn" aria-expanded="true" aria-label="Collapse section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
-    <div class="seg" id="mode"><button data-m="R">Radii R</button><button data-m="h">Versines h<sub>f</sub></button></div>
+    <div class="seg" id="mode"><button data-m="R" title="Radius R: from the centre of the curve to the track"><svg class="segic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 -0.5)"><path d="M4.5 5.5a14 14 0 0 1 14 14"/><path d="M4.5 19.5V5.5M4.5 19.5h14" stroke-width="1.2" stroke-dasharray="1.4 2.2"/><path d="M4.5 19.5 14.4 9.6" stroke-width="1.5"/><circle cx="4.5" cy="19.5" r="1.7" fill="currentColor" stroke="none"/></g></svg><span>Radii R</span></button><button data-m="h" title="Versine h_f: rise of the curve above the chord, at mid-span"><svg class="segic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 -1.75)"><path d="M2.5 14.045A10.955 10.955 0 0 1 21.5 14.045"/><path d="M2.5 14.045A10.955 10.955 0 0 0 1.045 19.5M21.5 14.045A10.955 10.955 0 0 1 22.955 19.5" stroke-width="1.2" stroke-dasharray="1.2 2.2"/><path d="M2.5 14.045h19.0" stroke-width="1.3" stroke-dasharray="1.6 2.4"/><path d="M12 14.045V9.15" stroke-width="1.5"/><path d="M10.4 10.95 12 9.15l1.6 1.8" stroke-width="1.3"/></g></svg><span>Versines h<sub>f</sub></span></button></div>
     <div id="gR" class="paired" data-pair="C">
-      <div class="row" data-f="Ri"><label>R<sub>i</sub><small>span before</small></label><div class="chk inrow"><input type="checkbox" id="sti"><label for="sti" style="color:inherit">straight (R = ∞)</label></div><div class="num"><input type="number" step="1"><span>m</span></div></div>
-      <div class="row" data-f="Rp"><label>R<sub>i+1</sub><small>span after</small></label><div class="chk inrow"><input type="checkbox" id="stp"><label for="stp" style="color:inherit">straight (R = ∞)</label></div><div class="num"><input type="number" step="1"><span>m</span></div></div>
+      <div class="row" data-f="Ri"><label>R<sub>i</sub><small>span before</small></label><div class="rwrap"><div class="rticks"></div><input type="range" class="rsl" min="-1000" max="1000" step="1"></div><div class="num"><input type="number" step="1"><span>m</span></div></div>
+      <div class="row" data-f="Rp"><label>R<sub>i+1</sub><small>span after</small></label><div class="rwrap"><div class="rticks"></div><input type="range" class="rsl" min="-1000" max="1000" step="1"></div><div class="num"><input type="number" step="1"><span>m</span></div></div>
       <div class="pairlink"><i class="pl-line"></i><button type="button" class="pl-btn" aria-pressed="false" data-tip=""><svg class="ic-on" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><svg class="ic-off" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 5.2l1.7-1.7a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-3.2 1.5"/><path d="M11.2 18.8l-1.7 1.7a5 5 0 0 1-7-7l3-3a5 5 0 0 1 3.2-1.5"/><path d="M5 5l14 14"/></svg></button><i class="pl-line"></i></div>
     </div>
     <div id="gH" class="paired" data-pair="C">
@@ -246,10 +267,10 @@ section.card.vmove{transition:transform .16s ease}
   </div>
 
   <div class="sec" data-sec="support">
-    <h2><i style="background:var(--ink)"></i>Support position <span class="info" tabindex="0" role="note" aria-label="T_S = distance from the track axis to the track-side face of the support. The button on the right shows the support type that follows from F_R: push-off (arrow away from the mast, steady arm in compression) or pull-off (arrow towards it, tension). Click it to move the support to the other side of the track; the track and wire stay put, so the force reverses and the type swaps. At i−1 and i+1 the span beyond is assumed to repeat." data-info="T_S = distance from the track axis to the track-side face of the support. The button on the right shows the support type that follows from F_R: push-off (arrow away from the mast, steady arm in compression) or pull-off (arrow towards it, tension). Click it to move the support to the other side of the track; the track and wire stay put, so the force reverses and the type swaps. At i−1 and i+1 the span beyond is assumed to repeat.">i</span><button class="secbtn" aria-expanded="true" aria-label="Collapse section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
-    <div class="row ts" data-f="TSm"><label>T<sub>S,i−1</sub><small>before</small></label><input type="range" min="1500" max="8000" step="100"><div class="num"><input type="number" step="10"><span>mm</span></div><button class="typ" data-k="0" aria-label="Support type"><svg class="i-push" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16" stroke-width="2.6"/><path d="M8 12h12M16 8l4 4-4 4"/></svg><svg class="i-pull" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16" stroke-width="2.6"/><path d="M20 12H9M13 8l-4 4 4 4"/></svg></button></div>
-    <div class="row ts" data-f="TS"><label>T<sub>S,i</sub><small>this support</small></label><input type="range" min="1500" max="8000" step="100"><div class="num"><input type="number" step="10"><span>mm</span></div><button class="typ" data-k="1" aria-label="Support type"><svg class="i-push" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16" stroke-width="2.6"/><path d="M8 12h12M16 8l4 4-4 4"/></svg><svg class="i-pull" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16" stroke-width="2.6"/><path d="M20 12H9M13 8l-4 4 4 4"/></svg></button></div>
-    <div class="row ts" data-f="TSp"><label>T<sub>S,i+1</sub><small>after</small></label><input type="range" min="1500" max="8000" step="100"><div class="num"><input type="number" step="10"><span>mm</span></div><button class="typ" data-k="2" aria-label="Support type"><svg class="i-push" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16" stroke-width="2.6"/><path d="M8 12h12M16 8l4 4-4 4"/></svg><svg class="i-pull" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16" stroke-width="2.6"/><path d="M20 12H9M13 8l-4 4 4 4"/></svg></button></div>
+    <h2><i style="background:var(--ink)"></i>Support position <span class="info" tabindex="0" role="note" aria-label="T_S = distance from the track axis to the track-side face of the support. The switch on the right highlights the support type that follows from F_R: push-off (arrow away from the mast, steady arm in compression) or pull-off (arrow towards it, tension). Click the other segment to move the support to the other side of the track; the track and wire stay put, so the force reverses and the type swaps. At i−1 and i+1 the span beyond is assumed to repeat." data-info="T_S = distance from the track axis to the track-side face of the support. The switch on the right highlights the support type that follows from F_R: push-off (arrow away from the mast, steady arm in compression) or pull-off (arrow towards it, tension). Click the other segment to move the support to the other side of the track; the track and wire stay put, so the force reverses and the type swaps. At i−1 and i+1 the span beyond is assumed to repeat.">i</span><button class="secbtn" aria-expanded="true" aria-label="Collapse section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
+    <div class="row ts" data-f="TSm"><label>T<sub>S,i−1</sub><small>before</small></label><input type="range" min="1500" max="8000" step="100"><div class="num"><input type="number" step="10"><span>mm</span></div><div class="tsw" data-k="0" role="group" aria-label="Support type"><button type="button" data-t="push"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(6.87 0)"><g stroke-width="1.2" stroke-opacity=".5"><path d="M8.16 3.89A13.8 13.8 0 0 1 8.16 20.11M11.72 1.3A18.2 18.2 0 0 1 11.72 22.7"/><path d="M9.42 15.1 15.63 16.64M9.42 8.9 15.63 7.36M8.3 18.01 13.95 21.01M8.3 5.99 13.95 2.99"/></g><circle cx="13" cy="12" r="1.9" fill="currentColor" stroke="none"/></g><path d="M5.7 12H19.5" stroke-width="1.1"/><path d="M7.4 8.4H12M10.5 6.9l1.5 1.5-1.5 1.5" stroke-width="1"/><rect x="1.5" y="9.8" width="4.2" height="4.4" rx=".8" fill="currentColor" stroke="none"/></svg><span>Push-off</span></button><button type="button" data-t="pull"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-6.66 0)"><g stroke-width="1.2" stroke-opacity=".5"><path d="M8.16 3.89A13.8 13.8 0 0 1 8.16 20.11M11.72 1.3A18.2 18.2 0 0 1 11.72 22.7"/><path d="M9.42 15.1 15.63 16.64M9.42 8.9 15.63 7.36M8.3 18.01 13.95 21.01M8.3 5.99 13.95 2.99"/></g><circle cx="13" cy="12" r="1.9" fill="currentColor" stroke="none"/></g><path d="M5.5 12H18.3" stroke-width="1.1"/><path d="M12 8.4H16.6M15.1 6.9l1.5 1.5-1.5 1.5" stroke-width="1"/><rect x="18.3" y="9.8" width="4.2" height="4.4" rx=".8" fill="currentColor" stroke="none"/></svg><span>Pull-off</span></button></div></div>
+    <div class="row ts" data-f="TS"><label>T<sub>S,i</sub><small>this support</small></label><input type="range" min="1500" max="8000" step="100"><div class="num"><input type="number" step="10"><span>mm</span></div><div class="tsw" data-k="1" role="group" aria-label="Support type"><button type="button" data-t="push"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(6.87 0)"><g stroke-width="1.2" stroke-opacity=".5"><path d="M8.16 3.89A13.8 13.8 0 0 1 8.16 20.11M11.72 1.3A18.2 18.2 0 0 1 11.72 22.7"/><path d="M9.42 15.1 15.63 16.64M9.42 8.9 15.63 7.36M8.3 18.01 13.95 21.01M8.3 5.99 13.95 2.99"/></g><circle cx="13" cy="12" r="1.9" fill="currentColor" stroke="none"/></g><path d="M5.7 12H19.5" stroke-width="1.1"/><path d="M7.4 8.4H12M10.5 6.9l1.5 1.5-1.5 1.5" stroke-width="1"/><rect x="1.5" y="9.8" width="4.2" height="4.4" rx=".8" fill="currentColor" stroke="none"/></svg><span>Push-off</span></button><button type="button" data-t="pull"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-6.66 0)"><g stroke-width="1.2" stroke-opacity=".5"><path d="M8.16 3.89A13.8 13.8 0 0 1 8.16 20.11M11.72 1.3A18.2 18.2 0 0 1 11.72 22.7"/><path d="M9.42 15.1 15.63 16.64M9.42 8.9 15.63 7.36M8.3 18.01 13.95 21.01M8.3 5.99 13.95 2.99"/></g><circle cx="13" cy="12" r="1.9" fill="currentColor" stroke="none"/></g><path d="M5.5 12H18.3" stroke-width="1.1"/><path d="M12 8.4H16.6M15.1 6.9l1.5 1.5-1.5 1.5" stroke-width="1"/><rect x="18.3" y="9.8" width="4.2" height="4.4" rx=".8" fill="currentColor" stroke="none"/></svg><span>Pull-off</span></button></div></div>
+    <div class="row ts" data-f="TSp"><label>T<sub>S,i+1</sub><small>after</small></label><input type="range" min="1500" max="8000" step="100"><div class="num"><input type="number" step="10"><span>mm</span></div><div class="tsw" data-k="2" role="group" aria-label="Support type"><button type="button" data-t="push"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(6.87 0)"><g stroke-width="1.2" stroke-opacity=".5"><path d="M8.16 3.89A13.8 13.8 0 0 1 8.16 20.11M11.72 1.3A18.2 18.2 0 0 1 11.72 22.7"/><path d="M9.42 15.1 15.63 16.64M9.42 8.9 15.63 7.36M8.3 18.01 13.95 21.01M8.3 5.99 13.95 2.99"/></g><circle cx="13" cy="12" r="1.9" fill="currentColor" stroke="none"/></g><path d="M5.7 12H19.5" stroke-width="1.1"/><path d="M7.4 8.4H12M10.5 6.9l1.5 1.5-1.5 1.5" stroke-width="1"/><rect x="1.5" y="9.8" width="4.2" height="4.4" rx=".8" fill="currentColor" stroke="none"/></svg><span>Push-off</span></button><button type="button" data-t="pull"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-6.66 0)"><g stroke-width="1.2" stroke-opacity=".5"><path d="M8.16 3.89A13.8 13.8 0 0 1 8.16 20.11M11.72 1.3A18.2 18.2 0 0 1 11.72 22.7"/><path d="M9.42 15.1 15.63 16.64M9.42 8.9 15.63 7.36M8.3 18.01 13.95 21.01M8.3 5.99 13.95 2.99"/></g><circle cx="13" cy="12" r="1.9" fill="currentColor" stroke="none"/></g><path d="M5.5 12H18.3" stroke-width="1.1"/><path d="M12 8.4H16.6M15.1 6.9l1.5 1.5-1.5 1.5" stroke-width="1"/><rect x="18.3" y="9.8" width="4.2" height="4.4" rx=".8" fill="currentColor" stroke="none"/></svg><span>Pull-off</span></button></div></div>
   </div>
 
   <div class="sec" data-sec="stagger">
@@ -362,6 +383,18 @@ function Fsup(k, r) {
 
 // ------------------------------------------------------------------ inputs
 const fields = {};
+// radius slider mapping. u in [-1000, 1000]; |u|/1000 = p, the distance from the centre. Centre = straight (R = inf), sign of u = sign of R.
+const R_GRID = [20000, 15000, 10000, 8000, 6000, 5000, 4000, 3000, 2500, 2000, 1500, 1200, 1000, 800, 600, 500], R_TICK = { 20000: "edge" };   // the only ticks besides the centre: the largest radius either side (the other snap values are not drawn)
+const RS = { snap: 0.312, lin: 0.70, hi: 20000, lo: 500, min: 100, step: 25 };   // p of the snap band's end / the log-linear join; R limits; linear step
+const rToP = a => a <= RS.min ? 1 : a <= RS.lo ? RS.lin + (RS.lo - a) / (RS.lo - RS.min) * (1 - RS.lin)
+  : a >= RS.hi ? RS.snap : RS.snap + (RS.lin - RS.snap) * Math.log(RS.hi / a) / Math.log(RS.hi / RS.lo);
+function pToR(p) {                                          // snapped |R| for a slider position p in [snap, 1]
+  if (p >= RS.lin) return Math.min(RS.lo, Math.max(RS.min, Math.round((RS.lo - (p - RS.lin) / (1 - RS.lin) * (RS.lo - RS.min)) / RS.step) * RS.step));
+  const a = RS.hi * Math.exp(-(p - RS.snap) / (RS.lin - RS.snap) * Math.log(RS.hi / RS.lo));
+  return R_GRID.reduce((b, g) => Math.abs(Math.log(g / a)) < Math.abs(Math.log(b / a)) ? g : b);
+}
+const R_ST = { Ri: "sti", Rp: "stp" };                      // radius field -> its "straight" flag
+const HOME_F = ["bm", "bi", "bp", "hi", "hp"];   // stagger and versine sliders: symmetric range, home = 0.00 m
 const TS_ROW = { TSm: 0, TS: 1, TSp: 2 };   // sidebar T_S rows -> support index
 const LINK_SIDE = { Ri: "i", hi: "i", Rp: "p", hp: "p" };   // curvature fields -> span they belong to
 const markEdited = f => { if (f in LINK_SIDE) S.lm = LINK_SIDE[f]; if (f === "li" || f === "lp") S.lmL = f === "li" ? "i" : "p"; };   // the edited side drives a linked pair
@@ -369,13 +402,28 @@ document.querySelectorAll(".row[data-f]").forEach(row => {
   const f = row.dataset.f;
   const rng = $("input[type=range]", row), num = $("input[type=number]", row);
   fields[f] = { row, rng, num };
-  if (f in TS_ROW) [rng, num].forEach(x => ["pointerdown", "focus"].forEach(t => x.addEventListener(t, () => selectSup(TS_ROW[f]))));
-  if (rng) rng.addEventListener("input", () => { S[f] = parseFloat(rng.value); markEdited(f); update(); });
-  num.addEventListener("input", () => { const v = parseFloat(num.value); if (!isNaN(v)) { S[f] = v; markEdited(f); update(); } });
-  num.addEventListener("blur", () => update());
+  if (f in TS_ROW) [rng, num].filter(Boolean).forEach(x => ["pointerdown", "focus"].forEach(t => x.addEventListener(t, () => selectSup(TS_ROW[f]))));
+  if (rng && f in R_ST) {                                   // radius slider: straight at the centre, snap band either side of it
+    const st = R_ST[f];
+    rng.addEventListener("input", () => {
+      const u = parseFloat(rng.value), p = Math.abs(u) / 1000;
+      if (p < RS.snap / 2) S[st] = true;
+      else { S[st] = false; S[f] = Math.sign(u) * pToR(Math.max(p, RS.snap)); }
+      markEdited(f); update();
+    });
+    rng.addEventListener("dblclick", () => { S[st] = true; markEdited(f); update(); });
+    rng.title = "Double-click to reset to straight (R = ∞)";
+    const tk = $(".rticks", row), add = (fr, cls) => { const i = document.createElement("i"); i.className = cls; i.style.setProperty("--f", fr); tk.appendChild(i); };
+    add(0.5, "zero"); tk.insertAdjacentHTML("beforeend", "<b>∞</b>");   // tiny infinity sign above the centre tick
+    Object.keys(R_TICK).forEach(a => [-1, 1].forEach(sg => add(0.5 + sg * rToP(+a) / 2, R_TICK[a])));
+  } else if (rng) rng.addEventListener("input", () => { S[f] = parseFloat(rng.value); markEdited(f); update(); });
+  if (rng && HOME_F.includes(f)) {                          // home value 0: marker dot at the slider centre, double-click returns to it
+    rng.classList.add("home"); rng.title = "Double-click to reset to 0.00 m";
+    rng.addEventListener("dblclick", () => { S[f] = 0; markEdited(f); update(); });
+  }
+  num.addEventListener("input", () => { const v = parseFloat(num.value); if (!isNaN(v)) { S[f] = v; if (f in R_ST) S[R_ST[f]] = false; markEdited(f); update(); } });
+  num.addEventListener("blur", () => { if (f in R_ST && num.value === "") { S[R_ST[f]] = true; markEdited(f); } update(); });   // an empty radius box means straight
 });
-$("#sti").addEventListener("change", e => { S.sti = e.target.checked; S.lm = "i"; update(); });
-$("#stp").addEventListener("change", e => { S.stp = e.target.checked; S.lm = "p"; update(); });
 // Linked curvature = one circle through both spans: equal radii; as versines h_f = l^2 / 8R, so they scale with span^2
 function enforceLink() {
   if (S.linkL) { if (S.lmL === "i") S.lp = S.li; else S.li = S.lp; }   // spans first: linked versines scale with them
@@ -412,6 +460,33 @@ PRESETS.forEach(([name, p]) => {
   $("#presets").appendChild(b);
 });
 
+// link capsule (see .tie): one per paired group; shown while linked and the two handles are level, grip drags both through the first slider
+document.querySelectorAll(".paired").forEach(g => {
+  const tie = document.createElement("div"); tie.className = "tie"; tie.innerHTML = '<i class="tie-body"></i><i class="tie-grip"></i>'; g.appendChild(tie);
+  const grip = tie.lastChild, first = () => g.querySelector(".row[data-f] input[type=range]");
+  let drag = null;
+  grip.addEventListener("pointerdown", e => { const r = first(); drag = { r, x0: e.clientX, f0: (r.value - r.min) / (r.max - r.min), w: r.getBoundingClientRect().width - 16 }; grip.setPointerCapture(e.pointerId); e.preventDefault(); });
+  grip.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const f = Math.min(1, Math.max(0, drag.f0 + (e.clientX - drag.x0) / drag.w));
+    drag.r.value = +drag.r.min + f * (drag.r.max - drag.r.min); drag.r.dispatchEvent(new Event("input"));
+  });
+  ["pointerup", "pointercancel"].forEach(t => grip.addEventListener(t, () => { drag = null; }));
+  grip.addEventListener("dblclick", () => first().dispatchEvent(new MouseEvent("dblclick")));   // same reset as double-clicking a handle
+  new ResizeObserver(layoutTies).observe(g);
+});
+function layoutTies() {
+  document.querySelectorAll(".paired").forEach(g => {
+    const tie = $(".tie", g), rs = g.offsetParent === null ? [] : [...g.querySelectorAll(".row[data-f] input[type=range]")];
+    let on = false;
+    if (rs.length === 2 && g.classList.contains("linked")) {
+      const gb = g.getBoundingClientRect();
+      const p = rs.map(r => { const b = r.getBoundingClientRect(); return { x: b.left - gb.left + 8 + (b.width - 16) * (r.value - r.min) / (r.max - r.min), y: b.top - gb.top + b.height / 2 }; });
+      if (Math.abs(p[0].x - p[1].x) < 1.5) { on = true; tie.style.left = p[0].x - 11 + "px"; tie.style.top = p[0].y - 12 + "px"; tie.style.height = p[1].y - p[0].y + 24 + "px"; }
+    }
+    tie.classList.toggle("on", on); g.classList.toggle("tied", on);
+  });
+}
 function syncInputs() {
   document.querySelectorAll(".paired").forEach(g => g.classList.toggle("linked", g.dataset.pair === "L" ? S.linkL : S.link));
   document.querySelectorAll('.paired[data-pair="L"] .pl-btn').forEach(b => {
@@ -423,20 +498,21 @@ function syncInputs() {
   const active = document.activeElement;
   const put = (f, v, d) => {
     const x = fields[f]; if (x.rng) x.rng.value = v;
-    if (active !== x.num) x.num.value = v === null ? "" : v.toFixed(d);
+    if (active !== x.num) x.num.value = v === null ? "" : d === "sf4" ? String(+v.toPrecision(4)) : v.toFixed(d);   // "sf4": 4 significant figures (radii)
   };
   put("TSm", S.TSm, 0); put("TS", S.TS, 0); put("TSp", S.TSp, 0);
   put("H", S.H, 1); put("bm", S.bm, 2); put("bi", S.bi, 2); put("bp", S.bp, 2); put("li", S.li, 1); put("lp", S.lp, 1);
   const Ri = isR ? (S.sti ? null : S.Ri) : (Math.abs(c.hi) < 1e-9 ? null : S.li * S.li / (8 * c.hi));
   const Rp = isR ? (S.stp ? null : S.Rp) : (Math.abs(c.hp) < 1e-9 ? null : S.lp * S.lp / (8 * c.hp));
-  put("Ri", Ri, 2); put("Rp", Rp, 2);
+  put("Ri", Ri, "sf4"); put("Rp", Rp, "sf4");
+  [["Ri", Ri], ["Rp", Rp]].forEach(([f, R]) => { fields[f].rng.value = R === null || R === 0 ? 0 : Math.sign(R) * Math.round(rToP(Math.abs(R)) * 1000); });
   fields.Ri.num.placeholder = fields.Rp.num.placeholder = "∞";
-  fields.Ri.num.disabled = !isR || S.sti; fields.Rp.num.disabled = !isR || S.stp;
-  $("#sti").checked = Ri === null; $("#stp").checked = Rp === null;
+  fields.Ri.num.disabled = !isR; fields.Rp.num.disabled = !isR;
   put("hi", isR ? c.hi : S.hi, 2); put("hp", isR ? c.hp : S.hp, 2);
   $("#gR").classList.toggle("locked", !isR);
   $("#gH").classList.toggle("locked", isR);
   document.querySelectorAll("#mode button").forEach(b => b.classList.toggle("on", b.dataset.m === S.mode));
+  layoutTies();
 }
 
 // ------------------------------------------------------------------ results panel
@@ -1202,17 +1278,19 @@ document.addEventListener("keydown", e => {                                     
 
 // ---- support type buttons (sidebar): the icon shows the type that follows from F_R; clicking moves the support
 // to the other side of the track (track and wire stay put), which reverses F_R and so swaps push-off and pull-off
-document.querySelectorAll(".typ").forEach(bt => bt.addEventListener("click", () => {
-  const k = Number(bt.dataset.k); S.sd[k] = -S.sd[k]; S.sel = k; update();
+document.querySelectorAll(".tsw").forEach(sw => sw.addEventListener("click", e => {
+  const b = e.target.closest("button[data-t]"); if (!b || b.dataset.t === sw.dataset.cur) return;   // the active segment is already the type
+  const k = Number(sw.dataset.k); S.sd[k] = -S.sd[k]; S.sel = k; update();
 }));
 function syncTyp() {
   if (!last) return;
-  document.querySelectorAll(".typ").forEach(bt => {
+  document.querySelectorAll(".tsw").forEach(bt => {
     const k = Number(bt.dataset.k), { F, assumed } = Fsup(k, last), zero = Math.abs(F) < 0.5;
-    bt.classList.toggle("pull", F < 0); bt.classList.toggle("zero", zero);
+    bt.dataset.cur = zero ? "" : F > 0 ? "push" : "pull"; bt.classList.toggle("push", !zero && F > 0); bt.classList.toggle("pull", !zero && F < 0);
     const side = S.sd[k] > 0 ? "left" : "right", type = zero ? "no lateral load" : F > 0 ? "push-off" : "pull-off";
     const tip = `Support ${SUPN[k]} on the ${side}: ${type}, F_R ${assumed ? "≈ " : "= "}${sgn(F, 0)} N${assumed ? " (assumes the span beyond repeats)" : ""}. Click to move it to the ${S.sd[k] > 0 ? "right" : "left"} side.`;
     bt.title = tip; bt.setAttribute("aria-label", tip);
+    bt.querySelectorAll("button").forEach(b => { b.title = b.dataset.t === "push" ? "Push-off: mast on the inside of the curve, steady arm in compression" : "Pull-off: mast on the outside of the curve, steady arm in tension"; });
   });
 }
 // ---- collapsible input sections (remembered between visits)
