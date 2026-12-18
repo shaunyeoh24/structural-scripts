@@ -584,3 +584,7 @@ body.dropping .panel::after{content:"Drop a .ocs file to open it";position:absol
 /* chord + versine guide: fades in while the versine is scrubbed (number or track), fades out after */
 .spanfig .vguide{opacity:0;transition:opacity .45s ease-out}
 .spanfig.vscrub .vguide{opacity:1;transition:opacity .25s ease-out}
+
+/* the guide also shows on hover of the track span or the versine label */
+.spanfig:has(.bendhit:hover) .vguide,.spanfig:has(.vs:hover) .vguide{opacity:1;transition:opacity .25s ease-out}
+.spanfig.vflash .vguide{opacity:1;transition:opacity .25s ease-out}

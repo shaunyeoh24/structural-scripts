@@ -680,6 +680,10 @@ body.dropping .panel::after{content:"Drop a .ocs file to open it";position:absol
 .spanfig .vguide{opacity:0;transition:opacity .45s ease-out}
 .spanfig.vscrub .vguide{opacity:1;transition:opacity .25s ease-out}
 
+/* the guide also shows on hover of the track span or the versine label */
+.spanfig:has(.bendhit:hover) .vguide,.spanfig:has(.vs:hover) .vguide{opacity:1;transition:opacity .25s ease-out}
+.spanfig.vflash .vguide{opacity:1;transition:opacity .25s ease-out}
+
 </style></head>
 <body>
 <div class="app">
@@ -1470,17 +1474,20 @@ function drawSpanFig0() {
     + `<rect x="${b - 24}" y="${nwDn ? tip + 2 : tip - 13}" width="48" height="11" fill="transparent"/>`
     + `<path class="gstem" d="M${b} ${(hy - 13) * sgn > 0 ? hy : 13}V${tip}M${b - 2.5} ${tip}H${b + 2.5}" stroke="${T}" stroke-width="1.5" stroke-linecap="round"/>${hy !== 13 ? `<path d="M${b} 13V${hy}" stroke="${T}" stroke-width="1.5" stroke-opacity=".5" pointer-events="none"/>` : ""}${tag(b, "New mast", T, nwDn)}`
     + `<path class="gfi" d="M${b + ix} ${iy + sgn * 6}V${iy - sgn * 6}M${b + ix - 2.6} ${iy - sgn * 3.4}L${b + ix} ${iy - sgn * 6}L${b + ix + 2.6} ${iy - sgn * 3.4}" fill="none" stroke="${T}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>`;   // a faint arrow beside the stem, pointing the way the mast would flip
-  let vguide = "";   // chord, versine and radii: shown only while the versine is being scrubbed
-  if (nv.h > 0 && sag) {
-    const k = Math.min(1, nv.h / VMAX), c = Math.abs(b - a), Rs = (c * c / 4 + sag * sag) / (2 * Math.abs(sag)), cy = 13 + sag - Math.sign(sag) * Rs;   // circle through both masts and the midspan point (the sketch's exaggerated bend)
-    const ray = x => { const dx = mid - x, dy = cy - 13, L = Math.hypot(dx, dy), n = 400 / L; return `M${x} 13L${x + dx * n} ${13 + dy * n}`; };
-    const Rm = cur * cur / (8 * nv.h / 1000), Rt = "R = " + (Rm >= 10000 ? Math.round(Rm / 100) * 100 : Math.round(Rm)).toLocaleString("en-GB") + " m";
-    const ly = 34, lx = lo + 3 + (cy > 13 ? (mid - lo) * (ly - 13) / (cy - 13) : 0);   // label just below the track, right of the left radius (which leans in when the centre is below)
+  let vguide = "";   // chord, versine and radii: shown while the versine is scrubbed, hovered, or just typed
+  {
+    const k = Math.min(1, nv.h / VMAX), c = Math.abs(b - a), flat = !(nv.h > 0 && sag);
+    const Rs = flat ? 0 : (c * c / 4 + sag * sag) / (2 * Math.abs(sag)), up = flat ? bowl() : 13 + sag - Math.sign(sag) * Rs < 13, cy = flat ? 0 : 13 + sag - Math.sign(sag) * Rs;
+    const dirOf = x => flat ? [0, up ? -1 : 1] : (() => { const dx = mid - x, dy = cy - 13, L = Math.hypot(dx, dy); return [dx / L, dy / L]; })();   // unit vector toward the centre (straight up/down at 0 mm: parallel radii)
+    const ray = x => { const [ux, uy] = dirOf(x); return `M${x} 13L${x + ux * 400} ${13 + uy * 400}`; };
+    const Rm = flat ? Infinity : cur * cur / (8 * nv.h / 1000), Rt = "R = " + (flat ? "\u221e" : (Rm >= 10000 ? Math.round(Rm / 100) * 100 : Math.round(Rm)).toLocaleString("en-GB") + " m");
+    const [ux, uy] = dirOf(lo), ey = up ? -13 - VTOP : -13 - VTOP + H, ly = (13 + ey) / 2, lx = lo + ux * (ly - 13) / uy;   // midway along the visible part of the left radius, toward the centre (up or down)
+    const ang = Math.atan2(uy, ux) * 180 / Math.PI - (up ? 0 : 180), ldx = 4.6;   // text runs along the line, reading bottom to top, nudged to its inner side
     vguide = `<g class="vguide" pointer-events="none"><path d="${ray(a)}${ray(b)}" stroke="#a9b8c6" stroke-width=".7" stroke-dasharray="3 2.5"/>`
-      + `<text x="${lx}" y="${ly}" font-size="${7 / PX}" font-weight="600" fill="#8fa0b0" font-family="Inter,system-ui,sans-serif">${Rt}</text>`
+      + `<text transform="translate(${lx} ${ly}) rotate(${ang.toFixed(2)}) translate(0 ${ldx})" text-anchor="middle" dominant-baseline="middle" font-size="${7 / PX}" stroke="#f8fbfb" stroke-width="${2.4 / PX}" stroke-linejoin="round" paint-order="stroke" font-weight="600" fill="#8fa0b0" font-family="Inter,system-ui,sans-serif">${Rt}</text>`
       + `<path d="M${a} 13H${b}" stroke="${T}" stroke-opacity=".6" stroke-width=".7"/>`
-      + `<path d="M${mid} 13V${13 + sag}" stroke="${T}" stroke-opacity="${(.35 + .65 * k).toFixed(2)}" stroke-width="${(.8 + 1.4 * k).toFixed(2)}" stroke-linecap="round"/>`
-      + `<path d="M${mid - 2} 13H${mid + 2}M${mid - 2} ${13 + sag}H${mid + 2}" stroke="${T}" stroke-opacity="${(.35 + .65 * k).toFixed(2)}" stroke-width=".9" stroke-linecap="round"/></g>`;
+      + (flat ? "" : `<path d="M${mid} 13V${13 + sag}" stroke="${T}" stroke-opacity="${(.35 + .65 * k).toFixed(2)}" stroke-width="${(.8 + 1.4 * k).toFixed(2)}" stroke-linecap="round"/>`
+      + `<path d="M${mid - 2} 13H${mid + 2}M${mid - 2} ${13 + sag}H${mid + 2}" stroke="${T}" stroke-opacity="${(.35 + .65 * k).toFixed(2)}" stroke-width=".9" stroke-linecap="round"/>`) + `</g>`;
   }
   figSvg.innerHTML = `<svg viewBox="0 ${-13 - VTOP} ${VW} ${H}" width="100%" style="height:${H * PX}px;display:block" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${line}${ext}${arr}${post(a, D, false, exDn, em ? 13 + (em.ss === "L" ? -1 : 1) * Math.min(14, (em.st || 0) / 500 * 14) : 13)}${tag(a, "Existing", G, exDn)}${exArr}${stArr}${flipT}<g class="gh"><title>Drag to set the span</title><circle cx="${b}" cy="${hy}" r="17" fill="transparent"/><circle class="gring" cx="${b}" cy="${hy}" r="15" fill="${T}" opacity=".09"/><g class="gpost">${grip}</g></g>${vguide}</svg>`;
   const up = bowl(), Htot = H;   // overlay: centred on the span, number sitting just above the track
@@ -1661,7 +1668,8 @@ const cvFor = neg => (neg === (dir > 0)) ? "L" : "R";   // bowl() is true for (c
 const isNeg = t => t < 0 || Object.is(t, -0);
 const previewV = () => { const t = parseFloat(vsIn.value), keep = nv.h, kc = nv.cv; if (isFinite(t)) { nv.h = Math.min(VMAX, Math.round(Math.abs(t))); nv.cv = cvFor(isNeg(t)); } tweenNext = true; drawSpanFig(); nv.h = keep; nv.cv = kc; };
 vsIn.addEventListener("input", () => { { const neg = /^\s*[-−]/.test(vsIn.value); vsIn.value = (neg ? "-" : "") + vsIn.value.replace(/[^\d]/g, "").slice(0, 3); } fitIn(vsIn, 2); vsTyped = true; previewV(); });
-vsIn.addEventListener("change", () => { const v = parseFloat(vsIn.value); tweenNext = true; if (isFinite(v) && vsTyped) nv.cv = cvFor(isNeg(v)); vsTyped = false; setV(isFinite(v) ? Math.abs(v) : nv.h); vsIn.value = String(nv.h); fitIn(vsIn, 2); });
+let vflashT = 0;   // a typed versine shows the guide for 2 s
+vsIn.addEventListener("change", () => { const v = parseFloat(vsIn.value); tweenNext = true; if (vsTyped) { spanFig.classList.add("vflash"); clearTimeout(vflashT); vflashT = setTimeout(() => spanFig.classList.remove("vflash"), 2000); } if (isFinite(v) && vsTyped) nv.cv = cvFor(isNeg(v)); vsTyped = false; setV(isFinite(v) ? Math.abs(v) : nv.h); vsIn.value = String(nv.h); fitIn(vsIn, 2); });
 vsIn.addEventListener("focus", () => { vsTyped = false; });   // typed value: tween the arc
 vsIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); vsIn.dispatchEvent(new Event("change")); vsIn.blur(); placeB.focus(); } else if (e.key === "Escape") { vsTyped = false; vsIn.value = String(nv.h); tweenNext = true; drawSpanFig(); vsIn.blur(); } });
 /* span label on the dimension line: same behaviour as the span value above */
