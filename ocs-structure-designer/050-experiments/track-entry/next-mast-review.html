@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Next-mast card · UX review variants</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14222e;--muted:#62768a;--line:#dbe3ea;--soft:#f4f7fa;--accent:#12807f;--accent-soft:#e3f3f2;--hov:#16706f;--bad:#c0392b;
+  --grey-starter:color-mix(in srgb,var(--muted) 60%,transparent);--sel:color-mix(in srgb,var(--accent) 17%,transparent)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px 24px 6px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+h1{font-size:17px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.task .lab{font:600 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.task table{border-collapse:collapse;font:12px ui-monospace,Consolas,monospace}
+.task td{padding:1px 9px 1px 0}
+.task td.k{color:var(--muted)}
+.task .ok{color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(380px,1fr));gap:16px;padding:12px 24px 28px;align-items:start}
+.v{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:11px;box-shadow:0 1px 2px rgba(20,34,46,.05),0 8px 24px rgba(20,34,46,.05);min-width:0}
+.vh{display:flex;align-items:center;gap:8px}
+.vh .n{font:700 11px Inter,sans-serif;color:#fff;background:var(--accent);border-radius:5px;padding:2px 7px}
+.vh b{font-size:14.5px}
+.vh .cnt{margin-left:auto;font:500 11px Inter,sans-serif;color:var(--muted);display:flex;gap:8px;align-items:center}
+.vh .cnt i{font-style:normal;font-weight:700;color:var(--ink)}
+.vh .rst{all:unset;cursor:pointer;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:11px}
+.vh .rst:hover{color:var(--hov);border-color:var(--hov)}
+.concept{color:var(--muted);font-size:12px;margin-top:-6px}
+.hint{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.hint kbd{font:600 10.5px ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--ink)}
+.msg{min-height:16px;font-size:11.5px;color:var(--bad)}
+.cap{font:600 9.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.u{font:500 11px Inter,sans-serif;color:var(--muted);margin-left:4px}
+
+/* shared editable number: borderless, click selects, drag scrubs */
+.num{all:unset;box-sizing:content-box;font:700 15px ui-monospace,Consolas,monospace;letter-spacing:-.03em;color:var(--ink);cursor:ew-resize;min-width:1ch;transition:color .12s;text-align:left}
+.num:hover,.num.drag{color:var(--hov)}
+.num:focus{cursor:text;color:var(--ink)}
+.num::selection{background:var(--sel);color:inherit}
+.num.dflt{color:var(--grey-starter)}
+.num.dflt:hover{color:var(--hov)}
+.num.ro{cursor:default;color:var(--muted);font-weight:600}
+.num.ro:hover{color:var(--muted)}
+
+/* bend segmented (A) */
+.bseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--soft)}
+.bseg button{all:unset;cursor:pointer;width:26px;height:22px;display:grid;place-items:center;color:var(--muted)}
+.bseg button+button{border-left:1px solid var(--line)}
+.bseg button:hover{color:var(--hov)}
+.bseg button.on{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.bseg.dflt button.on{color:var(--grey-starter);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* ---------- A: entry row ---------- */
+.ta{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.ta th{font:600 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ta th:first-child,.ta td:first-child{text-align:left}
+.ta td{padding:5px 8px;text-align:right;font:13px ui-monospace,Consolas,monospace;color:var(--muted);border-bottom:1px solid #eef2f5;white-space:nowrap}
+.ta td.c{color:var(--ink);font-weight:600}
+.ta tr.fresh td{animation:fresh 1.2s ease-out}
+@keyframes fresh{from{background:var(--accent-soft)}to{background:transparent}}
+.ta tr.entry td{background:#fbfdfd;border-bottom:0;padding:8px;color:var(--ink)}
+.ta tr.entry td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.ta tr.entry .num{font-size:16px}
+.ta tr.entry .tag{font:500 10.5px Inter,sans-serif;color:var(--accent);display:block;margin-top:1px}
+.ta .bend{font-family:Inter,sans-serif}
+.pa{display:flex;align-items:center;gap:10px}
+.pa .place{flex:1}
+.place{all:unset;cursor:pointer;background:var(--accent);color:#fff;font:600 13.5px Inter,sans-serif;border-radius:10px;padding:10px 14px;text-align:center}
+.place:hover{background:var(--hov)}
+.place:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.place small{font-weight:500;opacity:.8;margin-left:6px}
+.place kbd,.kb{font:600 10.5px ui-monospace,Consolas,monospace;border:1px solid color-mix(in srgb,#fff 45%,transparent);border-radius:4px;padding:0 4px;margin-left:8px;opacity:.85}
+
+/* ---------- B: sketch-first ---------- */
+.bhead{display:flex;justify-content:space-between;align-items:baseline}
+.bhead .ctx{font-size:12px;color:var(--muted)}
+.bhead .ctx b{font:600 12.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(#fbfcfd,#f6f9fa);user-select:none;touch-action:none}
+.stage svg{display:block;width:100%;height:auto}
+.ov{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:baseline;white-space:nowrap}
+.ov.newch .num{font-size:19px;color:var(--accent)}
+.ov.newch .num:hover,.ov.newch .num.drag{color:var(--hov)}
+.ov.newch .num:focus{color:var(--ink)}
+.ov.exch{font:600 12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.ov.span{background:#f8fafb;padding:0 5px;border-radius:4px}
+.ov.span .num{font-size:13.5px;font-weight:600}
+.ov.vs{flex-direction:column;align-items:center}
+.ov.vs .num{font-size:14px}
+.arcbtn{all:unset;cursor:pointer;color:var(--ink);line-height:0;padding:1px 3px;border-radius:4px}
+.arcbtn:hover{color:var(--hov);background:var(--accent-soft)}
+.stage .gh{cursor:grab}
+.stage.dragging .gh{cursor:grabbing}
+.bfoot{display:flex;gap:10px;align-items:center}
+.bfoot .place{flex:1}
+
+/* ---------- C: command bar ---------- */
+.cbox{position:relative;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;transition:border-color .15s}
+.cbox:focus-within{border-color:var(--accent)}
+.cbox .pr{font:700 15px ui-monospace,Consolas,monospace;color:var(--accent)}
+.cwrap{position:relative;flex:1;min-width:0}
+.cin{all:unset;width:100%;font:600 17px ui-monospace,Consolas,monospace;color:var(--ink);position:relative;z-index:1}
+.csug{position:absolute;inset:0;font:600 17px ui-monospace,Consolas,monospace;color:var(--grey-starter);white-space:pre;pointer-events:none}
+.csug .typed{color:transparent}
+.cbox .ent{font:600 10.5px ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--soft);font-size:12px;color:var(--muted)}
+.chip .num{font-size:13px}
+.chip.err{border-color:color-mix(in srgb,var(--bad) 40%,transparent);color:var(--bad);background:#fdf3f2}
+.chip.carry{border-style:dashed}
+.chip .arcbtn{padding:0 2px}
+.cprev{border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+.cprev svg{display:block;width:100%;height:auto}
+.hist{font:12px ui-monospace,Consolas,monospace;color:var(--muted);display:flex;flex-direction:column;gap:2px;max-height:124px;overflow:auto}
+.hist div{display:flex;gap:10px}
+.hist .cmd{color:var(--ink)}
+.hist .res{margin-left:auto}
+.legend{font-size:11.5px;color:var(--muted);display:grid;grid-template-columns:auto 1fr;gap:1px 10px}
+.legend code{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Next-mast card: three alternatives</h1>
+    <div class="sub">Each card has its own copy of the line. Run the same task on each and compare the action counter (keys + clicks).</div>
+  </div>
+  <div class="task">
+    <span class="lab">Task: enter from the plan</span>
+    <table id="taskT"></table>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="v" id="A"></section>
+  <section class="v" id="B"></section>
+  <section class="v" id="C"></section>
+</div>
+
+<script>
+/* ===================================================================== shared */
+const $ = (t, a = {}, ...kids) => { const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) { if (v == null) continue; if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  e.append(...kids.flat().filter(x => x != null && x !== false)); return e; };
+const km = m => (m / 1000).toFixed(3);
+const parseCh = t => { t = String(t).trim().replace(/^[A-Za-z]+\s*/, ""); const v = parseFloat(t); if (!isFinite(v)) return NaN; return v < 1000 ? Math.round(v * 1000 * 10) / 10 : v; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// bend notation as on the plan: the glyph is the shape of the track in plan view (chainage increasing to the right)
+//   u = ⌣ (sags towards the bottom of the sheet), n = ⌢ (bulges towards the top), 0 = straight
+const arc = (b, w = 26, sw = 1.7) => { const hgt = Math.round(w * 0.32);
+  const d = b === "u" ? `M2 2Q${w / 2} ${hgt * 2 - 2} ${w - 2} 2` : b === "n" ? `M2 ${hgt - 2}Q${w / 2} ${-hgt + 2} ${w - 2} ${hgt - 2}` : `M2 ${hgt / 2}H${w - 2}`;
+  return `<svg viewBox="0 0 ${w} ${hgt}" width="${w}" height="${hgt}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round"/></svg>`; };
+const flipB = b => b === "u" ? "n" : b === "n" ? "u" : "u";
+
+// the plan: existing line ends at 34.071; the next four masts to enter
+const START = [{ ch: 34007, h: 390, b: "u" }, { ch: 34071, h: 0, b: 0 }];
+const TASK = [{ ch: 34135, h: 390, b: "u" }, { ch: 34198, h: 390, b: "u" }, { ch: 34256, h: 250, b: "n" }, { ch: 34310, h: 0, b: 0 }];
+const taskT = document.getElementById("taskT");
+taskT.append($("tr", {}, $("td", { class: "k" }, "chainage"), ...TASK.map(t => $("td", {}, km(t.ch)))),
+             $("tr", {}, $("td", { class: "k" }, "span before"), ...TASK.map(t => $("td", { html: t.h ? `${t.h} <span style="vertical-align:middle;display:inline-block">${arc(t.b, 18, 1.5)}</span>` : "straight" }))));
+
+/* a line: masts sorted by chainage; h/b on a mast = the span AFTER it (as in the app) */
+const Line = () => ({ ms: START.map(m => ({ ...m })) });
+function addMast(L, ch, h, b) {
+  const ms = L.ms; if (ms.some(m => Math.abs(m.ch - ch) < 1)) return "Within 1 m of an existing mast";
+  const i = ms.findIndex(m => m.ch > ch);
+  if (i === -1) { Object.assign(ms[ms.length - 1], { h, b }); ms.push({ ch, h: 0, b: 0 }); }   // after the end: the arriving span is the last mast's
+  else if (i === 0) ms.unshift({ ch, h, b });                                                    // before the start: the new mast owns the span
+  else { const p = ms[i - 1]; ms.splice(i, 0, { ch, h: p.h, b: p.b }); Object.assign(p, { h, b }); }   // splitting a span
+  return null;
+}
+const spanArriving = (L, i) => i > 0 ? { l: L.ms[i].ch - L.ms[i - 1].ch, h: L.ms[i - 1].h, b: L.ms[i - 1].b } : null;
+const checkTask = L => TASK.map(t => { const m = L.ms.findIndex(x => Math.abs(x.ch - t.ch) < .05); if (m < 1) return false; const s = spanArriving(L, m); return s.h === t.h && (t.h ? s.b === t.b : true); });
+
+/* click selects, drag scrubs (1 step per 3 px), typing commits on Enter/blur */
+function scrub(el, o) {
+  let sx = null, base = 0, moved = false;
+  el.addEventListener("pointerdown", e => { if (document.activeElement === el || e.button !== 0) return; e.preventDefault(); sx = e.clientX; base = o.get(); moved = false; el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => { if (sx == null) return; if (!moved && Math.abs(e.clientX - sx) < 3) return; moved = true; el.classList.add("drag");
+    o.set(base + Math.round((e.clientX - sx) / 3) * (o.step || 1), true); });
+  el.addEventListener("pointerup", () => { if (sx == null) return; sx = null; el.classList.remove("drag"); if (!moved) { el.focus(); el.select(); } else o.done && o.done(); });
+  el.addEventListener("focus", () => setTimeout(() => { if (document.activeElement === el) el.select(); }, 0));
+  el.addEventListener("input", () => { el.classList.remove("dflt"); fit(el); });
+}
+const fit = el => { el.style.width = (Math.max(el.value.length, 1) + .15) + "ch"; };
+const numIn = (cls, label) => $("input", { class: "num " + (cls || ""), type: "text", autocomplete: "off", spellcheck: "false", "aria-label": label });
+
+/* per-card action counter: keys + pointer presses */
+function counter(root, head) {
+  let n = 0; const out = $("i", {}, "0");
+  root.addEventListener("keydown", e => { if (["Shift", "Control", "Alt", "Meta"].includes(e.key)) return; out.textContent = ++n; }, true);
+  root.addEventListener("pointerdown", e => { if (e.target.closest(".rst")) return; out.textContent = ++n; }, true);
+  head.cnt.append("actions ", out); return () => { n = 0; out.textContent = "0"; };
+}
+function cardHead(root, num, name, concept, onReset) {
+  const cnt = $("span", { class: "cnt" }); const rst = $("button", { class: "rst", type: "button" }, "reset");
+  const head = $("div", { class: "vh" }, $("span", { class: "n" }, num), $("b", {}, name), cnt);
+  root.append(head, $("div", { class: "concept" }, concept)); const h = { cnt };
+  const resetCount = counter(root, h); cnt.append(rst);
+  rst.addEventListener("click", () => { resetCount(); onReset(); });
+}
+const taskBadge = L => { const r = checkTask(L), n = r.filter(Boolean).length; return `${n}/${TASK.length} plan masts correct`; };
+
+/* plan-style sketch, shared by B and C. a = existing mast x; new mast at a + dir*px(span) */
+function sketch({ L, dir, span, h, b, W = 300, Hh = 120, ty = 66, k = 1.6, a = 150, labels = true, small = false }) {
+  const edge = dir > 0 ? L.ms[L.ms.length - 1] : L.ms[0], nb = edge.ch + dir * span;
+  const x = a + dir * span * k, mid = (a + x) / 2, sag = h > 0 ? (b === "u" ? 1 : -1) * clamp(4 + h / 90, 4, 10) : 0;
+  const post = (px, col, dash) => `<path d="M${px} ${ty}V${ty - 18}M${px - 6} ${ty - 18}H${px + 6}" stroke="${col}" stroke-width="1.5" ${dash ? 'stroke-dasharray="2.5 2"' : ""} fill="none"/>`;
+  // neighbour on the existing side, for context
+  const nIdx = dir > 0 ? L.ms.length - 2 : 1, nb2 = L.ms[nIdx]; let ctx = "";
+  if (nb2) { const nx = a - dir * Math.abs(edge.ch - nb2.ch) * k; if (nx > 4 && nx < W - 4) ctx = post(nx, "#c3ced8") + (labels ? `<text x="${nx}" y="${ty - 24}" text-anchor="middle" font-size="9" fill="#a9b6c2" font-family="ui-monospace,Consolas,monospace">${km(nb2.ch)}</text>` : ""); }
+  const far = dir > 0 ? 0 : W, beyond = dir > 0 ? W : 0;
+  const lines = `<path d="M${far} ${ty}H${a}" stroke="#8a9aaa" stroke-width="2.2"/>` +
+    `<path d="M${a} ${ty}Q${mid} ${ty + 2 * sag} ${x} ${ty}" stroke="#12807f" stroke-opacity=".55" stroke-width="2.6" fill="none"/>` +
+    `<path d="M${x} ${ty}H${beyond}" stroke="#a9b6c2" stroke-width="1.4" stroke-dasharray="2 4"/>`;
+  const dy = ty + (small ? 20 : 26), lo = Math.min(a, x), hi = Math.max(a, x);
+  const dim = `<path d="M${a} ${ty + 4}V${dy + 5}M${x} ${ty + 4}V${dy + 5}" stroke="#a9b6c2" stroke-width=".8"/><path d="M${lo + 1} ${dy}H${hi - 1}" stroke="#8a9aaa" stroke-width="1"/>` +
+    `<path d="M${lo + 6} ${dy - 3}L${lo + 1} ${dy}L${lo + 6} ${dy + 3}M${hi - 6} ${dy - 3}L${hi - 1} ${dy}L${hi - 6} ${dy + 3}" stroke="#8a9aaa" stroke-width="1" fill="none"/>`;
+  const ghost = `<g class="gh">${post(x, "#12807f", true)}<circle cx="${x}" cy="${ty}" r="${small ? 4 : 9}" fill="#12807f" fill-opacity="${small ? 1 : .14}"/>${small ? "" : `<circle cx="${x}" cy="${ty}" r="4.5" fill="#12807f"/><path d="M${x - 15} ${ty - 4}L${x - 19} ${ty}L${x - 15} ${ty + 4}M${x + 15} ${ty - 4}L${x + 19} ${ty}L${x + 15} ${ty + 4}" stroke="#12807f" stroke-width="1.6" fill="none" stroke-linecap="round"/>`}</g>`;
+  const svg = `<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true">${lines}${ctx}${dim}${post(a, "#4a5b6b")}${ghost}</svg>`;
+  return { svg, a, x, mid, sag, ty, dy, nb, edge, W, Hh };
+}
+
+/* ===================================================================== A · Entry row */
+(() => {
+  const root = document.getElementById("A"); let L, E;
+  const lastSpan = () => { const m = L.ms; return m.length > 1 ? m[m.length - 1].ch - m[m.length - 2].ch : 60; };
+  const fresh = () => { const last = L.ms[L.ms.length - 1], p = L.ms[L.ms.length - 2]; E = { ch: last.ch + lastSpan(), chD: true, h: p ? p.h : 0, b: p ? p.b : 0, hD: true, bD: true }; };
+  const reset = () => { L = Line(); fresh(); render(); msg.textContent = ""; };
+  cardHead(root, "A", "Entry row", "Spreadsheet-style: each row is a mast plus the span arriving at it. You type chainage, then versine, then press Enter. Direction comes from the chainage.", reset);
+  const tbl = $("table", { class: "ta" }), msg = $("div", { class: "msg" }), badge = $("span", { class: "cap" });
+  const chI = numIn("", "Chainage of the new mast (km)"), spI = numIn("", "Span arriving (m)"), hI = numIn("", "Versine (mm)");
+  const seg = $("div", { class: "bseg", role: "radiogroup", "aria-label": "Bend" });
+  ["u", 0, "n"].forEach(b => seg.append($("button", { type: "button", tabindex: "-1", title: b === "u" ? "⌣ sags (key U)" : b === "n" ? "⌢ bulges (key N)" : "Straight (key S)", "data-b": String(b), html: arc(b, 18, 1.6),
+    onclick: () => { setB(b); } })));
+  const placeB = $("button", { class: "place", type: "button", onclick: () => place() });
+  root.append(tbl, $("div", { class: "pa" }, placeB), $("div", { style: "display:flex;justify-content:space-between" }, msg, badge),
+    $("div", { class: "hint", html: "Type the chainage, <kbd>Tab</kbd>, versine, <kbd>U</kbd> or <kbd>N</kbd> for the bend, then <kbd>Enter</kbd>. Focus returns to the chainage for the next mast. Typing a chainage below 34.007 extends backwards, and one between masts splits the span. Grey values are carried over from the last span: retype them or accept them." }));
+
+  const setB = (b) => { E.b = b; E.bD = false; if (b && !E.h) { E.h = 100; E.hD = false; } if (!b) { E.h = 0; E.hD = false; } render(); };
+  const prevOf = ch => { const ms = L.ms; let p = null; for (const m of ms) if (m.ch < ch) p = m; return p || ms[0]; };
+  scrub(chI, { get: () => E.ch, set: v => { E.ch = v; E.chD = false; render(); }, step: 1 });
+  scrub(spI, { get: () => Math.abs(E.ch - prevOf(E.ch).ch), set: v => { const p = prevOf(E.ch), d = E.ch >= p.ch ? 1 : -1; E.ch = p.ch + d * clamp(v, 1, 500); E.chD = false; render(); }, step: 1 });
+  scrub(hI, { get: () => E.h, set: v => { E.h = clamp(v, 0, 2000); E.hD = false; if (E.h && !E.b) { E.b = "u"; E.bD = false; } if (!E.h) E.b = 0; render(); }, step: 5 });
+  const commit = el => { const t = el.value;
+    if (el === chI) { const v = parseCh(t); if (isFinite(v)) { E.ch = v; E.chD = false; } }
+    if (el === spI) { const v = parseFloat(t); if (isFinite(v)) { const p = prevOf(E.ch); E.ch = p.ch + (E.ch >= p.ch ? 1 : -1) * v; E.chD = false; } }
+    if (el === hI) { const v = parseFloat(t); if (isFinite(v)) { E.h = clamp(v, 0, 2000); E.hD = false; if (E.h && !E.b) E.b = "u"; if (!E.h) E.b = 0; } }
+  };
+  [chI, spI, hI].forEach(el => {
+    el.addEventListener("change", () => { commit(el); render(); });
+    el.addEventListener("keydown", e => {
+      const k = e.key.toLowerCase();
+      if (e.key === "Enter") { e.preventDefault(); commit(el); place(); }
+      else if (e.key === "Escape") { el.blur(); render(); }
+      else if (!e.ctrlKey && (k === "u" || k === "n" || (k === "s" && el !== chI))) { e.preventDefault(); commit(el); setB(k === "s" ? 0 : k); el.focus(); }
+    });
+  });
+  function place() {
+    const err = addMast(L, Math.round(E.ch * 10) / 10, E.h, E.h ? E.b : 0);
+    if (err) { msg.textContent = err; return; } msg.textContent = "";
+    const placed = E.ch; fresh(); render(placed); chI.focus();
+  }
+  function render(flash) {
+    const ms = L.ms, p = prevOf(E.ch), sp = E.ch - p.ch, back = E.ch < ms[0].ch, between = !back && E.ch < ms[ms.length - 1].ch;
+    tbl.innerHTML = "";
+    tbl.append($("tr", {}, $("th", {}, "Chainage km"), $("th", {}, "Span m"), $("th", {}, "Versine mm"), $("th", {}, "Bend")));
+    const start = Math.max(0, ms.length - 4);
+    for (let i = start; i < ms.length; i++) { const s = spanArriving(L, i);
+      tbl.append($("tr", { class: flash != null && Math.abs(ms[i].ch - flash) < .05 ? "fresh" : "" }, $("td", { class: "c" }, km(ms[i].ch)), $("td", {}, s ? String(Math.round(s.l * 10) / 10) : "—"),
+        $("td", {}, s ? (s.h ? String(s.h) : "0") : ""), $("td", { class: "bend", html: s ? (s.h ? arc(s.b, 18, 1.5) : "<span style='color:#c3ced8'>—</span>") : "" }))); }
+    chI.value = km(E.ch); chI.classList.toggle("dflt", E.chD); fit(chI);
+    spI.value = String(Math.round(Math.abs(sp) * 10) / 10); fit(spI);
+    hI.value = String(E.h); hI.classList.toggle("dflt", E.hD); fit(hI);
+    [...seg.children].forEach(btn => btn.classList.toggle("on", btn.dataset.b === String(E.h ? E.b : 0)));
+    seg.classList.toggle("dflt", E.hD && E.bD);
+    tbl.append($("tr", { class: "entry" },
+      $("td", {}, chI, $("span", { class: "tag" }, back ? "◂ before the start" : between ? "splits a span" : "▸ after " + km(ms[ms.length - 1].ch))),
+      $("td", {}, spI), $("td", {}, hI), $("td", {}, seg)));
+    placeB.innerHTML = `Place mast at K ${km(E.ch)}<span class="kb">Enter</span>`;
+    badge.textContent = taskBadge(L);
+  }
+  reset();
+})();
+
+/* ===================================================================== B · Plan sketch */
+(() => {
+  const root = document.getElementById("B"); let L, S;
+  const reset = () => { L = Line(); S = { span: 64, dir: 1, h: 390, b: "u", hD: true, chD: true }; render(); msg.textContent = ""; };
+  cardHead(root, "B", "Plan sketch", "The sketch is the form. Values sit where the layout plan prints them, and dragging the new mast to either side of the existing one sets the direction.", reset);
+  const ctxL = $("div", { class: "ctx" }), stage = $("div", { class: "stage" }), msg = $("div", { class: "msg" }), badge = $("span", { class: "cap" });
+  const chI = numIn("", "Chainage of the new mast (km)"), spI = numIn("", "Span (m)"), hI = numIn("", "Versine (mm)");
+  const arcB = $("button", { class: "arcbtn", type: "button", title: "Click to flip the bend (keys U / N / S)" });
+  const ovCh = $("div", { class: "ov newch" }, chI), ovEx = $("div", { class: "ov exch" }), ovSp = $("div", { class: "ov span" }, spI, $("span", { class: "u" }, "m")),
+        ovVs = $("div", { class: "ov vs" }, $("div", { style: "display:flex;align-items:baseline" }, hI, $("span", { class: "u" }, "mm")), arcB);
+  const svgBox = $("div"); stage.append(svgBox, ovEx, ovCh, ovSp, ovVs);
+  const placeB = $("button", { class: "place", type: "button", onclick: () => place() });
+  root.append($("div", { class: "bhead" }, $("span", { class: "cap" }, "Next mast"), ctxL), stage, $("div", { class: "bfoot" }, placeB), $("div", { style: "display:flex;justify-content:space-between" }, msg, badge),
+    $("div", { class: "hint", html: "Drag the teal mast, or scrub or type any teal number. Drag it across the existing mast to extend the other way. Click the arc to flip the bend. Keyboard: <kbd>Tab</kbd> chainage → versine, <kbd>U</kbd>/<kbd>N</kbd>/<kbd>S</kbd> for the bend, <kbd>Enter</kbd> to place." }));
+
+  const edge = () => S.dir > 0 ? L.ms[L.ms.length - 1] : L.ms[0];
+  const setCh = v => { const e = edge(), d = v - e.ch; if (Math.abs(d) < 1) return; S.dir = d > 0 ? 1 : -1; S.span = clamp(Math.abs(d), 1, 500); S.chD = false; };
+  scrub(chI, { get: () => edge().ch + S.dir * S.span, set: v => { setCh(v); render(); }, step: 1 });
+  scrub(spI, { get: () => S.span, set: v => { S.span = clamp(v, 5, 500); S.chD = false; render(); }, step: 1 });
+  scrub(hI, { get: () => S.h, set: v => { S.h = clamp(v, 0, 2000); S.hD = false; render(); }, step: 5 });
+  arcB.addEventListener("click", () => { S.b = S.h ? flipB(S.b) : S.b || "u"; if (!S.h) S.h = 100; S.hD = false; render(); });
+  const commit = el => { const t = el.value;
+    if (el === chI) { const v = parseCh(t); if (isFinite(v)) setCh(v); }
+    if (el === spI) { const v = parseFloat(t); if (isFinite(v)) S.span = clamp(v, 5, 500), S.chD = false; }
+    if (el === hI) { const v = parseFloat(t); if (isFinite(v)) { S.h = clamp(v, 0, 2000); S.hD = false; } } };
+  [chI, spI, hI].forEach(el => {
+    el.addEventListener("change", () => { commit(el); render(); });
+    el.addEventListener("keydown", e => { const k = e.key.toLowerCase();
+      if (e.key === "Enter") { e.preventDefault(); commit(el); place(); }
+      else if (e.key === "Escape") { el.blur(); render(); }
+      else if (!e.ctrlKey && (k === "u" || k === "n" || (k === "s" && el !== chI))) { e.preventDefault(); commit(el); if (k === "s") S.h = 0; else { S.b = k; if (!S.h) S.h = 100; } S.hD = false; render(); el.focus(); } });
+  });
+  chI.tabIndex = 0; hI.tabIndex = 0; spI.tabIndex = -1;
+  // drag the ghost; crossing the existing mast flips the direction
+  let drag = false, K = 1.6, A = 150;
+  const svgX = e => { const svg = svgBox.querySelector("svg"), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()).x; };
+  stage.addEventListener("pointerdown", e => { if (!e.target.closest(".gh")) return; e.preventDefault(); drag = true; stage.classList.add("dragging"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", e => { if (!drag) return; const dx = svgX(e) - A; if (Math.abs(dx) > 8) S.dir = dx > 0 ? 1 : -1; S.span = clamp(Math.round(Math.abs(dx) / K), 20, 85); S.chD = false; render(); });
+  const end = () => { drag = false; stage.classList.remove("dragging"); }; stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  function place() {
+    const ch = Math.round((edge().ch + S.dir * S.span) * 10) / 10, err = addMast(L, ch, S.h, S.h ? S.b : 0);
+    if (err) { msg.textContent = err; return; } msg.textContent = ""; S.chD = true; S.hD = true; render(); chI.focus();
+  }
+  function render() {
+    const g = sketch({ L, dir: S.dir, span: S.span, h: S.h, b: S.b, a: A, k: K, Hh: 128, ty: 72 });
+    svgBox.innerHTML = g.svg; const P = (x, y, el) => { el.style.left = (x / g.W * 100) + "%"; el.style.top = (y / g.Hh * 100) + "%"; };
+    const nb = g.nb; chI.value = km(nb); chI.classList.toggle("dflt", false); fit(chI);
+    spI.value = String(Math.round(S.span * 10) / 10); fit(spI); hI.value = String(S.h); hI.classList.toggle("dflt", S.hD); fit(hI);
+    arcB.innerHTML = arc(S.h ? S.b : 0, 30, 1.8); arcB.style.opacity = S.h ? 1 : .45;
+    ovEx.textContent = km(g.edge.ch);
+    P(g.a, g.ty - 28, ovEx); P(clamp(g.x, 38, g.W - 38), g.ty - 32, ovCh); P(g.mid, g.dy, ovSp);
+    const top = Math.min(g.ty, g.ty + g.sag * 2 * 0.5); P(g.mid, top - 22, ovVs);
+    ctxL.innerHTML = S.dir > 0 ? `extending ▸ after <b>${km(g.edge.ch)}</b>` : `extending ◂ before <b>${km(g.edge.ch)}</b>`;
+    placeB.innerHTML = `Place K ${km(nb)}<span class="kb">Enter</span>`;
+    badge.textContent = taskBadge(L);
+  }
+  reset();
+})();
+
+/* ===================================================================== C · Command bar */
+(() => {
+  const root = document.getElementById("C"); let L, carry, hist, recall;
+  const reset = () => { L = Line(); carry = { h: 390, b: "u", span: 64 }; hist = []; recall = -1; cin.value = ""; update(); };
+  cardHead(root, "C", "Plan shorthand", "Type the plan's annotation as one line, e.g. 34.135 390u. Chips show how it was read, and Tab accepts the suggestion.", reset);
+  const cin = $("input", { class: "cin", type: "text", autocomplete: "off", spellcheck: "false", "aria-label": "Mast command" });
+  const sug = $("div", { class: "csug" }), chips = $("div", { class: "chips" }), prev = $("div", { class: "cprev" }), histEl = $("div", { class: "hist" }), badge = $("span", { class: "cap" });
+  root.append($("div", { class: "cbox" }, $("span", { class: "pr" }, "›"), $("div", { class: "cwrap" }, sug, cin), $("span", { class: "ent" }, "Enter")), chips, prev, histEl,
+    $("div", { style: "display:flex;justify-content:flex-end" }, badge),
+    $("div", { class: "legend", html: "<code>34.135</code><span>chainage (a dot means km). Below the start it extends backwards.</span><code>+64 / -64</code><span>span from the end, forwards or backwards</span><code>390u  390n</code><span>versine with its glyph: u = ⌣, n = ⌢ (letters shaped like the arcs)</span><code>s / 0</code><span>straight</span>" }),
+    $("div", { class: "hint", html: "<kbd>Tab</kbd> accepts the grey suggestion, <kbd>Enter</kbd> places, <kbd>↑</kbd> recalls the last line. With the mouse, scrub the chip numbers or click the arc chip. Anything you leave out is carried over (dashed chips)." }));
+
+  const end = d => d > 0 ? L.ms[L.ms.length - 1] : L.ms[0];
+  function parse(t) {
+    const r = { err: [] }; for (const tok of t.trim().split(/\s+/).filter(Boolean)) {
+      let m;
+      if ((m = tok.match(/^(?:[a-z]{1,2})?(\d+\.\d*)$/i))) r.ch = parseCh(m[1]);
+      else if ((m = tok.match(/^([+-])(\d+(?:\.\d+)?)m?$/i))) { r.span = +m[2]; r.dir = m[1] === "+" ? 1 : -1; }
+      else if ((m = tok.match(/^(\d+)([un])$/i))) { r.h = +m[1]; r.b = m[2].toLowerCase(); }
+      else if (/^(s|0|straight)$/i.test(tok)) { r.h = 0; r.b = 0; }
+      else if ((m = tok.match(/^(\d+(?:\.\d+)?)m?$/))) { r.span = +m[1]; r.dir = 1; }
+      else r.err.push(tok);
+    }
+    // resolve
+    let dir = r.dir || 1, ch;
+    if (r.ch != null) { const last = end(1).ch, first = end(-1).ch; dir = r.ch < first ? -1 : 1; ch = r.ch; }
+    else { const sp = r.span != null ? r.span : carry.span; ch = end(dir).ch + dir * sp; }
+    const e = r.ch != null && r.ch >= end(-1).ch && r.ch <= end(1).ch ? null : end(dir);
+    return { ch, dir, span: e ? Math.abs(ch - e.ch) : null, between: !e, h: r.h != null ? r.h : carry.h, b: r.h != null ? r.b : carry.b, carriedV: r.h == null, carriedS: r.ch == null && r.span == null, err: r.err, from: e };
+  }
+  const suggestion = () => `${km(end(1).ch + carry.span)} ${carry.h ? carry.h + carry.b : "s"}`;
+  function setTokens(p) { cin.value = `${km(p.ch)} ${p.h ? p.h + p.b : "s"}`; update(); }
+  function update() {
+    const t = cin.value, p = parse(t), s = suggestion();
+    sug.innerHTML = t && s.startsWith(t) ? `<span class="typed">${t.replace(/</g, "&lt;")}</span>${s.slice(t.length)}` : (t ? "" : s);
+    chips.innerHTML = "";
+    const chN = numIn("", "Chainage"); chN.value = km(p.ch); fit(chN);
+    scrub(chN, { get: () => p.ch, set: v => { p.ch = v; setTokens(p); }, step: 1 });
+    chN.addEventListener("change", () => { const v = parseCh(chN.value); if (isFinite(v)) { p.ch = v; setTokens(p); } });
+    chips.append($("span", { class: "chip" + (t ? "" : " carry") }, "new", chN, $("span", { class: "u" }, "km")));
+    chips.append($("span", { class: "chip" + (p.carriedS ? " carry" : "") }, p.between ? "splits a span" : `${p.dir > 0 ? "▸ after" : "◂ before"} ${km(p.from.ch)} ·`, p.between ? null : $("b", { style: "color:var(--ink);font:700 13px ui-monospace,Consolas,monospace" }, String(Math.round(p.span * 10) / 10)), p.between ? null : $("span", { class: "u" }, "m")));
+    const hN = numIn("", "Versine"); hN.value = String(p.h); fit(hN);
+    scrub(hN, { get: () => p.h, set: v => { p.h = clamp(v, 0, 2000); if (p.h && !p.b) p.b = "u"; setTokens(p); }, step: 5 });
+    hN.addEventListener("change", () => { const v = parseFloat(hN.value); if (isFinite(v)) { p.h = clamp(v, 0, 2000); if (p.h && !p.b) p.b = "u"; setTokens(p); } });
+    const ab = $("button", { class: "arcbtn", type: "button", title: "Flip the bend", html: arc(p.h ? p.b : 0, 22, 1.7), onclick: () => { p.b = p.h ? flipB(p.b) : "u"; if (!p.h) p.h = 100; setTokens(p); cin.focus(); } });
+    chips.append($("span", { class: "chip" + (p.carriedV ? " carry" : "") }, hN, $("span", { class: "u" }, "mm"), ab));
+    p.err.forEach(x => chips.append($("span", { class: "chip err" }, `? “${x}”`)));
+    const g = sketch({ L, dir: p.dir, span: p.span || carry.span, h: p.h, b: p.b, Hh: 74, ty: 40, k: 1.6, a: p.dir > 0 ? 70 : 230, labels: false, small: true });
+    prev.innerHTML = p.between ? `<div style="padding:22px;text-align:center;color:var(--muted);font-size:12px">Inserted between existing masts</div>` : g.svg;
+    histEl.innerHTML = ""; hist.slice(-5).forEach(hh => histEl.append($("div", {}, $("span", { class: "cmd" }, "› " + hh.cmd), $("span", { class: "res", html: hh.res }))));
+    badge.textContent = taskBadge(L);
+  }
+  cin.addEventListener("input", () => { recall = -1; update(); });
+  cin.addEventListener("keydown", e => {
+    if (e.key === "Tab" && !e.shiftKey) { const s = suggestion(); if (!cin.value || s.startsWith(cin.value)) { if (cin.value !== s) { e.preventDefault(); cin.value = s; update(); } } }
+    else if (e.key === "ArrowUp") { if (!hist.length) return; e.preventDefault(); recall = recall < 0 ? hist.length - 1 : Math.max(0, recall - 1); cin.value = hist[recall].cmd; update(); }
+    else if (e.key === "Enter") { e.preventDefault(); const t = cin.value || suggestion(), p = parse(t);
+      if (p.err.length) return; const ch = Math.round(p.ch * 10) / 10, err = addMast(L, ch, p.h, p.h ? p.b : 0);
+      if (err) { hist.push({ cmd: t, res: `<span style="color:var(--bad)">${err}</span>` }); update(); return; }
+      hist.push({ cmd: t, res: `${km(ch)} · ${p.h ? p.h + " " + (p.b === "u" ? "⌣" : "⌢") : "straight"}` });
+      if (p.span && !p.between) carry.span = p.span; carry.h = p.h; carry.b = p.b; cin.value = ""; recall = -1; update(); }
+    else if (e.key === "Escape") { cin.value = ""; update(); }
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

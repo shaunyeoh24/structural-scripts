@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scratch: dead-end &amp; midpoint anchoring radial force (Kiessling 4.1.5.4 / 4.1.5.5)</title>
+<style>
+  :root{--bg:#fafaf7;--ink:#1d2327;--mut:#6b7378;--cw:#c2410c;--ca:#1d4ed8;--an:#7c3aed;--f:#059669;--grid:#e4e4dc}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding:20px;max-width:1180px;margin:auto}
+  h1{font-size:20px;margin:0 0 4px} .sub{color:var(--mut);margin:0 0 14px}
+  .tabs{display:flex;gap:6px;margin-bottom:12px}
+  .tabs button{padding:7px 14px;border:1px solid #bbb;background:#fff;border-radius:6px;cursor:pointer;font:inherit}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:260px 1fr;gap:16px}
+  .panel{background:#fff;border:1px solid var(--grid);border-radius:8px;padding:12px}
+  .ctl{margin-bottom:10px} .ctl label{display:flex;justify-content:space-between;font-size:12.5px}
+  .ctl input[type=range]{width:100%}
+  .ctl output{font-variant-numeric:tabular-nums;font-weight:600}
+  svg{width:100%;background:#fff;border:1px solid var(--grid);border-radius:8px;display:block}
+  .big{font-size:26px;font-weight:700;color:var(--f);font-variant-numeric:tabular-nums}
+  .calc{font:12.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;background:#f5f5ef;padding:8px;border-radius:6px;margin:8px 0}
+  .note{font-size:13px;color:#33393d} .note b{color:var(--ink)}
+  .key span{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}
+  .key{font-size:12px;margin:6px 0;display:flex;gap:12px;flex-wrap:wrap}
+  .src{font-size:11.5px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<h1>Dead-end vs midpoint anchoring – radial force on the support</h1>
+<p class="sub">Contact Lines for Electrical Railways, 3rd ed., §4.1.5.4 (Eq. 4.16, Fig. 4.8, Ex. 4.3) and §4.1.5.5 (Eq. 4.17–4.18, Fig. 4.9). Plan view, track runs left→right (increasing km). Lateral scale is exaggerated so staggers are visible.</p>
+
+<div class="tabs">
+  <button id="t1" class="on">4.1.5.4 Dead-end anchoring</button>
+  <button id="t2">4.1.5.5 Midpoint anchoring</button>
+</div>
+
+<div class="grid">
+  <div class="panel" id="ctls"></div>
+  <div>
+    <svg id="svg" viewBox="0 0 900 420"></svg>
+    <div class="key">
+      <div><span style="background:var(--cw)"></span>wire at its stagger (plan)</div>
+      <div id="k2" style="display:none"><span style="background:var(--an)"></span>anchor rope</div>
+      <div><span style="background:var(--f)"></span>force on support</div>
+    </div>
+    <div class="panel" style="margin-top:8px">
+      <div>Radial force on support <i>i</i>: <span class="big" id="res"></span></div>
+      <div class="calc" id="calc"></div>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const svg=$('svg'); const NS='http://www.w3.org/2000/svg';
+let mode=1;
+
+// ---- parameter sets ----
+const P={
+ 1:[ // dead end
+  ['H','Wire tension H (N)',10000,1000,30000,100],
+  ['l','Span l_i (m) – transition span',56,30,80,1],
+  ['l1','Span l_i+1 (m) – to termination',64,30,80,1],
+  ['bm','Stagger b_i-1 (m)',0.30,-0.4,0.4,0.01],
+  ['b','Stagger b_i at pole i (m)',-0.10,-0.4,0.4,0.01],
+  ['y','Termination offset y_i+1 (m)',-3.5,-5,5,0.05]
+ ],
+ 2:[ // midpoint
+  ['HCA','Catenary wire tension H_CA (N)',10000,1000,30000,100],
+  ['ratio','Anchor force ratio H_anchor/H_CA',0.8,0.2,1.2,0.05],
+  ['l','Span l_i (m)',64,30,80,1],
+  ['l1','Span l_i+1 (m)',64,30,80,1],
+  ['bm','CA stagger b_i-1 (m)',0.30,-0.4,0.4,0.01],
+  ['b','CA stagger b_i at midpoint (m)',0.0,-0.4,0.4,0.01],
+  ['bp','CA stagger b_i+1 (m)',-0.30,-0.4,0.4,0.01],
+  ['ym','Anchor-rope offset y_i-1 (m)',-1.0,-4,4,0.05],
+  ['yp','Anchor-rope offset y_i+1 (m)',-1.0,-4,4,0.05]
+ ]
+};
+const V={1:{},2:{}};
+for(const m of [1,2]) P[m].forEach(p=>V[m][p[0]]=p[2]);
+
+function buildCtls(){
+  const c=$('ctls'); c.innerHTML='';
+  P[mode].forEach(([k,lab,d,mn,mx,st])=>{
+    const w=document.createElement('div'); w.className='ctl';
+    w.innerHTML=`<label>${lab}<output id="o_${k}"></output></label><input type="range" id="r_${k}" min="${mn}" max="${mx}" step="${st}">`;
+    c.appendChild(w);
+    const r=w.querySelector('input'); r.value=V[mode][k];
+    r.oninput=()=>{V[mode][k]=+r.value;draw()};
+  });
+  const rs=document.createElement('button'); rs.textContent='Reset';
+  rs.style.cssText='padding:4px 10px;margin-top:4px;cursor:pointer';
+  rs.onclick=()=>{P[mode].forEach(p=>V[mode][p[0]]=p[2]);buildCtls();draw()};
+  c.appendChild(rs);
+}
+
+// ---- svg helpers ----
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+const f0=x=>Math.round(x).toLocaleString('en-US');
+const sg=x=>(x>=0?'+':'')+x.toFixed(x%1?2:0);
+
+function arrow(x1,y1,x2,y2,col,w=3){
+  el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w});
+  const a=Math.atan2(y2-y1,x2-x1),s=9;
+  el('polygon',{points:`${x2},${y2} ${x2-s*Math.cos(a-.4)},${y2-s*Math.sin(a-.4)} ${x2-s*Math.cos(a+.4)},${y2-s*Math.sin(a+.4)}`,fill:col});
+}
+
+// frame: x in metres -> px ; lateral b in metres -> px (up positive). Pole side = -b (down)
+const X0=60, CY=210;
+function draw(){
+  svg.innerHTML='';
+  $('k2').style.display=mode==2?'':'none';
+  mode==1?drawDead():drawMid();
+  for(const [k] of P[mode]){
+    const v=V[mode][k]; $('o_'+k).textContent=(k=='H'||k=='HCA')?f0(v):(Math.abs(v)<10&&k!='l'&&k!='l1'?v.toFixed(2):v);
+  }
+}
+
+function baseScene(sx,sy,xs,labels){
+  // track centreline + "pole side" hint
+  el('line',{x1:20,x2:880,y1:CY,y2:CY,stroke:'#999','stroke-dasharray':'6 4'});
+  el('text',{x:24,y:CY-6,fill:'#888','font-size':11},'track centre-line (b = 0)');
+  el('text',{x:24,y:20,fill:'#888','font-size':11},'+b (field side)  ↑');
+  el('text',{x:24,y:408,fill:'#888','font-size':11},'−b (pole side)  ↓   · lateral scale '+sy+' px/m vs longitudinal '+sx.toFixed(1)+' px/m');
+  xs.forEach((x,i)=>{
+    el('line',{x1:x,x2:x,y1:50,y2:390,stroke:'#cfcfc4','stroke-width':1.5});
+    el('rect',{x:x-7,y:372,width:14,height:18,fill:'#555'});
+    el('text',{x:x,y:366,'text-anchor':'middle','font-size':12,fill:'#333'},labels[i]);
+  });
+}
+
+function drawDead(){
+  const {H,l,l1,bm,b,y}=V[1];
+  const sx=(780)/(l+l1+30), sy=34;
+  const xi=X0+l*0+ 30*sx + 0, // pole i-1 at x0, pole i after l, i+1 after l1
+        xm=X0, xp=X0+l*sx, xt=X0+(l+l1)*sx;
+  baseScene(sx,sy,[xm,xp,xt],['pole i−1','pole i','termination pole i+1']);
+  // wire path: previous span from left edge (b_{i-1} at xm) -> b_i -> y at termination
+  const Y=v=>CY-v*sy;
+  const pts=[[xm-40,Y(bm)],[xm,Y(bm)],[xp,Y(b)],[xt,Y(y)]];
+  el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'var(--cw)','stroke-width':3});
+  [[xm,bm,'b_i−1'],[xp,b,'b_i'],[xt,y,'y_i+1']].forEach(([x,v,t])=>{
+    el('circle',{cx:x,cy:Y(v),r:5,fill:'var(--cw)'});
+    el('text',{x:x+8,y:Y(v)+(v>=0?-8:18),'font-size':12,fill:'var(--cw)'},`${t}=${sg(v)}`);
+  });
+  const t1=H*(b-bm)/l, t2=H*(b-y)/l1, FR=t1+t2;
+  // force arrow on pole i: positive = towards pole (down)
+  const k=0.012; // px per N
+  const arr=(v,x,col,w,dy)=>arrow(x,Y(b),x,Y(b)+v*k,col,w);
+  if(Math.abs(t1)>1)arrow(xp-14,Y(b),xp-14,Y(b)+t1*k,'#86c9ae',3);
+  if(Math.abs(t2)>1)arrow(xp+14,Y(b),xp+14,Y(b)+t2*k,'#86c9ae',3);
+  arrow(xp,Y(b),xp,Y(b)+FR*k,'var(--f)',5);
+  el('text',{x:xp+22,y:Y(b)+FR*k/2,'font-size':12,fill:'var(--f)'},`F_Ri = ${f0(FR)} N`);
+  $('res').textContent=f0(FR)+' N '+(FR>=0?'→ towards pole':'→ away from pole');
+  $('calc').textContent=
+`Eq 4.16:  F_Ri = H·[(b_i − b_i−1)/l_i + (b_i − y_i+1)/l_i+1]
+ span i  : ${f0(H)}·(${b.toFixed(2)} − ${bm.toFixed(2)})/${l} = ${f0(t1)} N
+ span i+1: ${f0(H)}·(${b.toFixed(2)} − ${y.toFixed(2)})/${l1} = ${f0(t2)} N
+ total   : ${f0(FR)} N     (Ex. 4.3 defaults → 460 N, towards pole)`;
+  $('note').innerHTML=
+`<b>Idea.</b> A dead-end is a <i>termination</i>: the wire stops at a pole and is anchored off to the side. The last span is not "staggered" like a normal span – its far end is the anchor point y<sub>i+1</sub>, which can be metres off-centre.<br>
+<b>Why it matters.</b> The previous span's kink at pole <i>i</i> is small (a few tenths of a metre), but the termination span's kink is huge: ${Math.abs(b-y).toFixed(2)} m over ${l1} m. That one term (${f0(t2)} N) dominates. Because the wire is not continuous, there is <b>no opposing pull</b> to balance it – the support must carry it all.<br>
+<b>Sign.</b> y<sub>i+1</sub> is negative when viewed in increasing km (i.e. toward the pole side here). Try pushing y towards 0 or positive: the radial force collapses or reverses.<br>
+<b>Same equation for contact wire:</b> swap H<sub>CA</sub>→H<sub>CW</sub>, b<sub>i</sub>CA→b<sub>i</sub>CW to get the force at the registration-arm clamp.`;
+}
+
+function drawMid(){
+  const {HCA,ratio,l,l1,bm,b,bp,ym,yp}=V[2];
+  const Ha=ratio*HCA;
+  const sx=780/(l+l1+20), sy=34;
+  const xm=X0+10*sx, xi=xm+l*sx, xp=xi+l1*sx;
+  baseScene(sx,sy,[xm,xi,xp],['anchor pole i−1','midpoint pole i','anchor pole i+1']);
+  const Y=v=>CY-v*sy;
+  // catenary wire (through all three)
+  el('polyline',{points:[[xm-30,Y(bm)],[xm,Y(bm)],[xi,Y(b)],[xp,Y(bp)],[xp+30,Y(bp)]].map(p=>p.join(',')).join(' '),fill:'none',stroke:'var(--cw)','stroke-width':3});
+  // anchor ropes: from anchor pole offset y to clamp at pole i
+  el('line',{x1:xm,y1:Y(ym),x2:xi,y2:Y(b),stroke:'var(--an)','stroke-width':3,'stroke-dasharray':'8 4'});
+  el('line',{x1:xp,y1:Y(yp),x2:xi,y2:Y(b),stroke:'var(--an)','stroke-width':3,'stroke-dasharray':'8 4'});
+  [[xm,bm,'b_i−1',0],[xi,b,'b_i',0],[xp,bp,'b_i+1',0]].forEach(([x,v,t])=>{
+    el('circle',{cx:x,cy:Y(v),r:5,fill:'var(--cw)'});
+    el('text',{x:x+8,y:Y(v)-8,'font-size':12,fill:'var(--cw)'},`${t}=${sg(v)}`);
+  });
+  [[xm,ym,'y_i−1'],[xp,yp,'y_i+1']].forEach(([x,v,t])=>{
+    el('circle',{cx:x,cy:Y(v),r:5,fill:'var(--an)'});
+    el('text',{x:x+8,y:Y(v)+18,'font-size':12,fill:'var(--an)'},`${t}=${sg(v)}`);
+  });
+  const dd=(h,u,v)=>h*((b-u)/l+(b-v)/l1);
+  const sa=dd(Ha,ym,yp), sc=dd(HCA,bm,bp), FR=sa+sc;
+  // curve term omitted (straight)
+  const k=0.012;
+  if(Math.abs(sa)>1)arrow(xi-14,Y(b),xi-14,Y(b)+sa*k,'#c4b0f0',3);
+  if(Math.abs(sc)>1)arrow(xi+14,Y(b),xi+14,Y(b)+sc*k,'#86c9ae',3);
+  arrow(xi,Y(b),xi,Y(b)+FR*k,'var(--f)',5);
+  el('text',{x:xi+22,y:Y(b)+FR*k/2+4,'font-size':12,fill:'var(--f)'},`F_Ri = ${f0(FR)} N`);
+  el('text',{x:xi-20,y:Y(b)+sa*k/2+4,'text-anchor':'end','font-size':11,fill:'var(--an)'},`anchor ${f0(sa)}`);
+  $('res').textContent=f0(FR)+' N '+(FR>=0?'→ towards pole':'→ away from pole');
+  $('calc').textContent=
+`F_Ri = F_anchor + F_CA            (Fig 4.9, Eq 4.17–4.18)
+H_anchor = ${ratio.toFixed(2)}·H_CA = ${f0(Ha)} N   (DB: 80 % of H_CA at −30 °C)
+anchor : ${f0(Ha)}·[(${b.toFixed(2)}−${ym.toFixed(2)})/${l} + (${b.toFixed(2)}−${yp.toFixed(2)})/${l1}] = ${f0(sa)} N
+CA wire: ${f0(HCA)}·[(${b.toFixed(2)}−${bm.toFixed(2)})/${l} + (${b.toFixed(2)}−${bp.toFixed(2)})/${l1}] = ${f0(sc)} N
+total  : ${f0(FR)} N     (straight line, 1/R term = 0)`;
+  $('note').innerHTML=
+`<b>Idea.</b> Midpoint anchoring fixes the catenary wire at the middle of the tensioning length with an <i>anchor rope</i> running both ways to the neighbouring poles. It stops the whole wire creeping toward one end when the temperature changes, and limits damage if a wire breaks.<br>
+<b>Contrast with dead end.</b> Here the ropes pull from <i>both</i> sides of the cantilever, so the two lateral pulls largely cancel when the rope offsets are symmetric. Only the <i>difference</i> in stagger (y − b) either side is left. Make y<sub>i−1</sub> and y<sub>i+1</sub> equal and on opposite sides of b<sub>i</sub> and watch the anchor arrow cancel.<br>
+<b>Two contributions at the same clamp:</b> (1) the anchor rope at H<sub>anchor</sub>, and (2) the catenary wire itself at H<sub>CA</sub> with its normal staggers b<sub>i±1</sub>. They simply add.<br>
+<b>Failure case (Fig 4.10).</b> If a wire fails in half 2, the tension there goes to zero and the midpoint anchor of half 1 picks up the load, so the clamp sees a one-sided pull (H<sub>anchor,1</sub> only, no H<sub>anchor,2</sub> cancelling it). That governs the design check – not modelled here.<br>
+<b>Not modelled:</b> the curve term ±(l<sub>i</sub>+l<sub>i+1</sub>)/(2R) (push-off +, pull-off −) – set to a straight line.`;
+}
+
+$('t1').onclick=()=>{mode=1;$('t1').classList.add('on');$('t2').classList.remove('on');buildCtls();draw()};
+$('t2').onclick=()=>{mode=2;$('t2').classList.add('on');$('t1').classList.remove('on');buildCtls();draw()};
+buildCtls();draw();
+</script>
+<p class="src">Source: Kiessling et al., <i>Contact Lines for Electrical Railways</i>, 3rd ed., pp. 191–194. Signs: I used one convention (b_i − neighbour) for both anchor and catenary terms as in Eq 4.16/4.18; Eq 4.17 as printed has the subtraction reversed, which the text compensates for with its push/pull sign rule.</p>
+</body>
+</html>

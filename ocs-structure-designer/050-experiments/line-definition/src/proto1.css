@@ -1,0 +1,12 @@
+.app{grid-template-columns:560px minmax(0,1fr)}
+.t1{width:100%;border-collapse:collapse;font-size:12px}
+.t1 th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:right;padding:2px 4px 6px;white-space:nowrap}
+.t1 th:first-child,.t1 td:first-child{text-align:left}
+.t1 td{padding:1px 0;border-top:1px solid var(--line)}
+.t1 tr.rw{cursor:pointer}.t1 tr.near td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.t1 tr.cur td{background:color-mix(in srgb,var(--accent) 17%,transparent)}
+.t1 tr.cur td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.t1 td.lbl{padding-left:8px;white-space:nowrap;font-weight:600}.t1 td.lbl small{display:block;font-weight:400;color:var(--muted);font-size:10px}
+.t1 .sd{border:1px solid var(--line);background:var(--soft);border-radius:6px;font:inherit;font-size:11px;font-weight:700;width:26px;cursor:pointer;color:var(--ink)}
+.t1 .lock{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:11px;padding:0 2px}.t1 .lock.on{color:var(--accent)}
+.t1-wrap{max-height:420px;overflow:auto}

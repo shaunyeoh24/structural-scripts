@@ -1,0 +1,21 @@
+/* ---- line definition prototypes: shared styles (reuse the playground's variables) ---- */
+.leftcol{display:flex;flex-direction:column;gap:18px;align-self:start;min-width:0}
+.ld-panel{padding:6px 16px 14px}
+.ld-h{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0;padding:12px 0 10px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.ld-h i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ld-h .ld-sub{text-transform:none;letter-spacing:0;font-size:11.5px;opacity:.8}
+.ld-panel.collapsed .ld-body{display:none}.ld-panel.collapsed .secbtn svg{transform:rotate(-90deg)}
+.ld-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ld-panel .ld-nav .ld-lines{width:100%}.ld-panel .ld-nav .ld-lines button{padding:6px 10px}.ld-panel .ld-nav{margin-bottom:6px}.ld-panel .ld-nav .ld-where{flex:1;min-width:0}
+.ld-where{display:flex;flex-direction:column;line-height:1.15;min-width:150px;font-size:12.5px}.ld-where small{color:var(--muted);font-size:10.5px}
+.ld-lines{margin:0;display:inline-grid;grid-template-columns:auto auto}.ld-lines button{padding:5px 10px}
+.ld-frame{height:380px}.ld-frame canvas{display:block;width:100%;height:100%}
+.ld-map .vizhead{flex-wrap:wrap;row-gap:8px}
+.ld-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.35}
+.ld-chip{display:inline-block;border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:6px;padding:0 5px;font-size:10px;font-weight:700;cursor:pointer;line-height:16px}
+.ld-chip.on{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent);color:var(--accent)}
+.ld-in{width:100%;min-width:0;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:12px;font-variant-numeric:tabular-nums;padding:3px 4px;border-radius:6px;text-align:right}
+.ld-in:hover{border-color:var(--line)}.ld-in:focus{outline:none;border-color:var(--accent);background:var(--soft)}
+.ld-in.derived{color:var(--muted);font-style:italic}.ld-in.bad{color:var(--res)}
+.ld-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer}.ld-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ld-in:focus::selection{background:color-mix(in srgb,var(--accent) 32%,transparent)}

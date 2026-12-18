@@ -1,0 +1,22 @@
+/* ---- spreadsheet page + top nav ---- */
+.pnav{display:inline-flex;gap:3px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;margin-left:6px}
+.pnav button{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.pnav button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#sheetPage{display:none;max-width:1500px;margin:0 auto;padding:0 22px 28px}
+body.sheet-mode #sheetPage{display:block}body.sheet-mode .app{display:none}
+.sh-card{padding:12px 16px 16px}
+.sh-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.sh-bar .sh-t{font-weight:700;font-size:14px}.sh-bar small{color:var(--muted)}
+.sh-wrap{overflow:auto;max-height:calc(100vh - 210px);border:1px solid var(--line);border-radius:10px}
+.sh{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:100%}
+.sh th{position:sticky;top:0;z-index:2;background:var(--soft);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+.sh th.g{text-align:center;border-left:2px solid var(--line);color:var(--ink);top:0}.sh tr.h2 th{top:27px}
+.sh th:first-child,.sh td:first-child{text-align:left}
+.sh td{padding:0 2px;border-bottom:1px solid var(--line);height:30px;white-space:nowrap}
+.sh td.gs{border-left:2px solid var(--line)}
+.sh td.lbl{padding:0 8px;font-weight:600;min-width:120px}.sh td.n{color:var(--muted);width:34px;padding-left:10px}
+.sh td.off{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--axis) 12%,transparent) 6px 7px)}
+.sh tr.near td{background:color-mix(in srgb,var(--accent) 8%,transparent)}.sh tr.cur td{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.sh .ld-in{width:78px;padding:5px 6px}.sh .ld-in.w{width:62px}
+.sh .sd{border:1px solid var(--line);background:var(--soft);border-radius:6px;font:inherit;font-size:11px;font-weight:700;width:28px;height:24px;cursor:pointer;color:var(--ink)}
+.sh .ic{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}.sh .ic:hover{color:var(--accent)}
+.sh .lock{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:11px;padding:0 2px}.sh .lock.on{color:var(--accent)}

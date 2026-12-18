@@ -1,0 +1,586 @@
+.start{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.start .big{font:700 26px ui-monospace,Consolas,monospace;padding:14px 16px;text-align:center;border-radius:14px}
+.nextc{border:1.6px solid var(--line);border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#fff,#f6fafa)}
+.nextc .k{font:700 24px ui-monospace,Consolas,monospace;letter-spacing:-.01em}
+.nextc .sub{font-size:12px;color:var(--muted)}
+.spanrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.spanrow .big{font:700 34px Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:112px;text-align:center;cursor:ew-resize;user-select:none;border:1.5px dashed var(--line);border-radius:12px;padding:2px 8px;transition:.15s}
+.spanrow .big:hover,.spanrow .big.drag{border-color:var(--accent);background:var(--accent-soft)}
+.spanrow .big small{font-size:14px;color:var(--muted);margin-left:4px;font-weight:600}
+.rb{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink);transition:.15s}
+.rb:hover{border-color:var(--accent);color:var(--accent)}
+.place{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.15s}
+.place:hover{filter:brightness(1.08)}.place:active{transform:scale(.985)}
+.hotbar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.slot{position:relative;border:1.6px solid var(--line);border-radius:12px;background:#fff;padding:20px 0 8px;text-align:center;cursor:pointer;transition:.12s;user-select:none}
+.slot:hover{border-color:#9fb0bf;transform:translateY(-2px)}
+.slot.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px rgba(18,128,127,.14)}
+.slot .key{position:absolute;left:6px;top:4px;font:700 11px ui-monospace,Consolas,monospace;color:var(--muted)}
+.slot .v{font:700 20px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.slot .u{font-size:10.5px;color:var(--muted)}
+.slot.flash{animation:fl .3s}
+@keyframes fl{50%{background:#bfe4e3;transform:scale(.94)}}
+.slot input{width:100%;border:0;background:transparent;text-align:center;font:700 20px Inter,sans-serif;outline:none;padding:0}
+.rep{display:flex;align-items:center;gap:8px;font-size:13px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.strip .pc{white-space:nowrap;flex:0 0 auto;font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:9px;padding:4px 9px;cursor:pointer;background:#fff;animation:pop .35s ease-out}
+.strip .pc.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+.dirs{display:flex;align-items:center;gap:8px}
+
+.btn{white-space:nowrap}
+
+/* 3.1 — compact next-mast row */
+.nextc{padding:12px 14px}
+.nrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ninfo{min-width:0}
+.nextc .k{font-size:22px;line-height:1.15}
+.nspan{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 0 auto}
+.spanbox input{width:62px;font:700 17px Inter,sans-serif;padding:5px 9px}
+.nextc .place{margin-top:10px;padding:10px}
+
+/* 3.1 — smaller first-mast entry, resizable side panel */
+.start{gap:10px}
+.start .big{font-size:21px;padding:11px 13px;border-radius:12px}
+.start .place{font-size:12px;padding:10px 12px;margin-top:0;border-radius:10px}
+.app{grid-template-columns:var(--pw,432px) 16px minmax(0,1fr);gap:0}
+.rz{position:relative;cursor:col-resize;touch-action:none;outline:none}
+.rz::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:44px;margin:-22px 0 0 -2px;border-radius:3px;background:var(--line);transition:.15s}
+.rz:hover::after,.rz.on::after,.rz:focus-visible::after{background:var(--accent);height:64px;margin-top:-32px}
+body.rzing{cursor:col-resize;user-select:none}
+
+/* 3.1 — span slider left of the box */
+.srow{display:flex;align-items:center;gap:10px}
+.sl{-webkit-appearance:none;appearance:none;width:104px;height:5px;margin:0;border-radius:5px;background:var(--line);outline:none;cursor:pointer}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}
+.sl::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);cursor:pointer}
+.nrow{flex-wrap:wrap}
+
+/* 3.1 — minimalist figures */
+.fig{line-height:0;color:var(--muted)}
+.fig svg{display:block}
+.spanfig{margin-top:8px}
+.sl2{display:inline-flex;align-items:center;gap:6px}
+.ic{display:inline-flex;line-height:0}
+
+/* 3.1 — title | track name on one line */
+.brand{display:flex;flex-direction:row;align-items:baseline;gap:10px;flex-wrap:nowrap;min-width:0}
+.brand b{white-space:nowrap}
+.brand .bar{color:var(--line);font-size:15px;font-weight:300;white-space:pre}
+.tname{flex:0 1 auto;min-width:3ch;max-width:100%;font:400 14px Inter,sans-serif;color:var(--muted);background:transparent;border:0;border-radius:0;padding:1px 0;outline:none;letter-spacing:-.02em;transition:color .15s}
+.tname::placeholder{color:#a9b6c3;font-weight:400}
+.tname:hover{color:#566879}
+.tname:focus{color:var(--muted)}
+.tname::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* 3.1 — direction pill inside the card, divider + appending table */
+.actrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.actrow .place{margin-top:0;width:auto;flex:1}
+.dseg{border:0;background:#edf1f4;border-radius:999px;padding:3px;gap:0}
+.dseg button{border-radius:999px;padding:7px 10px;font-size:12px;font-weight:500}
+.dseg button.on{box-shadow:0 1px 3px rgba(20,34,46,.16)}
+.dseg .sl2{gap:5px}
+.build{display:flex;flex-direction:column;gap:14px;flex:1 0 auto}
+.dv{border:0;border-top:1px solid var(--line);margin:2px 0 0}
+.mtwrap{flex:1 1 160px;min-height:160px;overflow:auto;margin-top:-6px}
+.mt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.mt th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mt td{padding:5px 8px;border-bottom:1px solid #eef2f5;white-space:nowrap}
+.mt .r{text-align:right}
+.mt .n{color:var(--muted);width:30px}
+.mt .c{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+.mt tbody tr{cursor:pointer;transition:background .12s}
+.mt tbody tr:hover{background:#f4f8fa}
+.mt tbody tr.on{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.mt tbody tr:last-child td{border-bottom:0}
+
+/* 3.1 — single flip button */
+.flip{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.flip:hover{border-color:var(--accent);color:var(--accent)}
+.flip:active{transform:scale(.94)}
+.flip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+.nextc .kin{display:block;width:100%;max-width:11ch;border:0;border-radius:0;background:transparent;outline:0;padding:0;margin:0;color:var(--ink);cursor:text;transition:color .15s}
+.nextc .kin:hover{color:var(--accent)}
+.nextc .kin:focus{color:var(--ink)}
+.nextc .kin::selection{background:var(--accent-soft)}
+
+/* mast table (each row = a mast + the span after it) */
+.mtwrap{overflow-x:auto}
+.mt{min-width:372px}
+.mt th{padding:6px 5px;white-space:nowrap}
+.mt th small{font-weight:500;text-transform:none;letter-spacing:0;opacity:.8}
+.mt tr.g th{font-size:10px;color:var(--ink);padding-bottom:3px;border-bottom:1.5px solid var(--line);letter-spacing:.08em}
+.mt tr.g th.sp0{color:var(--accent);border-bottom-color:var(--accent)}
+.mt td{padding:3px 5px;vertical-align:middle}
+.mt .sp0{border-left:1px solid var(--line)}
+.mt td.off{color:#b5c0ca}
+.mt .ev{display:inline-block;min-width:2.2ch;padding:2px 5px;margin:-2px -5px;border-radius:5px;outline:0;cursor:text;transition:background .12s;font:inherit;white-space:nowrap}
+.mt .ev:hover{background:#e9f0f3}
+.mt .ev:focus{background:#fff;box-shadow:0 0 0 1.5px var(--accent)}
+.mt .ev::selection{background:var(--accent-soft)}
+.mt .ev[contenteditable=false]{cursor:default;background:none;box-shadow:none}
+.mt td.c .ev{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+.mt .ic1{padding:2px 2px;text-align:center}
+.ibtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:28px;height:22px;border-radius:6px;color:#5d7083;cursor:pointer;transition:background .12s,color .12s}
+.ibtn:hover:not(:disabled){background:#e9f0f3;color:var(--accent)}
+.ibtn:disabled{color:#c3ccd4;cursor:default}
+.mt .ic1.off .ibtn{color:#c3ccd4}
+.imenu{position:fixed;z-index:50;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px;box-shadow:0 10px 28px rgba(30,50,70,.16);animation:imin .1s ease-out}
+@keyframes imin{from{opacity:0;transform:translateY(-3px)}}
+.imt{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 3px 5px}
+.imr{display:flex;gap:4px}
+.im{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;padding:6px 6px 4px;border-radius:8px;cursor:pointer;color:#5d7083;font:600 10px Inter,sans-serif}
+.im:hover{background:#f0f5f7}
+.im.on{background:var(--accent-soft);color:var(--accent)}
+.mt{min-width:0;table-layout:auto}
+.mt th{padding:6px 3px;font-size:9.5px;letter-spacing:.03em}
+.mt tr.g th{padding-left:3px}
+.mt td{padding:3px 3px}
+.mt .n{width:22px;padding-left:2px}
+.mt .ev{margin:-2px -4px;padding:2px 4px}
+.mt .r{text-align:right}
+.mt td.r .ev{text-align:right}
+.ibtn{width:26px}
+.mt .ic1{padding:2px 0}
+.mt .ibtn svg{transform:scale(1.15)}
+.mt{width:calc(100% - 2px)}
+
+/* linked tabs */
+.mtwrap.tabs{display:flex;flex-direction:column;overflow:hidden}
+.tabbar{display:flex;gap:2px;border-bottom:1.5px solid var(--line);margin-bottom:2px;flex:0 0 auto}
+.tabb{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 14px 8px;font:600 12.5px Inter,sans-serif;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:color .12s,border-color .12s}
+.tabb b{font-weight:600;font-size:10.5px;background:#eef2f5;border-radius:9px;padding:1px 6px;margin-left:4px;color:#6a7c8c}
+.tabb:hover{color:var(--ink)}
+.tabb.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tabb.on b{background:var(--accent-soft);color:var(--accent)}
+.tpane{flex:1 1 auto;min-height:0;overflow:auto}
+.tpane[hidden]{display:none}
+.mt .ft{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#5d7083;white-space:nowrap}
+.mt tr.pre{box-shadow:inset 3px 0 0 #b9d9d8;background:#f4faf9}
+.mt td{padding:4px 6px}
+.mt th{padding:6px 6px;font-size:10px;letter-spacing:.05em}
+.mt .sp0{border-left:0}
+
+/* centred columns, merged-and-centred tabs, mast-side toggle, scrubbable cells */
+.tabbar{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tabb{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px 9px;text-align:center}
+.tabb svg{flex:0 0 auto;opacity:.85}
+.tabb b{margin-left:2px}
+.mt th,.mt td,.mt .r,.mt td.c,.mt .n,.mt .ft{text-align:center}
+.mt .ev,.mt td.r .ev{text-align:center}
+.mt .n{width:auto}
+.mt .sbtn{all:unset;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;gap:0;width:52px;padding:2px 0 3px;border-radius:7px;color:#5d7083;cursor:pointer;transition:background .12s,color .12s}
+.mt .sbtn:hover{background:#e9f0f3;color:var(--accent)}
+.mt .sbtn span{font:600 9px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;line-height:1;margin-top:-1px}
+.mt .sbtn svg{transform:scale(1.1)}
+.mt .ev[data-scrub]:not(:focus){cursor:ew-resize}
+.mt .ev.drag{background:var(--accent-soft);box-shadow:0 0 0 1.5px var(--accent);cursor:ew-resize}
+.mt .sbtn span{color:#6b7d8f}.mt .sbtn:hover span{color:var(--accent)}
+
+/* redesigned next-mast card: three bold editable numbers + a draggable ghost mast */
+.nextc{padding:12px 16px 14px}
+.nhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px}
+.nhead .lab{font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
+.ncol.c{text-align:center}.ncol.r{text-align:right}
+.nextc .kin,.sv input{font:700 21px ui-monospace,Consolas,monospace}
+.nextc .kin{letter-spacing:-.075em;max-width:none;width:100%;line-height:1.2}
+.nextc .kin.ref{text-align:right}
+.sv{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;cursor:ew-resize;user-select:none;color:var(--ink);transition:color .15s}
+.sv input{all:unset;box-sizing:border-box;width:3.3ch;text-align:center;font:700 21px ui-monospace,Consolas,monospace;cursor:ew-resize;color:inherit}
+.sv input:focus{cursor:text}
+.sv .u{font:600 12px Inter,sans-serif;color:var(--muted)}
+.sv:hover,.sv.drag{color:var(--accent)}
+.sv input::selection,.nextc .kin::selection{background:var(--accent-soft)}
+.spanfig{margin-top:10px;line-height:0}
+.spanfig svg{height:auto}
+.spanfig .gh{cursor:ew-resize}
+.spanfig .gring{transition:opacity .12s}
+.spanfig .gh:hover .gring{opacity:.14}
+.spanfig.dragging .gring{opacity:.22}
+.spanfig .gh:hover .gpost *,.spanfig.dragging .gpost *{stroke:#12807f}
+.spanfig .gh:hover .gpost circle,.spanfig.dragging .gpost circle{fill:#12807f}
+.spanfig.dragging,.spanfig.dragging *{cursor:ew-resize}
+.nextc .actrow{margin-top:10px}
+
+.dbtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:28px;height:26px;border-radius:7px;color:#aab6c1;cursor:pointer;transition:background .12s,color .12s}
+.dbtn:hover{background:#f1f4f6;color:#5d7083}
+.dbtn:active{color:#b4423a}
+
+/* borderless click-to-edit values (hover tint, ew-resize, I-beam when focused) */
+.nextc .kin,.sv input{border:0;background:transparent;outline:0;border-radius:4px;padding:3px 6px;transition:background .12s;cursor:ew-resize;color:var(--ink)}
+.nextc .kin.new{margin-left:-6px;width:calc(100% + 6px)}
+.nextc .kin.ref{margin-right:-6px;width:calc(100% + 6px)}
+.sv input{width:calc(3.3ch + 12px);margin:0}
+.nextc .kin:hover,.sv:hover input,.nextc .kin.drag,.sv input.drag{background:transparent;color:var(--ink)}
+.nextc .kin:focus,.sv input:focus{background:transparent;cursor:text}
+.sv:hover,.sv.drag{color:var(--ink)}
+.sv{cursor:ew-resize}
+.nextc .actrow{margin-top:20px}
+.spanfig{margin-top:12px}
+
+/* existing mast is read-only; new-mast value sits on the right; no hover tint in the table cells */
+.nextc .kin.new{margin-left:0;margin-right:-6px;width:calc(100% + 6px);text-align:right}
+.nextc .kin.ref{margin-right:0;margin-left:-6px;width:calc(100% + 6px);text-align:left;cursor:default;pointer-events:none;user-select:none}
+.mt .ev:hover{background:transparent}
+.spanfig .gh:hover .gring{opacity:.2}
+.spanfig.dragging .gring{opacity:.3}
+
+/* chainage = fixed "K" prefix + editable number; hover tints the text; clicked highlight is a stronger teal */
+.chf{display:flex;align-items:baseline;color:var(--ink);transition:color .12s}
+.ncol.r .chf{justify-content:flex-end}
+.chf .kp{font:700 21px ui-monospace,Consolas,monospace;letter-spacing:-.075em;user-select:none;cursor:default}
+.nextc .chf .kin{width:auto;max-width:none;field-sizing:content;min-width:3ch;margin:0 -6px 0 -2px;padding:3px 6px;text-align:left;color:inherit;background:transparent}
+.chf:hover{color:#16706f}
+.chf.ro:hover{color:#8a99a8}
+.sv{color:var(--ink);transition:color .12s}
+.sv input{color:inherit}
+.sv:hover,.sv.drag{color:#16706f}
+.nextc .kin::selection,.sv input::selection,.mt .ev::selection{background:color-mix(in srgb,var(--accent) 17%,transparent);color:inherit}
+.mt .ev:hover{background:transparent;color:#16706f}
+.mt td.c .kp{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+.nextc .chf .kin{margin-left:3px}.mt td.c .kp{margin-right:-1px}
+
+.nextc .chf .kin{field-sizing:fixed;box-sizing:content-box;min-width:0}
+/* the span value: the earlier hover rule pinned its text to ink — make it follow the teal hover like the other editable numbers */
+.sv:hover input,.sv.drag input,.sv input.drag{color:#16706f}
+.sv:hover input:focus,.sv input:focus{color:var(--ink)}
+.chf:hover .kin:focus,.nextc .chf .kin:focus{color:var(--ink)}
+
+/* K prefix: its own editable field (track-wide code); the existing-mast value no longer reacts to hover */
+.chf:hover{color:var(--ink)}
+.chf.ro:hover{color:var(--ink)}
+.chf .kpin{all:unset;box-sizing:content-box;flex:none;text-align:left;font:700 21px ui-monospace,Consolas,monospace;letter-spacing:0;color:var(--ink);padding:3px 3px 3px 6px;margin-left:-6px;border-radius:4px;cursor:text;text-transform:uppercase;transition:color .12s}
+.chf .kpin:hover{color:#16706f}
+.chf .kpin:focus{color:var(--ink)}
+.chf .kpin::selection{background:color-mix(in srgb,var(--accent) 17%,transparent);color:inherit}
+.nextc .chf:not(.ro) .kin:hover{color:#16706f}
+.nextc .chf:not(.ro) .kin:focus{color:var(--ink)}
+.chf.ro .kp{margin-left:0}
+
+/* both prefixes are editable and move together; the idle one mirrors the selected look */
+.chf.ro .kpin{cursor:text}
+.chf .kpin.mirror{background:color-mix(in srgb,var(--accent) 17%,transparent);background-clip:content-box;border-radius:0}
+.chf.ro:hover .kpin{color:var(--ink)}
+.chf.ro .kpin:hover{color:#16706f}
+/* start card: one box holding an editable track prefix and the chainage number */
+.sbox{display:flex;justify-content:center;align-items:baseline;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:11px 13px;cursor:text;transition:border-color .15s,box-shadow .15s}
+.sbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.sbox .kpin,.sbox .snum{all:unset;box-sizing:content-box;flex:none;font:700 21px ui-monospace,Consolas,monospace;color:var(--ink);text-align:left}
+.sbox .kpin{padding:3px 3px 3px 6px;border-radius:4px;cursor:text;text-transform:uppercase}
+.sbox .kpin:hover{color:#16706f}.sbox .kpin:focus{color:var(--ink)}
+.sbox .kpin::selection,.sbox .snum::selection{background:color-mix(in srgb,var(--accent) 17%,transparent);color:inherit}
+.sbox .kpin.mirror{background:transparent}
+.sbox .snum{width:7.2ch;padding:3px 6px 3px 4px;letter-spacing:-.075em}
+.sbox .snum::placeholder{color:var(--muted);opacity:.7}
+/* prefix / line-name hints: grey until a value is typed */
+.kpin::placeholder,.sfin::placeholder{color:var(--muted);opacity:.55}
+/* line name (suffix) */
+.sfin{all:unset;box-sizing:content-box;flex:none;text-align:left;font:600 12px ui-monospace,Consolas,monospace;color:var(--muted);padding:2px 3px 2px 4px;border-radius:4px;cursor:text;text-transform:uppercase;transition:color .12s}
+.sfin:hover{color:#16706f}.sfin:focus{color:var(--ink)}
+.sfin::selection{background:color-mix(in srgb,var(--accent) 17%,transparent);color:inherit}
+.chf .sfin.mirror{background:color-mix(in srgb,var(--accent) 17%,transparent);background-clip:content-box;border-radius:0}
+.chf .sfin{margin-left:-2px;align-self:baseline}
+.chf.ro:hover .sfin{color:var(--muted)}.chf.ro .sfin:hover{color:#16706f}
+.sbox .sfin{font:700 21px ui-monospace,Consolas,monospace;color:var(--ink);padding:3px 6px 3px 6px}
+.sbox .sfin.mirror,.sbox .kpin.mirror{background:transparent}
+/* start chainage: the hint stays visible (grey) behind the digits typed so far */
+.snw{position:relative;display:inline-block;flex:none}
+.sbox .snum{position:relative;z-index:1;background:transparent}
+.sghost{position:absolute;left:0;top:0;box-sizing:content-box;padding:3px 6px 3px 4px;font:700 21px ui-monospace,Consolas,monospace;letter-spacing:-.075em;color:var(--muted);opacity:.55;white-space:pre;pointer-events:none}
+.sghost i{font-style:normal;color:transparent}
+.sghost{font-style:normal;font-synthesis:none}
+.sbox .snum{width:6.3ch}
+/* prefix | chainage | line: no horizontal padding on the parts, the same gap either side of each light divider */
+.csep{flex:none;color:var(--line);font:400 18px/1 Inter,system-ui,sans-serif;margin:0 7px 0 5px;user-select:none;align-self:center;transform:translateY(-1px)}
+.nextc .chf .kpin,.nextc .chf .kin,.nextc .chf .sfin,.sbox .kpin,.sbox .snum,.sbox .sfin{padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+.nextc .chf .csep{font-size:15px;margin:0 5px 0 3px}
+.nextc .ncol.r .chf .sfin{margin-right:0}
+.sbox .sghost{padding-left:0;padding-right:0}
+.sbox .snum{width:auto}
+/* prefix and line name: a step smaller than the chainage, dark grey rather than black */
+.sbox .kpin,.sbox .sfin,.nextc .chf .kpin{font-size:17px;color:#4b5b6c}
+.sbox .kpin:focus,.sbox .sfin:focus,.nextc .chf .kpin:focus{color:#4b5b6c}
+.sbox .kpin:hover,.sbox .sfin:hover,.nextc .chf .kpin:hover{color:#16706f}
+.nextc .chf.ro:hover .kpin{color:#4b5b6c}.nextc .chf.ro .kpin:hover{color:#16706f}
+/* wider gaps either side of the dividers (left margin is 2px less to offset the 2px slack after each field) */
+.sbox .csep{margin:0 11px 0 9px}
+.nextc .chf .csep{margin:0 7px 0 5px}
+.nhead{grid-template-columns:auto 1fr auto;gap:8px}.nhead .ncol.c{justify-self:center}
+/* prefix, chainage, line name and dividers share one vertical centre line */
+.chf,.sbox{align-items:center}
+.chf .kpin,.chf .kin,.chf .sfin,.sbox .kpin,.sbox .snw,.sbox .snum,.sbox .sfin{align-self:center;line-height:1.2;padding-top:0;padding-bottom:0}
+.chf .sfin{align-self:center}
+.csep{transform:none;line-height:1}
+.sbox .sghost{padding-top:0;padding-bottom:0;line-height:1.2}
+/* start card: prefix and line name back at the chainage size (still dark grey); dividers twice as far apart */
+.sbox .kpin,.sbox .sfin,.nextc .chf .kpin{font-size:21px}
+.sbox .csep{margin:0 22px 0 20px}
+/* start card: starter / hint text is grey; anything the user has entered is black */
+.sbox .kpin::placeholder,.sbox .sfin::placeholder{color:color-mix(in srgb,var(--muted) 55%,transparent);opacity:1}
+.sbox .snum.dflt{color:color-mix(in srgb,var(--muted) 55%,transparent)}
+.sbox .kpin,.sbox .sfin,.sbox .kpin:focus,.sbox .sfin:focus{color:var(--ink)}
+.sbox .sghost{color:color-mix(in srgb,var(--muted) 55%,transparent);opacity:1}
+/* start card captions: TRACK | CHAINAGE | LINE, tiny and grey, fading in while the box is focused */
+.sbox{padding:13px 13px 19px}
+.spart{position:relative;display:inline-flex;align-items:center;flex:none}
+.scap{position:absolute;left:50%;top:calc(100% + 3px);transform:translate(-50%,-2px);font:600 9px/1 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--muted) 70%,transparent);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.sbox:focus-within .scap,.sbox:hover .scap{opacity:1;transform:translate(-50%,0)}
+.sunit{font:500 12px Inter,system-ui,sans-serif;color:color-mix(in srgb,var(--muted) 80%,transparent);margin-left:5px;align-self:center;user-select:none}
+.scap,.sbox:focus-within .scap,.sbox:hover .scap{opacity:1;transform:translate(-50%,0)}
+.sbox .kpin.dflt,.sbox .sfin.dflt{color:color-mix(in srgb,var(--muted) 55%,transparent)}
+/* captions are part of the content (not hung in the bottom padding), so the box's padding is the same all round */
+.sbox{padding:12px 13px;align-items:flex-start}
+.spart{flex-direction:column;align-items:center;gap:4px}
+.spart > .snw,.spart > .kpin,.spart > .sfin{align-self:center}
+.spart:has(.sunit){display:grid;grid-template-columns:auto auto;column-gap:0;align-items:center}
+.spart:has(.sunit) .scap{grid-column:1 / -1;justify-self:center}
+.scap,.sbox:focus-within .scap,.sbox:hover .scap{position:static;transform:none;opacity:1}
+.sbox .csep{height:25px;display:flex;align-items:center;align-self:flex-start}
+/* spare width is shared out around the dividers: track and line parts grow 1x, the chainage part 1.6x so it stays the focus */
+.sbox .spart{flex:1 1 0;min-width:max-content}
+.sbox .spart:has(.snw){flex-grow:1.6;justify-content:center}
+.sbox .csep{flex:none;margin:0 6px}
+/* starter values (grey) still answer the pointer: hovering any of them turns it teal, a cue that it can be clicked and edited */
+.sbox .kpin.dflt:hover,.sbox .sfin.dflt:hover,.sbox .snum.dflt:hover{color:#16706f;cursor:text}
+.sbox .kpin:hover::placeholder,.sbox .sfin:hover::placeholder{color:#16706f}
+.sbox .snum.dflt:hover{cursor:text}
+/* start card cursors: track and line are plain click-to-type (default arrow); the chainage scrubs, so it shows ew-resize */
+.sbox .kpin,.sbox .sfin,.sbox .kpin:hover,.sbox .sfin:hover,.sbox .kpin.dflt:hover,.sbox .sfin.dflt:hover{cursor:default}
+.sbox .snum,.sbox .snum:hover,.sbox .snum.dflt:hover,.sbox .snum.drag{cursor:ew-resize}
+.sbox .kpin:focus,.sbox .sfin:focus,.sbox .snum:focus{cursor:text}
+/* hovering a value tints its caption in a lighter teal */
+.scap{transition:color .12s}
+.sbox .spart:has(.kpin:hover) .scap,.sbox .spart:has(.sfin:hover) .scap,.sbox .spart:has(.snum:hover) .scap,.sbox .spart:has(.snum.drag) .scap{color:color-mix(in srgb,#16706f 55%,transparent)}
+.sbox .snum.drag{color:#16706f}
+/* the chainage had no hover tint once it held a user value (only the grey starter state had one) */
+.sbox .snum:hover:not(:focus),.sbox .snum.drag{color:#16706f}
+/* captions follow their value: grey for a starter, teal once the user has set it ("user-defined"), darker teal on hover */
+.sbox .spart:has(.kpin:not(.dflt):not(:placeholder-shown)) .scap,
+.sbox .spart:has(.sfin:not(.dflt):not(:placeholder-shown)) .scap,
+.sbox .spart:has(.snum:not(.dflt)) .scap{color:var(--accent)}
+.sbox .spart:has(.kpin:not(.dflt):not(:placeholder-shown):hover) .scap,
+.sbox .spart:has(.sfin:not(.dflt):not(:placeholder-shown):hover) .scap,
+.sbox .spart:has(.snum:not(.dflt):hover) .scap,.sbox .spart:has(.snum:not(.dflt).drag) .scap{color:#0d5f5e}
+/* next-mast card: chainages are just number + km now */
+.chf .kmu{font:500 12px Inter,system-ui,sans-serif;color:var(--muted);margin-left:5px;align-self:center;user-select:none}
+/* header: Track name · K · UL2 (track code and line name, click to edit) */
+.phead .brand{min-width:0}
+.hdot{flex:none;color:#b9c4cf;margin:0 6px;font:400 14px Inter,sans-serif;user-select:none}
+.brand .kpin.hd,.brand .sfin.hd{all:unset;box-sizing:content-box;flex:none;font:500 13px ui-monospace,Consolas,monospace;color:var(--muted);text-transform:uppercase;cursor:default;padding:1px 0;transition:color .15s}
+.brand .kpin.hd::placeholder,.brand .sfin.hd::placeholder{color:#a9b6c3;opacity:1}
+.brand .kpin.hd:hover,.brand .sfin.hd:hover{color:#16706f}
+.brand .kpin.hd:hover::placeholder,.brand .sfin.hd:hover::placeholder{color:#16706f}
+.brand .kpin.hd:focus,.brand .sfin.hd:focus{color:var(--ink);cursor:text}
+.brand .kpin.hd::selection,.brand .sfin.hd::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.brand .hd.mirror{background:none}
+.brand .hcodes{display:inline-flex;align-items:baseline;flex:none;margin-left:-4px}
+.brand .hcodes .hdot{margin:0 5px;font-size:13px}
+.brand .tname{text-overflow:ellipsis}
+/* hovering "Place the first mast": the starter values that will be used darken, so it is clear which defaults go in
+   (empty K / UL2 hints are not used, so they stay pale) */
+.start:has(.place:hover) .sbox .snum.dflt,
+.start:has(.place:hover) .sbox .kpin.dflt:not(:placeholder-shown),
+.start:has(.place:hover) .sbox .sfin.dflt:not(:placeholder-shown),
+.start:has(.place:focus-visible) .sbox .snum.dflt,
+.start:has(.place:focus-visible) .sbox .kpin.dflt:not(:placeholder-shown),
+.start:has(.place:focus-visible) .sbox .sfin.dflt:not(:placeholder-shown){color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.sbox .snum,.sbox .kpin,.sbox .sfin{transition:color .15s}
+/* a focused place button (after Enter) shows a clear ring: the next Enter places */
+.place:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+/* track span unit: same treatment as the km on the chainages */
+.sv{gap:0;align-items:center}
+.nextc .sv input{width:auto;padding:0;text-align:left}
+.sv .u{font:500 12px Inter,system-ui,sans-serif;color:var(--muted);margin-left:5px;align-self:center}
+/* versine notation in the sketch: number + mm, with the arc on the side the track bends to (as on the layout plan) */
+.spanfig{position:relative}
+.figsvg{line-height:0}
+.vs{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;line-height:1;z-index:1}
+.vs .vrow{display:flex;align-items:center}
+.vs .vsin{all:unset;box-sizing:content-box;font:700 12.5px ui-monospace,Consolas,monospace;letter-spacing:-.03em;color:var(--ink);cursor:ew-resize;text-align:left;transition:color .12s}
+.vs .vsin:hover,.vs .vsin.drag{color:#16706f}
+.vs .vsin:focus{cursor:text;color:var(--ink)}
+.vs .vsin::selection{background:color-mix(in srgb,var(--accent) 17%,transparent);color:inherit}
+.vs .vu{font:500 9.5px Inter,system-ui,sans-serif;color:var(--muted);margin-left:3px}
+.vs .varc{all:unset;display:block;height:8px;width:36px;cursor:pointer;color:var(--ink);line-height:0;opacity:0;transition:opacity .15s,color .12s}
+.vs .varc svg{display:block}
+.vs.bowl .varc.bot,.vs.cap .varc.top{opacity:1}
+.vs.bowl .varc.top:hover,.vs.cap .varc.bot:hover,.vs.straight .varc:hover{opacity:.35;color:#16706f}   /* the other side previews where the arc would go */
+.vs .varc:hover{color:#16706f}
+.vs .varc:focus-visible{outline:none;opacity:1;color:#16706f}
+.vs.straight .vsin{color:var(--muted)}
+/* the three headings share one top line; values share one centre line (the span row is shorter than the chainage rows) */
+.nhead{align-items:start}
+.nhead .chf,.nhead .sv{min-height:30px;display:flex;align-items:center}
+.ncol.c .sv{justify-content:center}
+/* 0 mm: the arc stays on its side, very light; it can still be flipped but has no effect */
+.vs.straight.bowl .varc.bot,.vs.straight.cap .varc.top{opacity:.22}
+.vs.straight.bowl .varc.bot:hover,.vs.straight.cap .varc.top:hover{opacity:.5}
+.vs.straight.bowl .varc.top:hover,.vs.straight.cap .varc.bot:hover{opacity:.18}
+/* versine number reserves 3 digits so the arc always covers at least "000 mm" */
+.vs .varc{width:auto}
+/* span label on the dimension line: editable, styled like the versine (black number, small grey unit) */
+.dimv{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;line-height:1;z-index:1}
+.dimv .vsin{all:unset;box-sizing:content-box;font:700 12.5px ui-monospace,Consolas,monospace;letter-spacing:-.03em;color:var(--ink);cursor:ew-resize;transition:color .12s}
+.dimv .vsin:hover,.dimv .vsin.drag{color:#16706f}
+.dimv .vsin:focus{cursor:text;color:var(--ink)}
+.dimv .vsin::selection{background:color-mix(in srgb,var(--accent) 17%,transparent);color:inherit}
+.dimv .vu{font:500 9.5px Inter,system-ui,sans-serif;color:var(--muted);margin-left:3px}
+/* versine: the arc spans the number only (min 3 digits); "mm" hangs to the side, outside the arc */
+.vs .vrow{position:relative}
+.vs .vu{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px;white-space:nowrap}
+/* span label prefix: l_i =, same font and grey as the unit */
+.dimv .vu.pre{margin:0 4px 0 0;white-space:nowrap}
+.dimv .vu.pre i{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:11px}
+.dimv .vu.pre sub{font-size:7.5px;vertical-align:-2px;margin-left:.5px;margin-right:2px}
+/* versine label: h_f = before, mm after, both hanging outside the lines over the number */
+.vs .vu.pre{position:absolute;right:100%;left:auto;top:50%;transform:translateY(-50%);margin:0 4px 0 0;white-space:nowrap}
+.vs .vu.post{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px;white-space:nowrap}
+.vs .vu.pre i{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:11px}
+.vs .vu.pre sub{font-size:7.5px;vertical-align:-2px;margin-left:.5px;margin-right:2px}
+/* 0 mm: plan notation, a flat line above and below the number, in grey */
+.vs.straight .varc,.vs.straight .varc:hover{opacity:.3!important;color:var(--muted)!important}
+.vs.straight.bowl .varc.bot,.vs.straight.cap .varc.top{opacity:1!important}   /* the side a bend would take once the versine goes above 0 */
+/* no opacity fade on the arcs: switching between 0 mm and a bend flashed both sides for a moment */
+.vs .varc{transition:color .12s}
+/* the unused 0 mm bar eases out when a versine is entered */
+.vs .varc.fade{transition:opacity .25s ease-out,color .12s}
+/* the teal span line is clickable: flips the bend */
+.spanfig .bendhit{cursor:pointer;pointer-events:stroke}
+.spanfig .bendv{pointer-events:none;transition:stroke-opacity .12s}
+.spanfig .bendhit:hover+.bendv{stroke-opacity:.9}
+/* versine number and arc/bars fade grey -> black over 0-100 mm (--vk is set from the drawn value, so it tweens with the arc) */
+.vs{--vc:color-mix(in srgb,var(--ink) var(--vk,100%),var(--muted))}
+.vs .vsin,.vs.straight .vsin{color:var(--vc)}
+.vs .vsin:hover,.vs .vsin.drag{color:#16706f}
+.vs .vsin:focus{color:var(--ink)}
+.vs .varc{color:var(--vc)}
+.vs .varc:hover{color:#16706f}
+.vs.straight .varc,.vs.straight .varc:hover{color:var(--vc)!important}
+/* VERSINE caption: very small caps, sits just above the h_f label */
+.vscap{position:absolute;transform:translate(-50%,-100%);margin-top:-1px;font:600 7.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.7;pointer-events:none;white-space:nowrap}
+/* light dividers: values | sketch | place button */
+.nextc .nhead{padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.nextc .actrow{border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);padding-top:12px;margin-top:6px}
+.vscap.spcap{transform:translate(-50%,0);margin-top:1px}   /* hangs below the l_i label */
+.nextc .figlab{font-size:9.5px;letter-spacing:.06em;white-space:nowrap;margin-top:12px}
+.nextc .figlab+.spanfig{margin-top:-4px}   /* the name sits in the sketch's empty top-left corner */
+.nextc .figlab+.spanfig{margin-top:8px}   /* more room between the name and the figure */
+.spanfig .gflip{cursor:pointer}
+.spanfig .gflip .gfi{opacity:0;transition:opacity .12s}
+.spanfig .gflip:hover .gfi{opacity:1}
+.spanfig .gflip:hover .mtag{fill-opacity:1}
+.spanfig .gflip:hover .gstem{stroke-width:2}
+.spanfig.dragging .gflip{pointer-events:none}
+.spanfig .gflip:hover .gfi{opacity:.5}   /* subtle: a half-strength arrow, not a badge */
+.vscap:not(.spcap){margin-top:0}   /* top set in px from the arc/number ink */
+/* stagger label beside the new mast: caption over  b_i = {n} mm , left-aligned (right-aligned when it sits left of the mast) */
+.stg{position:absolute;display:flex;flex-direction:column;align-items:flex-start;transform:translateY(-70%);z-index:1}
+.stg.lft{align-items:flex-end;transform:translate(-100%,-70%)}
+.stg .vscap{position:static;transform:none;margin:0 0 2px}
+.stg .dimv{position:static;transform:none}
+.spanfig.dragging .stg{pointer-events:none}
+.stg{transform:translateY(-100%)}
+.stg.lft{transform:translate(-100%,-100%)}
+.stg.dn{transform:none}
+.stg.dn.lft{transform:translateX(-100%)}
+.mt .sbtn svg{transform:scale(1.15);transform-origin:50% 40%;margin:1px 0 3px}   /* room under the cross-section icon for LEFT / RIGHT */
+
+/* ---- files: open drop zone (start card), file bar (above the footer), full-panel drop target ---- */
+.start .sdv{margin:6px 0 2px}
+.dropzone{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;padding:18px 14px 16px;margin-top:2px;
+  border:1.5px dashed #c3cfda;border-radius:14px;background:var(--soft);color:var(--muted);font:inherit;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.dropzone:hover,.dropzone:focus-visible{border-color:#9fb0c0;background:#eef3f7;color:var(--ink);outline:none}
+.dropzone:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.dropzone .dzico{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);color:#7b8d9d;transition:.15s}
+.dropzone:hover .dzico{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.dropzone .dzt{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.35}
+.dropzone .dzt b{font-size:13px;font-weight:600;color:var(--ink)}
+.filebar{display:flex;align-items:center;gap:6px;padding:7px 14px 7px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.filebar .sp{flex:1}
+.filebar .fico{display:inline-flex;color:#8a9bab;flex:none}
+.filebar .fname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
+.filebar .fname.none{color:var(--muted);font-weight:400}
+.filebar .fstate{flex:none;font-size:11px;color:var(--muted);white-space:nowrap}
+.filebar .fstate.dirty{color:#b26a00}
+.filebar .fstate.dirty::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e0912a;margin-right:5px;vertical-align:1px}
+.filebar .btn.sm{flex:none}
+.panel{position:relative}
+body.dropping .panel::after{content:"Drop a .ocs file to open it";position:absolute;inset:8px;display:grid;place-items:center;border:2px dashed var(--accent);border-radius:14px;background:color-mix(in srgb,var(--accent-soft) 92%,transparent);color:var(--accent);font-weight:600;font-size:14px;z-index:20;pointer-events:none}
+
+/* table header stays above the rows' scaled mast-side icons when the table scrolls */
+.mt th{z-index:3}
+/* Save is greyed out when the file is saved and unchanged */
+.filebar .btn.pri:disabled{background:var(--soft);border-color:var(--line);color:#9aabba;cursor:default;filter:none}
+/* mast window: opens beside a mast clicked in the 3D view */
+#view{position:relative}
+.mpop{position:absolute;left:0;top:0;z-index:8;width:300px;padding:12px 14px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 2px 6px rgba(20,34,46,.08),0 14px 34px rgba(20,34,46,.14);opacity:0;pointer-events:none;transition:opacity .14s}
+.mpop.on{opacity:1;pointer-events:auto}
+.mpop .mpx{position:absolute;top:8px;right:8px;width:24px;height:24px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
+.mpop .mpx:hover{background:var(--soft);color:var(--ink)}
+.mpop .insp .ttl{padding-right:28px;font-size:13px}
+.mpop .insp .row{grid-template-columns:84px 1fr;padding:4px 0}
+.mpop .insp .row>span{font-size:12px}
+.mpop .insp .txt{width:124px}
+/* loading panel: a top-down train running along the track */
+.loader{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .16s}
+.loader.on{opacity:1;pointer-events:auto}
+.loader .ldc{width:300px;padding:16px 20px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px}
+.loader .ldt{width:260px;height:64px;overflow:hidden;border-radius:10px;background:var(--canvas);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.loader .ldt svg{display:block}
+.loader .ldsl{animation:ldsl .3s linear infinite}
+.loader .ldmast{animation:ldmast 2.6s linear infinite}
+.loader .ldtr{animation:ldtr 1.1s ease-in-out infinite alternate}
+@keyframes ldsl{to{transform:translateX(-9px)}}
+@keyframes ldmast{to{transform:translateX(-78px)}}
+@keyframes ldtr{from{transform:translate(-3px,-.4px)}to{transform:translate(3px,.4px)}}
+.loader .ldm{font-size:13px;font-weight:600;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loader .ldb{width:100%;height:4px;border-radius:4px;background:var(--soft);overflow:hidden}
+.loader .ldb i{display:block;height:100%;width:0;border-radius:4px;background:var(--accent);transition:width .35s ease-out}
+.loader .lds{font-size:11.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.loader .ldsl,.loader .ldmast,.loader .ldtr{animation:none}}
+
+/* ---- compact mast window: small caps labels above the controls, rows wrap to fit; resizable by its right edge, dragged by its header ---- */
+.mpop{width:304px;min-width:250px;max-width:520px;padding:8px 12px 10px;resize:horizontal;overflow:auto;border-radius:12px}
+.mpop.drag{user-select:none;box-shadow:0 2px 6px rgba(20,34,46,.1),0 18px 40px rgba(20,34,46,.2)}
+.mpop .mpx{top:6px;right:6px;width:22px;height:22px;font-size:16px}
+.mpop .insp{display:flex;flex-wrap:wrap;gap:7px 10px;align-items:flex-end}
+.mpop .insp .ttl{flex:0 0 100%;padding:0 26px 5px 0;margin:0 0 1px;font-size:12.5px;cursor:grab;user-select:none;border-bottom:1px solid var(--line)}
+.mpop.drag .insp .ttl{cursor:grabbing}
+.mpop .insp .ttl::before{content:"⋮⋮";color:#b3c0cc;letter-spacing:-3px;margin-right:3px;font-size:13px;line-height:1}
+.mpop .insp .ttl .btn{padding:1px 7px;font-size:11px;border-radius:7px}
+.mpop .insp .row{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0}
+.mpop .insp .row>span{font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mpop .insp .row>div{gap:6px;flex-wrap:nowrap}
+/* rows: [chainage | mast side] [stagger | versine] [curve] */
+.mpop .insp .row:nth-child(2){order:1}.mpop .insp .row:nth-child(3){order:2}
+.mpop .insp .row:nth-child(4){order:3}.mpop .insp .row:nth-child(6){order:4}
+.mpop .insp .row:nth-child(5){order:5;flex:0 0 100%}
+.mpop .insp .ro{order:9}
+.mpop .insp .txt{width:132px;padding:4px 8px;font-size:12.5px;border-radius:8px}
+.mpop .num input{width:54px;padding:4px 8px;font-size:12.5px;border-radius:8px}
+.mpop .num{gap:5px}
+.mpop .seg{border-radius:9px}
+.mpop .seg button{padding:3px 9px;font-size:12px;border-radius:7px}
+.mpop .insp .lab{font-size:9.5px;letter-spacing:.06em;margin-left:4px}
+.mpop .insp .ro{flex:0 0 100%;font-size:11.5px;padding:0}
+
+/* stagger arrow on the sketch: click it to put the stagger on the other side of the track */
+.spanfig .starr{cursor:pointer}
+.spanfig .starr.zero path{opacity:.4}
+.spanfig .starr:hover path{stroke-width:1.7}
+.spanfig .starr:hover polygon,.spanfig .starr:hover path[fill]:not([fill="none"]){opacity:1}
+.spanfig.dragging .starr{pointer-events:none}
+
+/* the existing mast's stagger: same block as the new mast's, read-only and grey */
+.stg.ex{pointer-events:none}
+.stg.ex .vsv{font:700 12.5px ui-monospace,Consolas,monospace;letter-spacing:-.03em;color:var(--muted)}
+.spanfig .exarr.zero path{opacity:.4}
+
+/* scrubbing the versine by dragging the track: up-down cursor only while dragging */
+.spanfig.vdrag,.spanfig.vdrag *{cursor:ns-resize!important}
+
+/* chord + versine guide: fades in while the versine is scrubbed (number or track), fades out after */
+.spanfig .vguide{opacity:0;transition:opacity .45s ease-out}
+.spanfig.vscrub .vguide{opacity:1;transition:opacity .25s ease-out}
